@@ -1,118 +1,132 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" translate="no"><head><meta charset="UTF-8"><meta name="google" content="notranslate">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>2027 Fortune</title>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027免費全新運程</title>
+<meta property="og:title" content="2027免費全新運程">
+<meta property="og:description" content="完全免費，入生日即睇今日運程同2027流年，唔使登記，唔使俾錢。">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#FFF8E7;color:#222;text-align:center;padding-bottom:30px}
-.wrap{max-width:430px;margin:0 auto;padding:0 12px}.hero{background:linear-gradient(135deg,#8B0000,#D32F2F,#FF8C00);color:#fff;border-radius:0 0 24px 24px;padding:22px 16px 20px;position:relative}
-.hero h1{font-size:32px;line-height:1.2}.hero h1 span{color:#FFD700}.hero p{font-size:14px;margin-top:8px;line-height:1.5}
-.langBtn{position:absolute;top:14px;right:14px;background:#fff;color:#D32F2F;border:none;padding:8px 14px;border-radius:20px;font-weight:900}
-.card{background:#fff;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 16px rgba(0,0,0,.08);text-align:left}
-label{font-size:13px;font-weight:800;color:#666;display:block;margin:12px 0 5px}
-input,select{width:100%;padding:13px;border:2px solid #eee;border-radius:12px;font-size:16px;background:#fff}
-.row{display:grid;grid-template-columns:1.2fr 1.4fr 1fr;gap:8px}.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.bigBtn{width:100%;padding:16px;border:none;border-radius:16px;background:linear-gradient(135deg,#D32F2F,#FF8C00);color:#fff;font-size:19px;font-weight:900;margin-top:16px}
-.goldBtn{background:linear-gradient(135deg,#B8860B,#FFD700);color:#111}
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
-.pillar{background:#FFF3E0;border:1.5px solid #FFCC80;border-radius:14px;padding:10px 4px;text-align:center}
-.pillar small{font-size:11px;color:#888;font-weight:800}.pillar b{display:block;font-size:17px;margin:4px 0}.pillar span{font-size:11px;font-weight:700;color:#D32F2F}
-.scoreRow{display:flex;align-items:center;gap:10px;margin:11px 0;font-weight:800}.scoreRow .name{width:78px}
-.bar{flex:1;height:14px;background:#eee;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#FF8C00,#FFD700)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.box{background:#FFF8E7;border-radius:14px;padding:12px;line-height:1.5}.box b{display:block;font-size:12px;color:#888}.box span{font-size:17px;font-weight:900}
-.elements{display:flex;gap:6px;margin:10px 0}.el{flex:1;text-align:center;border-radius:12px;padding:9px 2px;color:#fff;font-weight:900}.el small{display:block;font-size:18px}
-.wood{background:#2E7D32}.fire{background:#D32F2F}.earth{background:#8D6E00}.metal{background:#757575}.water{background:#1565C0}
-#result,#stickResult{display:none}.stick{width:74px;height:74px;line-height:74px;margin:10px auto;border-radius:50%;background:#D32F2F;color:#FFD700;font-size:34px;font-weight:900;text-align:center}
-.fortuneTitle{text-align:center;font-size:26px;font-weight:900;color:#D32F2F;margin-top:14px}.fortuneText{text-align:center;line-height:1.7;margin-top:8px}
-.note{font-size:12px;color:#999;line-height:1.6;margin-top:14px}.shareBtn{width:100%;padding:14px;border:2px solid #D32F2F;background:#fff;color:#D32F2F;border-radius:16px;font-weight:900;margin-top:10px}
-</style></head><body><div class="wrap">
-<div class="hero"><button class="langBtn" id="langBtn" onclick="toggleLang()">ZH</button><h1 id="mainTitle" class="notranslate" translate="no"></h1><p id="heroText"></p></div>
-<div class="card"><h2 id="tEnter"></h2><label id="tName"></label><input id="name" placeholder="Ray">
-<label id="tDob"></label><div class="row"><select id="year"></select><select id="month"></select><select id="day"></select></div>
-<label id="tTob"></label><div class="row2"><select id="hour"></select><select id="minute"></select></div>
-<label id="tGender"></label><select id="gender"></select>
-<button class="bigBtn" id="tReveal" onclick="calculate()"></button></div>
-<div class="card" id="result"><h2 id="hello"></h2><div class="pillars" id="pillars"></div><div class="elements" id="elements"></div>
-<div id="dayMaster" style="line-height:1.6"></div><h2 id="tToday" style="margin-top:18px"></h2><div id="scores"></div>
-<div class="grid2"><div class="box"><b id="tColor"></b><span id="luckyColor"></span></div>
-<div class="box"><b id="tDir"></b><span id="luckyDir"></span></div>
-<div class="box"><b id="tBest"></b><span id="bestTime"></span></div>
-<div class="box"><b id="tAvoid"></b><span id="avoid"></span></div></div>
-<div class="box" style="margin-top:8px"><b id="tAdvice"></b><div id="advice" style="line-height:1.6"></div></div>
-<button class="shareBtn" id="tShare" onclick="shareResult()"></button></div>
-<div class="card"><h2 id="tStick"></h2><p id="tStickDesc" style="line-height:1.6;color:#555"></p><div class="stick">?</div>
-<button class="bigBtn goldBtn" id="tDraw" onclick="drawStick()"></button>
-<div id="stickResult"><div class="fortuneTitle" id="stickTitle"></div><div class="fortuneText" id="stickText"></div></div></div>
-<p class="note" id="tNote"></p></div>
+body{margin:0;font-family:sans-serif;background:#8b0000;color:#333}
+.wrap{max-width:720px;margin:auto;padding:16px}
+.card{background:#fff8e6;border:3px solid #d4af37;border-radius:20px;padding:22px;margin:16px 0;line-height:1.8;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+h1{text-align:center;color:#fff;margin:24px 0 4px;font-size:34px}
+.sub{text-align:center;color:#ffd700;font-weight:bold;margin-bottom:10px}
+h2{color:#b30000;text-align:center;margin-top:0}
+label{font-weight:bold}
+select{width:100%;padding:14px;font-size:18px;margin:6px 0 14px;border-radius:10px;border:1px solid #ccc;background:#fff}
+button{width:100%;padding:16px;font-size:20px;font-weight:bold;border:0;border-radius:12px;background:#b30000;color:#fff;margin-top:8px}
+.share{background:#1877f2}
+.clear{background:#777;font-size:16px;padding:12px}
+.big{font-size:22px;text-align:center;font-weight:bold;color:#b30000}
+.star{text-align:center;font-size:26px;color:#d4af37;letter-spacing:4px}
+.free{text-align:center;font-weight:bold;color:#b30000}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>🧧 2027免費全新運程</h1>
+<div class="sub">完全免費・唔使登記・唔使俾錢</div>
+
+<div class="card">
+<h2>入你嘅出生年月日</h2>
+<label>出生年份</label>
+<select id="y"></select>
+<label>出生月份</label>
+<select id="m"></select>
+<label>出生日子</label>
+<select id="d"></select>
+<button onclick="calc()">免費睇運程</button>
+<button class="clear" onclick="clearSave()">清除記住嘅生日</button>
+<p class="free">入過一次會記住，下次唔使再入</p>
+</div>
+
+<div id="out"></div>
+
+<div class="card">
+<h2>分享俾朋友</h2>
+<p style="text-align:center">叫朋友一齊免費睇2027運程</p>
+<button class="share" onclick="share()">分享呢個免費運程</button>
+</div>
+</div>
+
 <script>
-var lang="zh";
-var T={
-en:{title:"2027 <span>FREE</span><br>NEW FORTUNE",hero:"Your BaZi, Five Elements and daily luck.<br>Find your lucky color, direction and best time today.",enter:"Enter Your Birth Details",name:"Your Name",dob:"Date of Birth",tob:"Time of Birth",gender:"Gender",man:"Man",woman:"Woman",reveal:"REVEAL MY FORTUNE",hello:"Hello, ",today:"Today's Luck",color:"LUCKY COLOR",dir:"LUCKY DIRECTION",best:"BEST TIME",avoid:"AVOID TODAY",advice:"ADVICE FOR TODAY",share:"Share My Fortune",stick:"Fortune Stick",stickDesc:"Think of one question in your heart. Do not say it out loud. Then tap the button.",draw:"DRAW A FORTUNE STICK",note:"For entertainment and self-reflection only.<br>Your choices still create your future.",pillars:["Year","Month","Day","Hour"],scores:["Wealth","Career","Love","Health"],months:["January","February","March","April","May","June","July","August","September","October","November","December"],stems:["Jia","Yi","Bing","Ding","Wu","Ji","Geng","Xin","Ren","Gui"],branches:["Zi","Chou","Yin","Mao","Chen","Si","Wu","Wei","Shen","You","Xu","Hai"],elements:["Wood","Fire","Earth","Metal","Water"],
-dayMaster:function(s,e,a,b){return "Your Day Master is <b>"+s+" "+e+"</b>.<br>Strongest: <b>"+a+"</b>. Weakest: <b>"+b+"</b>.<br>Add more <b>"+b+"</b> energy to strengthen your luck."},
-lucky:[{color:"Green",dir:"East",advice:"Start something new today. Growth brings money."},{color:"Red / Orange",dir:"South",advice:"Be seen today. Sunlight, people and action bring luck."},{color:"Brown / Beige",dir:"Centre / South-West",advice:"Stay steady. Keep your money safe and tidy."},{color:"White / Gold",dir:"West",advice:"Be decisive. Cut what wastes your time."},{color:"Black / Dark Blue",dir:"North",advice:"Stay calm. Listen first, your intuition is strong."}],
-avoids:["Lending money","Signing contracts","Chasing losses","Arguing with elders","Staying up late","Rushed decisions"],
-sticks:[["GREAT LUCK","The sun rises after a long night. What you waited for is coming."],["GOOD LUCK","A helpful person will appear. Ask clearly and listen."],["FAIR LUCK","Slow at first, then it improves. Be patient."],["CAUTION","Do not rush. Someone may borrow your luck or money."],["LOW LUCK","Rest today. Avoid big decisions."],["WEALTH LUCK","Small unexpected money comes. Keep it."],["LOVE LUCK","Speak gently. One honest sentence can repair a lot."],["NEW DOOR","An old road closes because a better door opens."]]},
-zh:{title:"2027<span>\u514d\u8cbb</span><br>\u5168\u65b0\u904b\u7a0b",hero:"\u7747\u4f60\u516b\u5b57\u3001\u4e94\u884c\u540c\u4eca\u65e5\u904b\u7a0b\u3002<br>\u6435\u51fa\u4f60\u4eca\u65e5\u5e78\u904b\u8272\u3001\u5e78\u904b\u65b9\u5411\u540c\u6700\u597d\u6642\u8fb0\u3002",enter:"\u8f38\u5165\u4f60\u5605\u51fa\u751f\u8cc7\u6599",name:"\u4f60\u5605\u540d",dob:"\u51fa\u751f\u65e5\u671f",tob:"\u51fa\u751f\u6642\u9593",gender:"\u6027\u5225",man:"\u7537",woman:"\u5973",reveal:"\u7747\u6211\u5605\u904b\u7a0b",hello:"\u4f60\u597d\uff0c",today:"\u4eca\u65e5\u904b\u7a0b",color:"\u5e78\u904b\u984f\u8272",dir:"\u5e78\u904b\u65b9\u5411",best:"\u6700\u597d\u6642\u8fb0",avoid:"\u4eca\u65e5\u5fcc",advice:"\u4eca\u65e5\u5efa\u8b70",share:"\u5206\u4eab\u6211\u5605\u904b\u7a0b",stick:"\u6c42\u7c64",stickDesc:"\u5fc3\u5165\u9762\u8ad7\u4f4f\u4e00\u4ef6\u4e8b\uff0c\u5514\u597d\u8b1b\u51fa\u569f\uff0c\u7136\u5f8c\u3a52\u4e0b\u9762\u500b\u63a3\u3002",draw:"\u62bd\u4e00\u652f\u7c64",note:"\u53ea\u4f9b\u5a1b\u6a02\u540c\u81ea\u6211\u53cd\u601d\u3002<br>\u4f60\u5605\u9078\u64c7\uff0c\u5148\u4fc2\u6c7a\u5b9a\u4f60\u5c07\u4f86\u3002",
-pillars:["\u5e74\u67f1","\u6708\u67f1","\u65e5\u67f1","\u6642\u67f1"],scores:["\u8ca1\u904b","\u4e8b\u696d","\u611f\u60c5","\u5065\u5eb7"],
-months:["1\u6708","2\u6708","3\u6708","4\u6708","5\u6708","6\u6708","7\u6708","8\u6708","9\u6708","10\u6708","11\u6708","12\u6708"],
-stems:"\u7532\u4e59\u4e19\u4e01\u620a\u5df1\u5e9a\u8f9b\u58ec\u7678".split(""),branches:"\u5b50\u4e11\u5bc5\u536f\u8fb0\u5df3\u5348\u672a\u7533\u9149\u620c\u4ea5".split(""),elements:"\u6728\u706b\u571f\u91d1\u6c34".split(""),
-dayMaster:function(s,e,a,b){return "\u4f60\u5605\u65e5\u4e3b\u4fc2 <b>"+s+e+"</b>\u3002\u6700\u65fa\u4e94\u884c\uff1a<b>"+a+"</b>\u3002\u6700\u5f31\u4e94\u884c\uff1a<b>"+b+"</b>\u3002\u60f3\u52a0\u5f37\u904b\uff0c\u5c31\u8981\u55ba\u751f\u6d3b\u5165\u9762\u52a0\u591a\u5572<b>"+b+"</b>\u5605\u529b\u91cf\u3002"},
-lucky:[{color:"\u7da0\u8272",dir:"\u6771\u908a",advice:"\u4eca\u65e5\u9069\u5408\u958b\u59cb\u65b0\u5622\uff0c\u6210\u9577\u6703\u5e36\u569f\u8ca1\u3002"},{color:"\u7d05\u8272 / \u6a59\u8272",dir:"\u5357\u908a",advice:"\u4eca\u65e5\u8981\u4ffe\u4eba\u898b\u5230\u4f60\uff0c\u66ec\u592a\u967d\u3001\u898b\u4eba\u3001\u884c\u52d5\uff0c\u5148\u65fa\u904b\u3002"},{color:"\u5561\u8272 / \u7c73\u8272",dir:"\u4e2d\u9593 / \u897f\u5357\u908a",advice:"\u4eca\u65e5\u8981\u7a69\uff0c\u5b88\u4f4f\u5572\u9322\uff0c\u9280\u5305\u653e\u6574\u9f4a\u3002"},{color:"\u767d\u8272 / \u91d1\u8272",dir:"\u897f\u908a",advice:"\u4eca\u65e5\u8981\u679c\u65b7\uff0c\u65ac\u8d70\u6d6a\u8cbb\u4f60\u6642\u9593\u5605\u5622\u3002"},{color:"\u9ed1\u8272 / \u6df1\u85cd\u8272",dir:"\u5317\u908a",advice:"\u4eca\u65e5\u8981\u51b7\u975c\uff0c\u807d\u591a\u5572\uff0c\u4f60\u76f4\u89ba\u597d\u5f37\u3002"}],
-avoids:["\u501f\u9322\u4ffe\u4eba","\u7c3d\u5408\u7d04","\u8ffd\u8f38\u5497\u5605\u9322","\u540c\u9577\u8f29\u62d7\u4ea4","\u6371\u591c","\u885d\u52d5\u505a\u6c7a\u5b9a"],
-sticks:[["\u5927\u5409","\u9577\u591c\u4e4b\u5f8c\u592a\u967d\u51fa\u569f\uff0c\u4f60\u7b49\u7dca\u5605\u5622\u5c31\u569f\u5230\u3002"],["\u5409","\u6703\u6709\u8cb4\u4eba\u51fa\u73fe\u3002\u8b1b\u6e05\u695a\u4f60\u9700\u8981\u4e5c\uff0c\u807d\u4eba\u52f8\u3002"],["\u4e2d\u5409","\u4e00\u958b\u59cb\u6162\uff0c\u4e4b\u5f8c\u6703\u597d\u3002\u6709\u8010\u6027\u3002"],["\u5c0f\u5fc3","\u5514\u597d\u6025\uff0c\u6709\u4eba\u6703\u501f\u4f60\u5605\u904b\u6216\u9322\u3002"],["\u5c0f\u51f6","\u4eca\u65e5\u4f11\u606f\u4e0b\uff0c\u5514\u597d\u505a\u5927\u6c7a\u5b9a\u3002"],["\u8ca1\u904b\u7c64","\u6703\u6709\u610f\u5916\u5c0f\u8ca1\uff0c\u6536\u8d77\u4f62\u3002"],["\u611f\u60c5\u7c64","\u8b1b\u8aaa\u8a71\u6eab\u67d4\u5572\uff0c\u4e00\u53e5\u771f\u5fc3\u8a71\u53ef\u4ee5\u4fee\u88dc\u597d\u591a\u5622\u3002"],["\u65b0\u9580\u7c64","\u820a\u8def\u9582\u57cb\uff0c\u4fc2\u56e0\u70ba\u6709\u66f4\u597d\u5605\u9580\u958b\u7dca\u3002"]]}
-};
-var stemEl=[0,0,1,1,2,2,3,3,4,4],branchEl=[4,2,0,0,2,1,1,2,3,3,2,4],elClass=["wood","fire","earth","metal","water"];
-var times=["7:00 - 9:00 AM","9:00 - 11:00 AM","11:00 AM - 1:00 PM","1:00 - 3:00 PM","3:00 - 5:00 PM","5:00 - 7:00 PM"];
-var shareText="",lastResult=null,lastStick=null;
-var ySel=document.getElementById("year"),mSel=document.getElementById("month"),dSel=document.getElementById("day"),hSel=document.getElementById("hour"),minSel=document.getElementById("minute"),gSel=document.getElementById("gender");
-for(var y=2026;y>=1930;y--)ySel.innerHTML+="<option value='"+y+"'>"+y+"</option>";
-for(var d=1;d<=31;d++)dSel.innerHTML+="<option value='"+d+"'>"+d+"</option>";
-for(var h=0;h<24;h++)hSel.innerHTML+="<option value='"+h+"'>"+(h%12===0?12:h%12)+":00 "+(h<12?"AM":"PM")+"</option>";
-for(var mi=0;mi<60;mi+=5)minSel.innerHTML+="<option value='"+mi+"'>"+(mi<10?"0":"")+mi+"</option>";
-ySel.value="1978";dSel.value="1";hSel.value="12";
-function setText(id,txt){document.getElementById(id).innerHTML=txt}
-function applyLang(){var t=T[lang];
-document.getElementById("langBtn").innerText=(lang==="en"?"\u4e2d\u6587":"English");
-setText("mainTitle",t.title);
-setText("heroText",t.hero);setText("tEnter",t.enter);setText("tName",t.name);setText("tDob",t.dob);setText("tTob",t.tob);setText("tGender",t.gender);setText("tReveal",t.reveal);setText("tToday",t.today);setText("tColor",t.color);setText("tDir",t.dir);setText("tBest",t.best);setText("tAvoid",t.avoid);setText("tAdvice",t.advice);setText("tShare",t.share);setText("tStick",t.stick);setText("tStickDesc",t.stickDesc);setText("tDraw",t.draw);setText("tNote",t.note);
-var oldM=mSel.value||"0";mSel.innerHTML="";for(var m=0;m<12;m++)mSel.innerHTML+="<option value='"+m+"'>"+t.months[m]+"</option>";mSel.value=oldM;
-var oldG=gSel.value||"man";gSel.innerHTML="<option value='man'>"+t.man+"</option><option value='woman'>"+t.woman+"</option>";gSel.value=oldG;
-if(lastResult)renderResult();if(lastStick!==null)renderStick();}
-function toggleLang(){lang=(lang==="en"?"zh":"en");applyLang()}
-function dayIndex(date){var ref=new Date(2026,11,31);var diff=Math.round((new Date(date.getFullYear(),date.getMonth(),date.getDate())-ref)/86400000);return ((15+diff)%60+60)%60}
-function yearIndex(date){var y=date.getFullYear();if(date<new Date(y,1,4))y--;return ((y-4)%60+60)%60}
-function monthIndex(date){var starts=[[1,6,1],[2,4,2],[3,6,3],[4,5,4],[5,6,5],[6,6,6],[7,7,7],[8,8,8],[9,8,9],[10,8,10],[11,7,11],[12,7,0]],branch=0;
-for(var i=0;i<starts.length;i++)if(date>=new Date(date.getFullYear(),starts[i][0]-1,starts[i][1]))branch=starts[i][2];
-var stem=((((yearIndex(date)%10)%5)*2+2)+((branch-2+12)%12))%10;
-for(var j=0;j<60;j++)if(j%10===stem&&j%12===branch)return j;return 0}
-function hourIndex(date,dayIdx){var branch=Math.floor(((date.getHours()+1)%24)/2),stem=(((dayIdx%10)%5)*2+branch)%10;
-for(var i=0;i<60;i++)if(i%10===stem&&i%12===branch)return i;return 0}
-function hashCode(s){var h=0;for(var i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0}return Math.abs(h)}
-function calculate(){var name=document.getElementById("name").value.trim()||"Ray";
-var d=new Date(+ySel.value,+mSel.value,+dSel.value,+hSel.value,+minSel.value),dd=dayIndex(d);
-var pillars=[yearIndex(d),monthIndex(d),dd,hourIndex(d,dd)],counts=[0,0,0,0,0];
-for(var k=0;k<4;k++){counts[stemEl[pillars[k]%10]]++;counts[branchEl[pillars[k]%12]]++}
-var seed=hashCode(d.toDateString()+d.getHours()+new Date().toDateString()),scores=[];
-for(var s=0;s<4;s++)scores[s]=45+((seed>>(s*4))%55);
-lastResult={name:name,pillars:pillars,counts:counts,day:dd,seed:seed,scores:scores,weak:counts.indexOf(Math.min.apply(null,counts)),strong:counts.indexOf(Math.max.apply(null,counts))};
-renderResult();document.getElementById("result").style.display="block";document.getElementById("result").scrollIntoView({behavior:"smooth"})}
-function renderResult(){var t=T[lang],r=lastResult;document.getElementById("hello").innerText=t.hello+r.name;
-var html="";for(var i=0;i<4;i++){var p=r.pillars[i];html+="<div class='pillar'><small>"+t.pillars[i]+"</small><b>"+t.stems[p%10]+(lang==="en"?" ":"")+t.branches[p%12]+"</b><span>"+t.elements[stemEl[p%10]]+" / "+t.elements[branchEl[p%12]]+"</span></div>"}
-document.getElementById("pillars").innerHTML=html;
-var eh="";for(var e=0;e<5;e++)eh+="<div class='el "+elClass[e]+"'>"+t.elements[e]+"<small>"+r.counts[e]+"</small></div>";
-document.getElementById("elements").innerHTML=eh;
-document.getElementById("dayMaster").innerHTML=t.dayMaster(t.stems[r.day%10],t.elements[stemEl[r.day%10]],t.elements[r.strong],t.elements[r.weak]);
-var sh="";for(var s=0;s<4;s++)sh+="<div class='scoreRow'><div class='name'>"+t.scores[s]+"</div><div class='bar'><div class='fill' style='width:"+r.scores[s]+"%'></div></div><div>"+r.scores[s]+"</div></div>";
-document.getElementById("scores").innerHTML=sh;
-document.getElementById("luckyColor").innerText=t.lucky[r.weak].color;
-document.getElementById("luckyDir").innerText=t.lucky[r.weak].dir;
-document.getElementById("bestTime").innerText=times[r.seed%times.length];
-document.getElementById("avoid").innerText=t.avoids[r.seed%t.avoids.length];
-document.getElementById("advice").innerText=t.lucky[r.weak].advice;
-shareText="2027 "+t.scores[0]+" "+r.scores[0]+", "+t.scores[1]+" "+r.scores[1]}
-function drawStick(){lastStick=Math.floor(Math.random()*8);renderStick()}
-function renderStick(){var s=T[lang].sticks[lastStick];document.getElementById("stickTitle").innerText=s[0];document.getElementById("stickText").innerText=s[1];document.getElementById("stickResult").style.display="block"}
-function shareResult(){if(navigator.share)navigator.share({title:"2027 Fortune",text:shareText,url:location.href});
-else if(navigator.clipboard){navigator.clipboard.writeText(shareText+" "+location.href);alert(lang==="zh"?"\u5df2\u8907\u88fd\uff0c\u8cbc\u4ffe\u670b\u53cb\u5c31\u5f97\u3002":"Copied!")}}
-applyLang();
-</script></body></html>
+const Y=document.getElementById('y'),M=document.getElementById('m'),D=document.getElementById('d');
+for(let i=2026;i>=1920;i--)Y.innerHTML+=`<option>${i}</option>`;
+for(let i=1;i<=12;i++)M.innerHTML+=`<option>${i}</option>`;
+for(let i=1;i<=31;i++)D.innerHTML+=`<option>${i}</option>`;
+
+const saved=JSON.parse(localStorage.getItem('goodLuckBirthday')||'null');
+if(saved){Y.value=saved.y;M.value=saved.m;D.value=saved.d;}
+
+function seed(s){let h=0;for(let c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
+function pick(a,n){return a[n%a.length]}
+
+function calc(){
+  const y=+Y.value,m=+M.value,d=+D.value;
+  localStorage.setItem('goodLuckBirthday',JSON.stringify({y,m,d}));
+
+  const animals=['猴','雞','狗','豬','鼠','牛','虎','兔','龍','蛇','馬','羊'];
+  const animal=animals[y%12];
+  const today=new Date().toISOString().slice(0,10);
+  const n=seed(y+'-'+m+'-'+d+'-'+today);
+  const score=60+(n%41);
+  const stars='★'.repeat(Math.round(score/20))+'☆'.repeat(5-Math.round(score/20));
+
+  const colors=['紅色','金色','紫色','綠色','粉紅色','黃色','藍色','白色'];
+  const dirs=['東方','南方','西方','北方','東南方','西南方','東北方','西北方'];
+  const good=['求財','見貴人','簽約','表白','買嘢','出門','學習','拜神'];
+  const bad=['借錢','衝動投資','同人嗌交','捱夜','做擔保','亂買嘢'];
+
+  let luck='平穩向好，宜守不宜攻，穩中求進最著數。';
+  let warn='你2027年唔係犯太歲，運勢相對平穩。';
+  if(animal==='羊'){luck='值太歲年，變化較多，凡事低調，唔好衝動轉工投資。';warn='你今年犯太歲，建議拜太歲、戴紅繩、做事留一手。';}
+  if(animal==='牛'){luck='沖太歲年，工作同感情易有變動，變中反而有新機會。';warn='你今年沖太歲，出門小心，唔好同人硬碰硬。';}
+  if(animal==='狗'){luck='刑太歲年，易有口舌是非，少講兩句，財運反而守得住。';warn='你今年刑太歲，小心合約同借貸。';}
+  if(animal==='鼠'){luck='害太歲年，易遇小人，交友投資要睇清楚。';warn='你今年害太歲，唔好亂做擔保。';}
+  if(['兔','馬','豬'].includes(animal))luck='今年貴人運唔錯，事業財運都有機會升，適合主動爭取。';
+  if(['虎','龍','蛇'].includes(animal))luck='今年財運漸旺，偏財有驚喜，但唔好貪心，見好就收。';
+
+  document.getElementById('out').innerHTML=`
+  <div class="card">
+    <h2>你今日運程</h2>
+    <div class="big">屬${animal}・今日運勢 ${score}分</div>
+    <div class="star">${stars}</div>
+    <p><b>整體：</b>${pick(['今日貴人運強，做事事半功倍。','今日財運唔錯，有意外驚喜。','今日平穩，適合處理重要事情。','今日桃花旺，人緣特別好。','今日宜低調，唔好衝動決定。'],n)}</p>
+    <p><b>財運：</b>${pick(['正財穩陣，偏財有機會。','今日唔宜大額投資，小注怡情。','有機會收到好消息，財運向好。','守財為主，唔好亂使錢。'],n>>2)}</p>
+    <p><b>幸運顏色：</b>${pick(colors,n>>3)}<br>
+    <b>幸運數字：</b>${n%9+1}、${(n>>4)%9+1}、${(n>>5)%9+1}<br>
+    <b>幸運方向：</b>${pick(dirs,n>>6)}<br>
+    <b>今日宜：</b>${pick(good,n>>7)}<br>
+    <b>今日忌：</b>${pick(bad,n>>8)}</p>
+  </div>
+
+  <div class="card">
+    <h2>2027免費流年運程</h2>
+    <div class="big">你屬${animal}</div>
+    <p><b>2027整體運：</b>${luck}</p>
+    <p><b>犯太歲提示：</b>${warn}</p>
+    <p><b>財運：</b>正財穩陣，偏財小試怡情，唔好借錢投資。</p>
+    <p><b>事業：</b>上半年打好基礎，下半年有貴人扶持，適合爭取升職加薪。</p>
+    <p><b>感情：</b>有伴者多溝通，單身者秋天桃花最旺。</p>
+    <p><b>健康：</b>注意睡眠同腸胃，唔好捱夜，多做運動。</p>
+    <p class="free">以上2027運程完全免費，歡迎分享俾朋友一齊睇</p>
+  </div>`;
+  window.scrollTo({top:document.getElementById('out').offsetTop-10,behavior:'smooth'});
+}
+
+function clearSave(){
+  localStorage.removeItem('goodLuckBirthday');
+  alert('已經清除記住嘅生日');
+}
+
+function share(){
+  const data={title:'2027免費全新運程',text:'完全免費，入生日即睇今日運程同2027流年，唔使登記，唔使俾錢。',url:location.href};
+  if(navigator.share)navigator.share(data);
+  else{navigator.clipboard.writeText(location.href);alert('已經複製連結，可以貼去Facebook分享');}
+}
+
+if(saved)calc();
+</script>
+</body>
+</html>
