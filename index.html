@@ -20,19 +20,24 @@ label{font-size:17px}
 select,input{width:100%;font-size:19px;padding:12px;margin:6px 0 16px;border:1px solid #8ec9e8;border-radius:9px;background:#fff;color:#1677c8;box-sizing:border-box}
 .go{width:100%;font-size:21px;font-weight:bold;background:#c00000;color:#fff;border:none;border-radius:11px;padding:15px}
 .nameBtn{width:100%;font-size:19px;font-weight:bold;background:#7b2d8b;color:#fff;border:none;border-radius:11px;padding:14px;margin-top:10px}
+.yearBtn{width:100%;font-size:19px;font-weight:bold;background:#d9a441;color:#fff;border:none;border-radius:11px;padding:14px;margin-top:10px}
 .clear{width:100%;font-size:17px;background:#7a7a7a;color:#fff;border:none;border-radius:11px;padding:13px;margin-top:10px}
 .shareBlue{width:100%;font-size:19px;font-weight:bold;background:#1677c8;color:#fff;border:none;border-radius:11px;padding:14px;margin-top:10px}
 #saved{color:#c00000;text-align:center;font-weight:bold;display:none}
-#result,#daily,#nameResult{font-size:17px;line-height:1.7;display:none;margin-top:16px}
-#result b,#daily b,#nameResult b{color:#c00000}
-#daily,#nameResult{background:#fff;border:2px dashed #d9a441;border-radius:12px;padding:14px}
-#daily h3,#nameResult h3{color:#c00000;text-align:center;margin:0 0 8px}
+#result,#daily,#nameResult,#yearResult{font-size:17px;line-height:1.7;display:none;margin-top:16px}
+#result b,#daily b,#nameResult b,#yearResult b{color:#c00000}
+#daily,#nameResult,#yearResult{background:#fff;border:2px dashed #d9a441;border-radius:12px;padding:14px}
+#daily h3,#nameResult h3,#yearResult h3{color:#c00000;text-align:center;margin:0 0 8px}
 .bigName{font-size:34px;font-weight:bold;color:#7b2d8b;text-align:center}
 small{color:#ffd9d9}
 .visitors{margin-top:22px;font-size:17px}
+#memberBar{max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+#memberBar button{font-size:15px;font-weight:bold;padding:9px 16px;border:none;border-radius:10px;background:#c00000;color:#fff;white-space:nowrap}
+#memberBar button.login{background:#7b2d8b}
 #fbBox{display:none;max-width:420px;margin:14px auto;background:#fff;color:#222;border-radius:16px;padding:16px;text-align:center}
 #fbBox button{font-size:16px;font-weight:bold;padding:11px 16px;border:none;border-radius:10px;background:#7b2d8b;color:#fff}
 #fbBox button.grey{background:#eee;color:#333}
+.yearRow{border-top:1px solid #f0d9a0;padding:10px 0}
 </style>
 </head>
 <body>
@@ -42,6 +47,12 @@ small{color:#ffd9d9}
 </div>
 <h1 id="title">🧧 2027全新免費運程 🧧</h1>
 <p class="sub" id="sub">完全免費・唔使登記・唔使俾錢</p>
+
+<div id="memberBar">
+  <span id="memberStatus">👤 未登入・會員功能未解鎖</span>
+  <button id="memberBtn" class="login" onclick="memberBtnClick()">登入 / 免費登記</button>
+</div>
+
 <div class="box">
 <h2 id="label">入你嘅出生年月日</h2>
 <label id="yLabel">出生年份</label>
@@ -57,19 +68,20 @@ small{color:#ffd9d9}
 <option value="neutral">中性名</option>
 </select>
 <button class="go" id="goBtn" onclick="fortune()">免費睇運程</button>
-<button class="nameBtn" id="nameBtn" onclick="nameBtnClick()">🔤 免費英文名建議（免費登記會員）</button>
+<button class="nameBtn" id="nameBtn" onclick="memberFeature('name')">🔒 免費英文名建議（免費登記會員）</button>
+<button class="yearBtn" id="yearBtn" onclick="memberFeature('yearly')">🔒 流年運程 2027-2031（免費登記會員）</button>
 <button class="clear" id="clearBtn" onclick="clearSaved()">清除記住嘅生日</button>
 <button class="shareBlue" id="shareBtn" onclick="share()">📤 分享給其他人</button>
 <p id="saved">已經記住你生日，下次唔使再入</p>
 <div id="result"></div>
 <div id="nameResult"></div>
+<div id="yearResult"></div>
 <div id="daily"></div>
 </div>
 
 <div id="fbBox">
   <b style="font-size:19px;color:#7b2d8b">🍀 免費登記會員</b>
-  <p style="font-size:14px;color:#666">登記完即刻解鎖英文名建議，完全免費</p>
-  <div id="fbUser" style="font-size:13px;color:#888;margin:6px 0">未登入</div>
+  <p style="font-size:14px;color:#666">登記完即刻解鎖英文名同流年運程，完全免費</p>
   <input id="fbEmail" type="email" placeholder="電郵">
   <input id="fbPass" type="password" placeholder="密碼（最少6個字）">
   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
@@ -87,25 +99,27 @@ small{color:#ffd9d9}
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat">
 </p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=19";
-window.fbUser=null; window.wantName=false;
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=20";
+window.fbUser=null; window.wantAction="";
 const T={
-zh:{title:"🧧 2027全新免費運程 🧧",sub:"完全免費・唔使登記・唔使俾錢",label:"入你嘅出生年月日",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameBtn:"🔤 免費英文名建議（免費登記會員）",clear:"清除記住嘅生日",cleared:"已經清除生日同會員登記",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",
+zh:{title:"🧧 2027全新免費運程 🧧",sub:"完全免費・唔使登記・唔使俾錢",label:"入你嘅出生年月日",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameLock:"🔒 免費英文名建議（免費登記會員）",nameOpen:"🔤 免費英文名建議（已解鎖）",yearLock:"🔒 流年運程 2027-2031（免費登記會員）",yearOpen:"📈 流年運程 2027-2031（已解鎖）",clear:"清除記住嘅生日",cleared:"已經清除生日",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",yearTitle:"📈 你嘅流年運程",notLogin:"👤 未登入・會員功能未解鎖",loginBtn:"登入 / 免費登記",logoutBtn:"登出",loggedIn:"✅ 已登入：",
 wealth:["偏財運好旺，有機會中獎同有意外之財","正財穩定，儲到錢，唔好亂投資","財運先慢後快，下半年明顯好轉","有貴人帶財，合作搵錢最有利"],
 career:["事業有新機會，夠膽試新嘢會成功","工作順利，上司賞識你","適合自己做生意同搞網上嘢","上半年辛苦啲，下半年收成"],
 love:["桃花運旺，單身有機會識到啱嘅人","感情穩定，多啲陪屋企人","人緣特別好，朋友幫到你","貴人運強，出門遇貴人"],
 health:["健康唔錯，記得瞓多啲","注意腸胃，少食生冷嘢","多做運動，精神會好好多","小心腰骨，唔好坐太耐"],
 daily:["今日財運特別旺，買嘢有機會平啲","今日貴人運強，有事開口問人幫","今日適合做重要決定，唔好拖","今日人緣好，適合見朋友傾合作","今日小心使錢，唔好衝動買嘢","今日精神好好，適合做運動同出街","今日有小驚喜，留意身邊嘅好消息"],
 gamble:["偏財運旺，可以小注怡情，贏咗就收手，唔好貪心","偏財運一般，玩下好喇，唔好大注，輸咗唔好追","偏財運弱，今日唔好賭，收工休息，聽日再嚟"],
+yearTips:["呢年適合開新計劃，貴人運強","呢年財運上升，適合儲錢同投資自己","呢年事業有突破，夠膽轉變會有收穫","呢年宜守不宜攻，健康同屋企最重要","呢年桃花同人緣旺，合作機會多","呢年偏財運唔錯，但記得見好就收"],
 colors:["紅色","金色","綠色","紫色","黃色","藍色"],
 r:["2027總運程","分","財運","事業","感情人緣","健康","幸運數字","幸運顏色","最旺月份","月","今日運程","今日幸運數字","今日幸運顏色","今日提示","今日偏財運"]},
-en:{title:"🧧 Free Fortune 2027 🧧",sub:"Completely Free・No Sign Up・No Payment",label:"Enter Your Birth Date",y:"Birth Year",m:"Birth Month",d:"Birth Day",g:"English Name Type",boy:"Boy Name",girl:"Girl Name",neutral:"Neutral Name",go:"Get My Free Fortune",nameBtn:"🔤 Free English Name (Free Membership)",clear:"Clear Saved Birthday",cleared:"Birthday and membership cleared",saved:"Birthday saved, no need to enter again next time",share:"📤 Share With Others",visitors:"Visitors",members:"Registered Member Visitors",note:"For entertainment only. Wishing you health and prosperity in 2027!",copied:"Copied! Paste it to your friends on WhatsApp",dailyTitle:"📅 Today's Daily Fortune",dailyDate:"Today",welcome:"You are now a free member",nameTitle:"🔤 Your English Name Suggestion",meaning:"Meaning",based:"Chosen from your birth date, this name matches your fortune best",
+en:{title:"🧧 Free Fortune 2027 🧧",sub:"Completely Free・No Sign Up・No Payment",label:"Enter Your Birth Date",y:"Birth Year",m:"Birth Month",d:"Birth Day",g:"English Name Type",boy:"Boy Name",girl:"Girl Name",neutral:"Neutral Name",go:"Get My Free Fortune",nameLock:"🔒 Free English Name (Free Membership)",nameOpen:"🔤 Free English Name (Unlocked)",yearLock:"🔒 Yearly Fortune 2027-2031 (Free Membership)",yearOpen:"📈 Yearly Fortune 2027-2031 (Unlocked)",clear:"Clear Saved Birthday",cleared:"Birthday cleared",saved:"Birthday saved, no need to enter again next time",share:"📤 Share With Others",visitors:"Visitors",members:"Registered Member Visitors",note:"For entertainment only. Wishing you health and prosperity in 2027!",copied:"Copied! Paste it to your friends on WhatsApp",dailyTitle:"📅 Today's Daily Fortune",dailyDate:"Today",welcome:"You are now a free member",nameTitle:"🔤 Your English Name Suggestion",meaning:"Meaning",based:"Chosen from your birth date, this name matches your fortune best",yearTitle:"📈 Your Yearly Fortune",notLogin:"👤 Not logged in・Member features locked",loginBtn:"Log In / Free Sign Up",logoutBtn:"Log Out",loggedIn:"✅ Logged in: ",
 wealth:["Great luck with windfalls and prizes","Stable income, good for saving, avoid risky investments","Money luck improves strongly in the second half of the year","A helpful person brings you money, partnerships work best"],
 career:["New career opportunities, be brave and try new things","Work goes smoothly, your boss appreciates you","Good year for your own business and online projects","Hard work early in the year, rewards later"],
 love:["Strong romance luck, singles may meet the right person","Stable relationships, spend more time with family","Great popularity, friends will help you","Strong benefactor luck wherever you go"],
 health:["Good health, remember to sleep more","Watch your stomach, avoid too much cold food","Exercise more and your energy will improve","Take care of your back, do not sit too long"],
 daily:["Great money luck today, you may find a bargain","Strong benefactor luck today, ask for help if needed","Good day for important decisions, do not delay","Great popularity today, meet friends and talk business","Be careful with spending today, avoid impulse buying","Full of energy today, good for exercise and going out","A small surprise today, watch for good news"],
 gamble:["Strong windfall luck, small bets only for fun, stop when you win","Average windfall luck, play small only, do not chase losses","Weak windfall luck, do not gamble today, rest and try tomorrow"],
+yearTips:["Good year for new plans, strong benefactor luck","Money luck rises, good for saving and investing in yourself","Career breakthrough, brave changes bring rewards","Play safe this year, health and family come first","Great romance and popularity, many partnership chances","Good windfall luck, but know when to stop"],
 colors:["Red","Gold","Green","Purple","Yellow","Blue"],
 r:["Your 2027 Fortune","points","Wealth","Career","Love and Friends","Health","Lucky Number","Lucky Colour","Luckiest Month","month","Today's Fortune","Today's Lucky Number","Today's Lucky Colour","Today's Tip","Today's Windfall Luck"]}
 };
@@ -119,37 +133,57 @@ for(let m=1;m<=12;m++) month.innerHTML+="<option>"+m+"</option>";
 for(let d=1;d<=31;d++) day.innerHTML+="<option>"+d+"</option>";
 let old=localStorage.getItem("birthday");
 if(old){let p=old.split("-");year.value=p[0];month.value=p[1];day.value=p[2];saved.style.display="block";showDaily();}
+function updateMemberUI(){
+  let t=T[lang];
+  if(window.fbUser){
+    memberStatus.textContent=t.loggedIn+window.fbUser.email;
+    memberBtn.textContent=t.logoutBtn; memberBtn.className="";
+    nameBtn.textContent=t.nameOpen; yearBtn.textContent=t.yearOpen;
+  }else{
+    memberStatus.textContent=t.notLogin;
+    memberBtn.textContent=t.loginBtn; memberBtn.className="login";
+    nameBtn.textContent=t.nameLock; yearBtn.textContent=t.yearLock;
+    nameResult.style.display="none"; yearResult.style.display="none";
+  }
+}
+function showLogin(action){
+  window.wantAction=action||"";
+  fbBox.style.display="block";
+  fbBox.scrollIntoView({behavior:"smooth"});
+  setTimeout(()=>fbEmail.focus(),500);
+}
+function memberBtnClick(){
+  if(window.fbUser){ if(window.fbLogout) window.fbLogout(); }
+  else showLogin("");
+}
+function memberFeature(action){
+  if(window.fbUser){
+    if(action=="name") englishName(); else yearly();
+  }else showLogin(action);
+}
 function setLang(l){
   lang=l;btnZh.className=l=="zh"?"on":"";btnEn.className=l=="en"?"on":"";
   let t=T[l];title.textContent=t.title;sub.textContent=t.sub;label.textContent=t.label;
   yLabel.textContent=t.y;mLabel.textContent=t.m;dLabel.textContent=t.d;gLabel.textContent=t.g;
   gender.options[0].text=t.boy;gender.options[1].text=t.girl;gender.options[2].text=t.neutral;
-  goBtn.textContent=t.go;nameBtn.textContent=t.nameBtn;clearBtn.textContent=t.clear;saved.textContent=t.saved;
+  goBtn.textContent=t.go;clearBtn.textContent=t.clear;saved.textContent=t.saved;
   shareBtn.textContent=t.share;visitors.textContent=t.visitors;membersLabel.textContent=t.members;note.textContent=t.note;
+  updateMemberUI();
   if(result.style.display=="block") fortune(); else if(daily.style.display=="block") showDaily();
 }
 function clearSaved(){
-  localStorage.removeItem("birthday");localStorage.removeItem("member");localStorage.removeItem("memberName");
-  if(window.fbLogout) window.fbLogout();
-  saved.style.display="none";daily.style.display="none";result.style.display="none";nameResult.style.display="none";
+  localStorage.removeItem("birthday");
+  saved.style.display="none";daily.style.display="none";result.style.display="none";
   year.value=2026;month.value=1;day.value=1;
   alert(T[lang].cleared);
 }
-function nameBtnClick(){
-  if(window.fbUser){ englishName(); }
-  else{
-    window.wantName=true;
-    fbBox.style.display="block";
-    fbBox.scrollIntoView({behavior:"smooth"});
-    setTimeout(()=>fbEmail.focus(),500);
-  }
-}
-function englishName(){
-  let t=T[lang];
-  localStorage.setItem("member","1");
-  let seed=year.value*10000+month.value*100+ +day.value;
+function saveBirthday(){
   localStorage.setItem("birthday",year.value+"-"+month.value+"-"+day.value);
   saved.style.display="block";
+}
+function englishName(){
+  let t=T[lang]; saveBirthday();
+  let seed=year.value*10000+month.value*100+ +day.value;
   let list=NAMES[gender.value],pick=list[seed%list.length],pick2=list[(seed+5)%list.length];
   nameResult.innerHTML="<h3>"+t.nameTitle+"</h3>"+
   "<p>👋 <b>"+t.welcome+"</b></p>"+
@@ -159,6 +193,22 @@ function englishName(){
   "<p>✨ <b>2nd:</b> "+pick2[0]+"（"+pick2[1]+"）</p>";
   nameResult.style.display="block";
   nameResult.scrollIntoView({behavior:"smooth"});
+}
+function yearly(){
+  let t=T[lang]; saveBirthday();
+  let seed=year.value*10000+month.value*100+ +day.value;
+  let html="<h3>"+t.yearTitle+"</h3>";
+  for(let y=2027;y<=2031;y++){
+    let s=seed+y*37;
+    let score=68+(s%32);
+    html+="<div class='yearRow'><p>📅 <b>"+y+"："+score+" "+t.r[1]+"</b></p>"+
+    "<p>💰 <b>"+t.r[2]+"：</b>"+t.wealth[s%t.wealth.length]+"</p>"+
+    "<p>💡 "+t.yearTips[(s+3)%t.yearTips.length]+"</p>"+
+    "<p>🍀 <b>"+t.r[6]+"：</b>"+((s%49)+1)+"　<b>"+t.r[7]+"：</b>"+t.colors[s%t.colors.length]+"</p></div>";
+  }
+  yearResult.innerHTML=html;
+  yearResult.style.display="block";
+  yearResult.scrollIntoView({behavior:"smooth"});
 }
 function showDaily(){
   let t=T[lang],now=new Date();
@@ -175,8 +225,7 @@ function showDaily(){
 }
 function fortune(){
   let t=T[lang],seed=year.value*10000+month.value*100+ +day.value;
-  localStorage.setItem("birthday",year.value+"-"+month.value+"-"+day.value);
-  saved.style.display="block";
+  saveBirthday();
   function pick(a,n){return a[(seed+n*37)%a.length];}
   let score=75+(seed%25);
   result.innerHTML="<p>⭐ <b>"+t.r[0]+"："+score+" "+t.r[1]+"</b></p>"+
@@ -188,12 +237,13 @@ function fortune(){
   "<p>📅 <b>"+t.r[8]+"：</b>"+((seed%12)+1)+t.r[9]+"</p>";
   result.style.display="block";
   showDaily();
-  shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=19";
+  shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=20";
 }
 function share(){
-  if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=19"});}
+  if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=20"});}
   else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
+updateMemberUI();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -221,14 +271,13 @@ $("fbLogin").onclick = async () => {
 };
 onAuthStateChanged(auth, async u => {
   window.fbUser = u;
-  $("fbUser").innerText = u ? "已登入：" + u.email : "未登入";
+  updateMemberUI();
   if(u){
     try{ await setDoc(doc(db,"members",u.uid),{email:u.email,birthday:localStorage.getItem("birthday")||"",updatedAt:serverTimestamp()},{merge:true}); }catch(e){}
-    if(window.wantName){
-      window.wantName=false;
-      $("fbBox").style.display="none";
-      englishName();
-    }
+    $("fbBox").style.display="none";
+    if(window.wantAction=="name") englishName();
+    else if(window.wantAction=="yearly") yearly();
+    window.wantAction="";
   }
 });
 </script>
