@@ -169,5 +169,46 @@ function share(){
   else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 </script>
+  <div style="max-width:420px;margin:14px auto;background:#fff;border-radius:16px;padding:14px;text-align:center">
+  <b>🍀 儲存我嘅運程</b>
+  <div id="fbUser" style="font-size:13px;color:#888;margin:6px 0">未登入</div>
+  <input id="fbEmail" type="email" placeholder="電郵" style="width:100%;padding:10px;margin:4px 0;border:1px solid #ddd;border-radius:10px">
+  <input id="fbPass" type="password" placeholder="密碼（最少6個字）" style="width:100%;padding:10px;margin:4px 0;border:1px solid #ddd;border-radius:10px">
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:8px;flex-wrap:wrap">
+    <button id="fbRegister">註冊</button>
+    <button id="fbLogin">登入</button>
+    <button id="fbLogout">登出</button>
+    <button id="fbSave">儲存運程</button>
+  </div>
+  <div id="fbMsg" style="font-size:13px;margin-top:8px"></div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app = initializeApp({
+  apiKey: "AIzaSyBavXssqqq4P4mFZ6S25SNAea5YXg_gII0",
+  authDomain: "good-luck-ff49e.firebaseapp.com",
+  projectId: "good-luck-ff49e",
+  storageBucket: "good-luck-ff49e.firebasestorage.app",
+  messagingSenderId: "666767167290",
+  appId: "1:666767167290:web:a40146822a498240424a03"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const msg = t => $("fbMsg").innerText = t;
+$("fbRegister").onclick = async () => { try { await createUserWithEmailAndPassword(auth, $("fbEmail").value.trim(), $("fbPass").value); msg("註冊成功！"); } catch(e){ msg("註冊唔到：" + e.message); } };
+$("fbLogin").onclick = async () => { try { await signInWithEmailAndPassword(auth, $("fbEmail").value.trim(), $("fbPass").value); msg("登入成功！"); } catch(e){ msg("登入唔到，檢查電郵同密碼"); } };
+$("fbLogout").onclick = () => signOut(auth);
+$("fbSave").onclick = async () => {
+  if (!auth.currentUser) return msg("要登入先儲存到");
+  const text = (typeof shareText !== "undefined" && shareText) ? shareText : document.body.innerText;
+  try {
+    await setDoc(doc(db, "fortunes", auth.currentUser.uid), { email: auth.currentUser.email, fortune: text, updatedAt: serverTimestamp() }, { merge: true });
+    msg("儲存咗你嘅運程喇 🍀");
+  } catch(e){ msg("儲存唔到：" + e.message); }
+};
+onAuthStateChanged(auth, u => $("fbUser").innerText = u ? "已登入：" + u.email : "未登入");
+</script>
 </body>
 </html>
