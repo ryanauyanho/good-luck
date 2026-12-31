@@ -3,57 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027免費全新運程 Free Fortune 2027</title>
-<meta property="og:title" content="2027免費全新運程 Free Fortune 2027">
-<meta property="og:description" content="入出生年月日，免費睇2027運程 Enter your birth date for your free 2027 fortune">
+<title>免費財富 2027</title>
+<meta property="og:title" content="免費財富 2027">
+<meta property="og:description" content="完全免費・無須註冊・無需付費">
 <style>
 body{margin:0;font-family:sans-serif;background:linear-gradient(#8b0000,#c00000);color:#fff;text-align:center;padding:20px}
-h1{color:#ffd700;font-size:32px;margin:15px 0 5px}
-.sub{color:#ffe9a8;margin-bottom:20px}
-.box{background:rgba(255,255,255,.12);border:2px solid #ffd700;border-radius:16px;padding:20px;max-width:480px;margin:auto}
+h1{color:#ffd700;font-size:34px;margin:15px 0 5px}
+.sub{color:#ffe9a8;margin-bottom:18px;font-weight:bold}
+.lang button{width:auto;padding:10px 24px;font-size:17px;background:#fff;color:#8b0000;border:none;border-radius:10px;font-weight:bold;margin:0 4px}
+.lang button.on{background:#ffd700}
+.box{background:rgba(255,255,255,.12);border:2px solid #ffd700;border-radius:16px;padding:20px;max-width:480px;margin:18px auto}
 input{font-size:20px;padding:12px;border-radius:10px;border:none;width:90%}
 button{font-size:21px;font-weight:bold;background:#ffd700;color:#8b0000;border:none;border-radius:12px;padding:14px;margin-top:16px;width:95%}
-.lang button{width:auto;padding:9px 24px;font-size:17px;background:#fff}
-.lang button.on{background:#ffd700}
+.clear{background:#7a7a7a;color:#fff;font-size:17px}
+.share{background:#fff;color:#c00000}
+#saved{color:#ffd700;font-weight:bold;display:none}
 #result{text-align:left;font-size:18px;line-height:1.7;margin-top:20px;display:none}
 #result b{color:#ffd700}
-.share{background:#fff;color:#c00000}
 small{color:#ffd9d9}
 </style>
 </head>
 <body>
 <div class="lang">
-<button id="btnZh" class="on" onclick="setLang('zh')">中文</button>
-<button id="btnEn" onclick="setLang('en')">English</button>
+<button id="btnZh" class="on" onclick="setLang('zh')">繁體中文</button>
+<button id="btnEn" onclick="setLang('en')">英語</button>
 </div>
 
-<h1 id="title">🧧 2027免費全新運程 🧧</h1>
-<p class="sub" id="sub">入你嘅出生年月日，即刻睇2027年運程</p>
+<h1 id="title">🧧 免費財富 2027 🧧</h1>
+<p class="sub" id="sub">完全免費・無須註冊・無需付費</p>
 
 <div class="box">
-<p id="label">👇 入你嘅出生年月日</p>
+<p id="label">請輸入您的出生日期</p>
 <input type="date" id="birth">
-<button id="goBtn" onclick="fortune()">免費睇運程</button>
+<button id="goBtn" onclick="fortune()">查看免費運勢</button>
+<button class="clear" id="clearBtn" onclick="clearSaved()">清除已儲存的生日</button>
+<p id="saved">已儲存到您的手機，下次無需再次輸入</p>
 <div id="result"></div>
 <button class="share" id="shareBtn" style="display:none" onclick="share()">📤 分享俾朋友</button>
 </div>
 
 <p><span id="visitors">參觀人數</span><br>
-<img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fryanauyanho.github.io&count_bg=%23FFD700&title_bg=%23555555&title=visitors&edge_flat=false">
+<img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io&label=Visitors&labelColor=%23555555&countColor=%23c00000&style=flat">
 </p>
 <small id="note">只供娛樂參考，祝你2027年身體健康，財源廣進！</small>
 
 <script>
-let lang="zh", shareText="";
+let lang="zh",shareText="";
 const T={
-zh:{title:"🧧 2027免費全新運程 🧧",sub:"入你嘅出生年月日，即刻睇2027年運程",label:"👇 入你嘅出生年月日",go:"免費睇運程",share:"📤 分享俾朋友",visitors:"參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",alert:"請先入你嘅出生年月日呀",copied:"已經複製好，去WhatsApp貼俾朋友啦",
+zh:{title:"🧧 免費財富 2027 🧧",sub:"完全免費・無須註冊・無需付費",label:"請輸入您的出生日期",go:"查看免費運勢",clear:"清除已儲存的生日",saved:"已儲存到您的手機，下次無需再次輸入",share:"📤 分享俾朋友",visitors:"參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",alert:"請先輸入您的出生日期",copied:"已經複製好，去WhatsApp貼俾朋友啦",
 wealth:["偏財運好旺，有機會中獎同有意外之財","正財穩定，儲到錢，唔好亂投資","財運先慢後快，下半年明顯好轉","有貴人帶財，合作搵錢最有利"],
 career:["事業有新機會，夠膽試新嘢會成功","工作順利，上司賞識你","適合自己做生意同搞網上嘢","上半年辛苦啲，下半年收成"],
 love:["桃花運旺，單身有機會識到啱嘅人","感情穩定，多啲陪屋企人","人緣特別好，朋友幫到你","貴人運強，出門遇貴人"],
 health:["健康唔錯，記得瞓多啲","注意腸胃，少食生冷嘢","多做運動，精神會好好多","小心腰骨，唔好坐太耐"],
 colors:["紅色","金色","綠色","紫色","黃色","藍色"],
 r:["2027總運程","分","財運","事業","感情人緣","健康","幸運數字","幸運顏色","最旺月份","月"]},
-en:{title:"🧧 Free Fortune 2027 🧧",sub:"Enter your birth date to see your 2027 fortune",label:"👇 Enter your birth date",go:"Get My Free Fortune",share:"📤 Share With Friends",visitors:"Visitors",note:"For entertainment only. Wishing you health and prosperity in 2027!",alert:"Please enter your birth date first",copied:"Copied! Paste it to your friends on WhatsApp",
+en:{title:"🧧 Free Wealth 2027 🧧",sub:"Completely Free・No Sign Up・No Payment",label:"Please Enter Your Birth Date",go:"View Free Fortune",clear:"Clear Saved Birthday",saved:"Saved on your phone, no need to enter again next time",share:"📤 Share With Friends",visitors:"Visitors",note:"For entertainment only. Wishing you health and prosperity in 2027!",alert:"Please enter your birth date first",copied:"Copied! Paste it to your friends on WhatsApp",
 wealth:["Great luck with windfalls and prizes","Stable income, good for saving, avoid risky investments","Money luck improves strongly in the second half of the year","A helpful person brings you money, partnerships work best"],
 career:["New career opportunities, be brave and try new things","Work goes smoothly, your boss appreciates you","Good year for your own business and online projects","Hard work early in the year, rewards later"],
 love:["Strong romance luck, singles may meet the right person","Stable relationships, spend more time with family","Great popularity, friends will help you","Strong benefactor luck wherever you go"],
@@ -61,35 +65,35 @@ health:["Good health, remember to sleep more","Watch your stomach, avoid too muc
 colors:["Red","Gold","Green","Purple","Yellow","Blue"],
 r:["Your 2027 Fortune","points","Wealth","Career","Love and Friends","Health","Lucky Number","Lucky Colour","Luckiest Month",""]}
 };
+let old=localStorage.getItem("birthday");
+if(old){birth.value=old;saved.style.display="block";}
 function setLang(l){
-  lang=l;
-  document.getElementById("btnZh").className=l=="zh"?"on":"";
-  document.getElementById("btnEn").className=l=="en"?"on":"";
-  let t=T[l];
-  title.textContent=t.title; sub.textContent=t.sub; label.textContent=t.label;
-  goBtn.textContent=t.go; shareBtn.textContent=t.share;
-  visitors.textContent=t.visitors; note.textContent=t.note;
+  lang=l;btnZh.className=l=="zh"?"on":"";btnEn.className=l=="en"?"on":"";
+  let t=T[l];title.textContent=t.title;sub.textContent=t.sub;label.textContent=t.label;
+  goBtn.textContent=t.go;clearBtn.textContent=t.clear;saved.textContent=t.saved;
+  shareBtn.textContent=t.share;visitors.textContent=t.visitors;note.textContent=t.note;
   if(result.style.display=="block") fortune();
 }
+function clearSaved(){localStorage.removeItem("birthday");birth.value="";saved.style.display="none";}
 function fortune(){
-  let v=document.getElementById("birth").value, t=T[lang];
+  let v=birth.value,t=T[lang];
   if(!v){alert(t.alert);return;}
-  let d=new Date(v), seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  localStorage.setItem("birthday",v);saved.style.display="block";
+  let d=new Date(v),seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
   function pick(a,n){return a[(seed+n*37)%a.length];}
-  let score=75+(seed%25), num=(seed%49)+1, month=(seed%12)+1;
-  result.innerHTML=
-  "<p>⭐ <b>"+t.r[0]+"："+score+" "+t.r[1]+"</b></p>"+
+  let score=75+(seed%25);
+  result.innerHTML="<p>⭐ <b>"+t.r[0]+"："+score+" "+t.r[1]+"</b></p>"+
   "<p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p>"+
   "<p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p>"+
   "<p>❤️ <b>"+t.r[4]+"：</b>"+pick(t.love,3)+"</p>"+
   "<p>🏥 <b>"+t.r[5]+"：</b>"+pick(t.health,4)+"</p>"+
-  "<p>🍀 <b>"+t.r[6]+"：</b>"+num+"　<b>"+t.r[7]+"：</b>"+pick(t.colors,5)+"</p>"+
-  "<p>📅 <b>"+t.r[8]+"：</b>"+month+t.r[9]+"</p>";
-  result.style.display="block"; shareBtn.style.display="block";
-  shareText="🧧2027運程"+score+"分！Free Fortune 2027: https://ryanauyanho.github.io/?v=4";
+  "<p>🍀 <b>"+t.r[6]+"：</b>"+((seed%49)+1)+"　<b>"+t.r[7]+"：</b>"+pick(t.colors,5)+"</p>"+
+  "<p>📅 <b>"+t.r[8]+"：</b>"+((seed%12)+1)+t.r[9]+"</p>";
+  result.style.display="block";shareBtn.style.display="block";
+  shareText="🧧免費財富2027，我運程"+score+"分！https://ryanauyanho.github.io/?v=6";
 }
 function share(){
-  if(navigator.share){navigator.share({title:"2027免費全新運程 Free Fortune 2027",text:shareText,url:"https://ryanauyanho.github.io/?v=4"});}
+  if(navigator.share){navigator.share({title:"免費財富 2027",text:shareText,url:"https://ryanauyanho.github.io/?v=6"});}
   else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 </script>
