@@ -46,6 +46,7 @@ small{color:#ffd9d9}
 #payBox{display:none;max-width:460px;margin:14px auto;background:#2b0a3d;color:#fff;border:3px solid #ffd700;border-radius:16px;padding:18px;text-align:center;line-height:1.7}
 #payBox b{color:#ffd700;font-size:20px}
 #payBox a{display:block;background:#ffd700;color:#7b2d8b;font-size:20px;font-weight:bold;text-decoration:none;border-radius:11px;padding:14px;margin-top:12px}
+#payBox img{width:220px;max-width:80%;background:#fff;border-radius:14px;padding:8px;margin-top:8px}
 .yearRow{border-top:1px solid #f0d9a0;padding:10px 0}
 .monthHead{width:100%;font-size:17px;font-weight:bold;background:#fff6dd;color:#c00000;border:2px solid #d9a441;border-radius:11px;padding:12px;margin-top:8px;text-align:left}
 .monthHead.open{background:#c00000;color:#ffd700}
@@ -128,8 +129,11 @@ small{color:#ffd9d9}
 <div id="payBox">
 <b>👑 2027付費版 HK$18 一年無限次</b>
 <p>📈 包會員版全部<br>📅 2027每個月運程＋破財指數<br>💰 邊個月最旺財、邊個月要小心<br>❤️ 兩人生肖配對<br>🀄 中文姓名＋五行</p>
-<p>俾錢時喺PayMe訊息寫低你登記嘅電郵，8小時內開通，開通後一年無限次。</p>
+<p>俾錢時喺訊息／備註寫低你登記嘅電郵，8小時內開通，開通後一年無限次。</p>
 <a href="https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294" target="_blank">PayMe俾 HK$18 👉</a>
+<p><b>或者支付寶香港掃碼俾 HK$18</b></p>
+<img src="IMG_3217.png" alt="支付寶香港收款碼">
+<p>用支付寶香港掃上面個碼，備註寫低你登記嘅電郵</p>
 </div>
 <div id="fbBox">
 <b style="font-size:19px;color:#7b2d8b">🍀 免費登記會員</b>
@@ -148,7 +152,7 @@ small{color:#ffd9d9}
 <p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=35";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=36";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false;
@@ -482,11 +486,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=35";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=36";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=35"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=36"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
