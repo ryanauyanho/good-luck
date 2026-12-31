@@ -102,6 +102,8 @@ small{color:#ffd9d9}
 
 <button class="paidBtn" id="paidBtn" onclick="memberFeature('paid')">👑 2027付費版 HK$18一次過</button>
 <div id="partnerArea" style="display:none">
+<label>你嘅中文姓名（付費版計五行用）</label>
+<input id="chineseName" type="text" placeholder="例如：陳大文">
 <label>另一半／想配對嘅人出生年份（付費版用）</label><select id="partnerYear"></select>
 <label>對方出生月份</label><select id="partnerMonth"></select>
 <label>對方出生日子</label><select id="partnerDay"></select>
@@ -114,7 +116,7 @@ small{color:#ffd9d9}
 </div>
 <div id="payBox">
 <b>👑 2027付費版 HK$18 一次過</b>
-<p>📅 2027每個月運程<br>💰 邊個月最旺財、邊個月要小心<br>❤️ 兩人生肖配對</p>
+<p>📅 2027每個月運程<br>💰 邊個月最旺財、邊個月要小心<br>❤️ 兩人生肖配對<br>🀄 中文姓名＋五行</p>
 <p>俾錢時喺PayMe訊息寫低你登記嘅電郵，8小時內開通。</p>
 <a href="https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294" target="_blank">PayMe俾 HK$18 👉</a>
 </div>
@@ -135,7 +137,7 @@ small{color:#ffd9d9}
 <p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=29";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=30";
 let openSection="";
 window.fbUser=null; window.wantAction=""; window.isPaid=false;
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
@@ -179,8 +181,10 @@ let old=localStorage.getItem("birthday");
 if(old){let p=old.split("-");year.value=p[0];month.value=p[1];day.value=p[2];saved.style.display="block";}
 let oldPartner=localStorage.getItem("partnerBirthday");
 if(oldPartner){let p=oldPartner.split("-");partnerYear.value=p[0];partnerMonth.value=p[1];partnerDay.value=p[2];}
+chineseName.value=localStorage.getItem("chineseName")||"";
 function savePartner(){localStorage.setItem("partnerBirthday",partnerYear.value+"-"+partnerMonth.value+"-"+partnerDay.value);}
 partnerYear.onchange=savePartner;partnerMonth.onchange=savePartner;partnerDay.onchange=savePartner;
+chineseName.onchange=function(){localStorage.setItem("chineseName",chineseName.value.trim());if(openSection=="paid")premium();};
 function runTimeline(done){
 timeline.style.display="block";timeline.scrollIntoView({behavior:"smooth",block:"center"});
 let p=0;step1.className="on";step2.className="";step3.className="";
@@ -222,7 +226,7 @@ goBtn.textContent=t.go;clearBtn.textContent=t.clear;saved.textContent=t.saved;
 shareBtn.textContent=t.share;visitors.textContent=t.visitors;membersLabel.textContent=t.members;note.textContent=t.note;
 updateMemberUI();
 }
-function clearSaved(){localStorage.removeItem("birthday");localStorage.removeItem("partnerBirthday");saved.style.display="none";closeAll();year.value=2026;month.value=1;day.value=1;partnerYear.value=2026;partnerMonth.value=1;partnerDay.value=1;alert(T[lang].cleared);}
+function clearSaved(){localStorage.removeItem("birthday");localStorage.removeItem("partnerBirthday");localStorage.removeItem("chineseName");chineseName.value="";saved.style.display="none";closeAll();year.value=2026;month.value=1;day.value=1;partnerYear.value=2026;partnerMonth.value=1;partnerDay.value=1;alert(T[lang].cleared);}
 function saveBirthday(){localStorage.setItem("birthday",year.value+"-"+month.value+"-"+day.value);saved.style.display="block";}
 function englishName(){
 let t=T[lang];saveBirthday();
@@ -252,7 +256,7 @@ yearResult.innerHTML="<h3>📈 2027會員版</h3>"+
 "<p>💼 <b>事業：</b>"+t.career[(seed+1)%t.career.length]+"</p>"+
 "<p>❤️ <b>感情人緣：</b>"+t.love[(seed+2)%t.love.length]+"</p>"+
 "<p>💚 <b>三合貴人：</b>"+ZODIAC[mySanhe[0]]+"、"+ZODIAC[mySanhe[1]]+"　<b>六合貴人：</b>"+ZODIAC[liuhe[me]]+"</p>"+
-"<p style='color:#7b2d8b'><b>👑 付費版仲有：</b>每個月最詳細運程、健康、幸運數字顏色、相沖相害、兩人配對，全部睇晒。</p>";
+"<p style='color:#7b2d8b'><b>👑 付費版仲有：</b>每個月最詳細運程、健康、幸運數字顏色、相沖相害、兩人配對、中文姓名五行，全部睇晒。</p>";
 yearResult.style.display="block";yearResult.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function toggleMonth(m){
@@ -261,6 +265,56 @@ let body=document.getElementById("monthBody"+i),head=document.getElementById("mo
 if(i==m&&body.style.display!="block"){body.style.display="block";head.className="monthHead open";}
 else{body.style.display="none";head.className="monthHead";}
 }
+}
+function fiveElementsHtml(seed){
+const ELE=["金","木","水","火","土"];
+const ELE_ICON=["🪙","🌳","💧","🔥","⛰️"];
+const ELE_COLOR=["白色、金色","綠色","黑色、藍色","紅色、紫色","黃色、啡色"];
+const ELE_TIP=["補金：著白色金色，戴金屬飾物，利財運同決斷力","補木：著綠色，多接觸植物，利健康同人緣","補水：著黑色藍色，多飲水，利智慧同偏財","補火：著紅色紫色，多曬太陽，利桃花同名氣","補土：著黃色啡色，腳踏實地，利穩定同儲錢"];
+let y=+year.value,m=+month.value,d=+day.value;
+let counts=[0,0,0,0,0];
+counts[Math.floor(((y-4)%10+10)%10/2)]++;
+counts[[4,2,0,0,2,1,1,2,3,3,2,4][zodiacOf(y)]]++;
+counts[[4,0,0,1,1,2,1,2,3,3,2,4][m-1]]++;
+let daySeed=Math.floor(Date.UTC(y,m-1,d)/86400000);
+counts[Math.floor(((daySeed%10)+10)%10/2)]++;
+counts[(seed+m+d)%5]++;
+let weak=0,strong=0;
+for(let i=1;i<5;i++){if(counts[i]<counts[weak])weak=i;if(counts[i]>counts[strong])strong=i;}
+let html="<div class='yearRow'><h3>🀄 中文姓名＋五行</h3>";
+html+="<p>☯️ <b>你嘅五行：</b><br>";
+for(let i=0;i<5;i++)html+=ELE_ICON[i]+" "+ELE[i]+"："+counts[i]+"　";
+html+="</p><p>💪 <b>最旺："+ELE[strong]+"</b>　⚠️ <b>最弱／要補："+ELE[weak]+"</b></p>";
+html+="<p>🍀 <b>旺你顏色：</b>"+ELE_COLOR[weak]+"<br>💡 "+ELE_TIP[weak]+"</p>";
+let name=chineseName.value.trim();
+if(name){
+let chars=name.split(""),detail=[],match=0;
+chars.forEach(function(ch){
+let e=ch.charCodeAt(0)%5;
+detail.push(ch+"（"+ELE[e]+"）");
+if(e==weak)match++;
+});
+let score=Math.min(98,68+match*12+((seed+name.length*7)%12));
+html+="<p>✍️ <b>你個名："+name+"</b><br>"+detail.join("　")+"</p>";
+html+="<p>⭐ <b>姓名五行分數："+score+"分</b><br>"+(match>0?"個名有補到你最弱嘅"+ELE[weak]+"，幾夾你，唔使改都得。":"個名未補到你最弱嘅"+ELE[weak]+"，可以考慮加個屬"+ELE[weak]+"嘅字，或者用下面建議名做花名／英文名以外嘅稱呼。")+"</p>";
+}else{
+html+="<p>✍️ <b>未入中文姓名</b>，喺上面格仔入你個名，就會即刻計俾你睇。</p>";
+}
+const SUGGEST={
+0:[["嘉銘","嘉獎＋銘記，屬金，利財運"],["錦鋒","錦繡＋鋒芒，屬金，有決斷力"],["鈺玲","鈺係寶玉，屬金，貴氣"]],
+1:[["嘉林","嘉獎＋樹林，屬木，利人緣"],["梓軒","梓木＋軒昂，屬木，有生氣"],["芷晴","芷草＋晴天，屬木，清新"]],
+2:[["浩然","浩大＋自然，屬水，有智慧"],["沛霖","沛雨＋甘霖，屬水，偏財旺"],["清妍","清澈＋妍麗，屬水，聰明"]],
+3:[["煒倫","煒係光明，屬火，利名氣"],["朗熙","朗＋熙，屬火，桃花旺"],["炎彬","炎＋彬，屬火，熱情有禮"]],
+4:[["嘉城","嘉獎＋城，屬土，穩定"],["培安","培育＋平安，屬土，儲到錢"],["詠怡","詠＋怡，屬土，溫和安穩"]]
+};
+let list=SUGGEST[weak];
+html+="<p>🎁 <b>幫你改嘅中文名建議（補"+ELE[weak]+"）：</b></p>";
+for(let i=0;i<list.length;i++){
+let pick=list[(seed+i)%list.length];
+html+="<p>✨ <b>"+pick[0]+"</b>："+pick[1]+"</p>";
+}
+html+="<p style='font-size:13px;color:#888'>五行以出生年月日簡化計算，只供娛樂參考</p></div>";
+return html;
 }
 function premium(){
 saveBirthday();savePartner();
@@ -311,6 +365,7 @@ html+="<div class='yearRow'><h3>❤️ 兩人生肖配對</h3>"+
 "<p>💰 <b>一齊財運：</b>"+wealthM[(seed+other)%wealthM.length]+"</p>"+
 "<p>❤️ <b>相處提示：</b>"+loveM[(seed+other*3)%loveM.length]+"</p>"+
 "<p>💚 <b>你嘅三合：</b>"+ZODIAC[mySanhe[0]]+"、"+ZODIAC[mySanhe[1]]+"　<b>六合：</b>"+ZODIAC[liuhe[me]]+"<br>🔴 <b>相沖：</b>"+ZODIAC[(me+6)%12]+"　🟠 <b>相害：</b>"+ZODIAC[hai[me]]+"</p></div>";
+html+=fiveElementsHtml(seed);
 paidResult.innerHTML=html;
 paidResult.style.display="block";paidResult.scrollIntoView({behavior:"smooth",block:"center"});
 toggleMonth(1);
@@ -367,11 +422,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=29";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=30";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=29"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=30"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
