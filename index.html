@@ -67,12 +67,12 @@ small{color:#ffd9d9}
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck&label=Visitors&labelColor=%23555555&countColor=%23FFD700&style=flat">
 </p>
 <p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
-<span id="memberCount"></span>
+<img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat">
 </p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=17";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=18";
 const T={
-zh:{title:"🧧 2027全新免費運程 🧧",sub:"完全免費・唔使登記・唔使俾錢",label:"入你嘅出生年月日",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameBtn:"🔤 免費英文名建議（免費登記會員）",clear:"清除記住嘅生日",cleared:"已經清除生日同會員登記，會員參觀人數保留",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",
+zh:{title:"🧧 2027全新免費運程 🧧",sub:"完全免費・唔使登記・唔使俾錢",label:"入你嘅出生年月日",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameBtn:"🔤 免費英文名建議（免費登記會員）",clear:"清除記住嘅生日",cleared:"已經清除生日同會員登記，會員參觀人數保留，只加唔減",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",
 wealth:["偏財運好旺，有機會中獎同有意外之財","正財穩定，儲到錢，唔好亂投資","財運先慢後快，下半年明顯好轉","有貴人帶財，合作搵錢最有利"],
 career:["事業有新機會，夠膽試新嘢會成功","工作順利，上司賞識你","適合自己做生意同搞網上嘢","上半年辛苦啲，下半年收成"],
 love:["桃花運旺，單身有機會識到啱嘅人","感情穩定，多啲陪屋企人","人緣特別好，朋友幫到你","貴人運強，出門遇貴人"],
@@ -99,16 +99,8 @@ neutral:[["Alex","保護者"],["Jordan","流動有活力"],["Taylor","勤力有�
 for(let y=2026;y>=1920;y--) year.innerHTML+="<option>"+y+"</option>";
 for(let m=1;m<=12;m++) month.innerHTML+="<option>"+m+"</option>";
 for(let d=1;d<=31;d++) day.innerHTML+="<option>"+d+"</option>";
-function loadMemberCount(){
-  if(localStorage.getItem("memberCounted")){
-    memberCount.innerHTML='<img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat">';
-  }else{
-    memberCount.innerHTML='<img src="https://api.visitorbadge.io/api/combined?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat">';
-  }
-}
 let old=localStorage.getItem("birthday");
 if(old){let p=old.split("-");year.value=p[0];month.value=p[1];day.value=p[2];saved.style.display="block";showDaily();}
-loadMemberCount();
 function setLang(l){
   lang=l;btnZh.className=l=="zh"?"on":"";btnEn.className=l=="en"?"on":"";
   let t=T[l];title.textContent=t.title;sub.textContent=t.sub;label.textContent=t.label;
@@ -128,11 +120,7 @@ function clearSaved(){
 }
 function englishName(){
   let t=T[lang];
-  if(!localStorage.getItem("member")){
-    localStorage.setItem("member","1");
-    localStorage.setItem("memberCounted","1");
-    loadMemberCount();
-  }
+  localStorage.setItem("member","1");
   let seed=year.value*10000+month.value*100+ +day.value;
   localStorage.setItem("birthday",year.value+"-"+month.value+"-"+day.value);
   saved.style.display="block";
@@ -174,10 +162,10 @@ function fortune(){
   "<p>📅 <b>"+t.r[8]+"：</b>"+((seed%12)+1)+t.r[9]+"</p>";
   result.style.display="block";
   showDaily();
-  shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=17";
+  shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=18";
 }
 function share(){
-  if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=17"});}
+  if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=18"});}
   else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 </script>
