@@ -42,6 +42,9 @@ small{color:#ffd9d9}
 #payBox b{color:#ffd700;font-size:20px}
 #payBox a{display:block;background:#ffd700;color:#7b2d8b;font-size:20px;font-weight:bold;text-decoration:none;border-radius:11px;padding:14px;margin-top:12px}
 .yearRow{border-top:1px solid #f0d9a0;padding:10px 0}
+.monthHead{width:100%;font-size:17px;font-weight:bold;background:#fff6dd;color:#c00000;border:2px solid #d9a441;border-radius:11px;padding:12px;margin-top:8px;text-align:left}
+.monthHead.open{background:#c00000;color:#ffd700}
+.monthBody{display:none;border:2px solid #d9a441;border-top:none;border-radius:0 0 11px 11px;padding:6px 14px;background:#fff}
 #nameArea{display:none}
 #timeline{display:none;margin:16px 0 4px;text-align:center}
 #timelineText{font-size:15px;font-weight:bold;color:#c00000;margin-bottom:8px}
@@ -76,6 +79,8 @@ small{color:#ffd9d9}
 <select id="gender"><option value="boy">男仔名</option><option value="girl">女仔名</option><option value="neutral">中性名</option></select>
 </div>
 <label>另一半／想配對嘅人出生年份（付費版用）</label><select id="partnerYear"></select>
+<label>對方出生月份</label><select id="partnerMonth"></select>
+<label>對方出生日子</label><select id="partnerDay"></select>
 <button class="go" id="goBtn" onclick="fortune()">免費睇運程</button>
 <div id="nameBtnArea" style="display:none"><button class="nameBtn" id="nameBtn" onclick="memberFeature('name')">🔤 免費英文名建議（已解鎖）</button></div>
 <button class="yearBtn" id="yearBtn" onclick="memberFeature('yearly')">🔒 2027流年運程＋生肖（免費登記會員）</button>
@@ -122,7 +127,7 @@ small{color:#ffd9d9}
 <p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=24";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=25";
 window.fbUser=null; window.wantAction=""; window.isPaid=false;
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
 function zodiacOf(y){return ((y-4)%12+12)%12;}
@@ -154,8 +159,8 @@ neutral:[["Alex","保護者"],["Jordan","流動有活力"],["Taylor","勤力有�
 };
 for(let y=2026;y>=1920;y--){year.innerHTML+="<option>"+y+"</option>";partnerYear.innerHTML+="<option>"+y+"</option>";}
 partnerYear.value=1990;
-for(let m=1;m<=12;m++)month.innerHTML+="<option>"+m+"</option>";
-for(let d=1;d<=31;d++)day.innerHTML+="<option>"+d+"</option>";
+for(let m=1;m<=12;m++){month.innerHTML+="<option>"+m+"</option>";partnerMonth.innerHTML+="<option>"+m+"</option>";}
+for(let d=1;d<=31;d++){day.innerHTML+="<option>"+d+"</option>";partnerDay.innerHTML+="<option>"+d+"</option>";}
 let old=localStorage.getItem("birthday");
 if(old){let p=old.split("-");year.value=p[0];month.value=p[1];day.value=p[2];saved.style.display="block";showDaily();}
 function runTimeline(done){
@@ -239,10 +244,22 @@ line("🟠","相害小人",hai[me],"容易有誤會，唔好深交")+
 "<p style='font-size:13px;color:#888'>生肖以農曆新年分界，只供娛樂參考</p></div>";
 yearResult.style.display="block";yearResult.scrollIntoView({behavior:"smooth"});
 }
+function toggleMonth(m){
+for(let i=1;i<=12;i++){
+let body=document.getElementById("monthBody"+i),head=document.getElementById("monthHead"+i);
+if(i==m&&body.style.display!="block"){body.style.display="block";head.className="monthHead open";}
+else{body.style.display="none";head.className="monthHead";}
+}
+}
 function premium(){
 saveBirthday();
 let seed=+year.value*10000+ +month.value*100+ +day.value;
 const tips=["財運旺，適合儲錢同小投資","事業有機會，夠膽表現自己","人緣好，適合見朋友傾合作","小心使錢，唔好衝動買嘢","貴人運強，有事開口問人幫","感情升溫，多陪屋企人同另一半","工作忙啲，注意休息","偏財有驚喜，小注怡情","適合學新嘢同搞網上嘢","小心口舌是非，講嘢留三分","健康要留意，瞓多啲做運動","收成月，之前努力有回報"];
+const wealthM=["正財穩定，人工同生意收入唔錯，適合儲錢，唔好借錢俾人","偏財運旺，有意外之財，小注怡情，贏咗收手","使錢多嘅月份，買嘢前諗清楚，唔好衝動消費","貴人帶財，合作同介紹生意最有利","財運先慢後快，月底明顯好轉","適合小投資同買平嘢，唔好貪心大注"];
+const careerM=["工作順利，上司賞識，適合爭取新機會","忙碌月份，做多啲有回報，小心唔好得罪同事","適合學新嘢、搞網上嘢、試新方向","有變動，轉工搬位要諗清楚，唔好衝動辭職","人緣幫到事業，多見人傾合作","低調做事最有利，唔好搶風頭惹是非"];
+const loveM=["桃花運旺，單身多出街識人，有機會遇到啱嘅","感情穩定，多陪另一半同屋企人，少啲嗌交","人緣特別好，朋友聚會多，貴人喺朋友入面","小心誤會同口舌，講嘢留三分，唔好翻舊帳","感情升溫，適合去旅行同慶祝","平穩月份，唔好急，順其自然最好"];
+const healthM=["健康唔錯，瞓多啲，精神自然好","注意腸胃，少食生冷同太辣","多做運動，腰骨唔好坐太耐","小心感冒同喉嚨，多飲水","眼攰頭痛，少睇電話，早啲瞓","注意血壓同心跳，唔好太勞累"];
+const memberM=["👑 會員提示：呢個月最啱主動出擊，唔好等運到","👑 會員提示：貴人喺身邊，有事開口問，唔好自己死頂","👑 會員提示：小心小人，重要嘢留返書面記錄","👑 會員提示：財運同人緣一齊旺，適合分享俾朋友帶旺自己","👑 會員提示：低調穩陣，唔好做大決定，下個月先再衝","👑 會員提示：有小驚喜，留意身邊嘅好消息同機會"];
 let months=[],best=1,worst=1,bestScore=-1,worstScore=999;
 for(let m=1;m<=12;m++){
 let s=62+((seed+m*137)%38);
@@ -253,8 +270,17 @@ if(s<worstScore){worstScore=s;worst=m;}
 let html="<h3>👑 2027詳細版</h3>";
 html+="<p>💰 <b>最旺財月份："+best+"月</b>（"+bestScore+"分）</p>";
 html+="<p>⚠️ <b>要小心月份："+worst+"月</b>（"+worstScore+"分）嗰個月唔好大投資，講嘢小心啲</p>";
+html+="<p style='font-size:14px;color:#888'>撳邊個月，嗰個月先展開👇</p>";
 for(let m=1;m<=12;m++){
-html+="<div class='yearRow'><p>📅 <b>2027年"+m+"月："+months[m-1]+"分</b><br>"+tips[(seed+m)%tips.length]+"</p></div>";
+html+="<button class='monthHead' id='monthHead"+m+"' onclick='toggleMonth("+m+")'>📅 2027年"+m+"月："+months[m-1]+"分　▼</button>";
+html+="<div class='monthBody' id='monthBody"+m+"'>"+
+"<p>⭐ <b>總運：</b>"+tips[(seed+m)%tips.length]+"</p>"+
+"<p>💰 <b>財運：</b>"+wealthM[(seed+m*2)%wealthM.length]+"</p>"+
+"<p>💼 <b>事業：</b>"+careerM[(seed+m*3)%careerM.length]+"</p>"+
+"<p>❤️ <b>感情人緣：</b>"+loveM[(seed+m*5)%loveM.length]+"</p>"+
+"<p>🏥 <b>健康：</b>"+healthM[(seed+m*7)%healthM.length]+"</p>"+
+"<p>🍀 <b>幸運數字：</b>"+(((seed+m*11)%49)+1)+"　<b>幸運顏色：</b>"+T.zh.colors[(seed+m)%T.zh.colors.length]+"</p>"+
+"<p>"+memberM[(seed+m*13)%memberM.length]+"</p></div>";
 }
 let me=zodiacOf(+year.value),other=zodiacOf(+partnerYear.value);
 const sanhe=[[0,4,8],[1,5,9],[2,6,10],[3,7,11]];
@@ -265,11 +291,15 @@ else if(liuhe[me]==other){pairScore=95;pairText="六合！最夾嘅組合，好�
 else if(sanhe.find(g=>g.includes(me)).includes(other)){pairScore=92;pairText="三合！好夾，互相幫忙，一齊搵錢運更好。";}
 else if((me+6)%12==other){pairScore=55;pairText="相沖，容易嗌交，要多啲包容，唔好一齊做大投資。";}
 else{pairScore=72+((seed+other*17)%18);pairText="中上配對，性格有唔同，肯溝通就好夾。";}
+pairScore=Math.min(99,pairScore+((+partnerMonth.value+ +partnerDay.value)%5)-2);
 html+="<div class='yearRow'><h3>❤️ 兩人生肖配對</h3>"+
-"<p>你：<b>"+year.value+"年"+ZODIAC[me]+"</b>　對方：<b>"+partnerYear.value+"年"+ZODIAC[other]+"</b></p>"+
-"<p>💘 <b>配對分數："+pairScore+"分</b></p><p>"+pairText+"</p></div>";
+"<p>你：<b>"+year.value+"年"+month.value+"月"+day.value+"日・"+ZODIAC[me]+"</b><br>對方：<b>"+partnerYear.value+"年"+partnerMonth.value+"月"+partnerDay.value+"日・"+ZODIAC[other]+"</b></p>"+
+"<p>💘 <b>配對分數："+pairScore+"分</b></p><p>"+pairText+"</p>"+
+"<p>💰 <b>一齊財運：</b>"+wealthM[(seed+other)%wealthM.length]+"</p>"+
+"<p>❤️ <b>相處提示：</b>"+loveM[(seed+other*3)%loveM.length]+"</p></div>";
 paidResult.innerHTML=html;
 paidResult.style.display="block";paidResult.scrollIntoView({behavior:"smooth"});
+toggleMonth(1);
 }
 function showDaily(){
 let t=T[lang],now=new Date();
@@ -300,11 +330,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"："+score+" "+t.r[1]+"</b></p>"+
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=24";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=25";
 result.scrollIntoView({behavior:"smooth"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=24"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=25"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
