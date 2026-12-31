@@ -39,6 +39,16 @@ small{color:#ffd9d9}
 #fbBox button.grey{background:#eee;color:#333}
 .yearRow{border-top:1px solid #f0d9a0;padding:10px 0}
 #nameArea{display:none}
+#timeline{display:none;margin:16px 0 4px;text-align:center}
+#timelineText{font-size:15px;font-weight:bold;color:#c00000;margin-bottom:8px}
+#timelineBarBg{height:16px;background:#f3d9a4;border-radius:20px;overflow:hidden}
+#timelineBar{height:100%;width:0%;background:linear-gradient(90deg,#d9a441,#c00000,#7b2d8b);border-radius:20px;transition:width .15s}
+#timelineSteps{display:flex;justify-content:space-between;font-size:12px;color:#999;margin-top:6px;font-weight:bold}
+#timelineSteps .on{color:#c00000}
+#moreTeaser{display:none;margin-top:16px;background:#2b0a3d;color:#fff;border:2px solid #ffd700;border-radius:14px;padding:16px;text-align:center}
+#moreTeaser b{color:#ffd700;font-size:18px}
+#moreTeaser p{font-size:15px;line-height:1.7;margin:8px 0}
+#moreTeaser button{width:100%;font-size:18px;font-weight:bold;background:#ffd700;color:#7b2d8b;border:none;border-radius:11px;padding:13px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -78,7 +88,23 @@ small{color:#ffd9d9}
 <button class="clear" id="clearBtn" onclick="clearSaved()">清除記住嘅生日</button>
 <button class="shareBlue" id="shareBtn" onclick="share()">📤 分享給其他人</button>
 <p id="saved">已經記住你生日，下次唔使再入</p>
+
+<div id="timeline">
+  <div id="timelineText">🧧 計緊你嘅運程… 0%</div>
+  <div id="timelineBarBg"><div id="timelineBar"></div></div>
+  <div id="timelineSteps"><span id="step1">① 入生日</span><span id="step2">② 計運程</span><span id="step3">③ 睇結果</span></div>
+</div>
+
 <div id="result"></div>
+
+<div id="moreTeaser">
+  <b>🔒 登入之後，睇多啲！</b>
+  <p>📈 2027流年運程：沖太歲定合太歲？<br>
+  🐾 生肖相合相沖：邊啲年份嘅人最夾你、邊啲最唔夾<br>
+  🔤 免費英文名建議：男仔名、女仔名、中性名</p>
+  <button onclick="showLogin('yearly')">免費登記，即刻解鎖 👉</button>
+</div>
+
 <div id="nameResult"></div>
 <div id="yearResult"></div>
 <div id="daily"></div>
@@ -104,7 +130,7 @@ small{color:#ffd9d9}
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat">
 </p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=22";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=23";
 window.fbUser=null; window.wantAction="";
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
 function zodiacOf(y){ return ((y-4)%12+12)%12; }
@@ -143,6 +169,25 @@ for(let m=1;m<=12;m++) month.innerHTML+="<option>"+m+"</option>";
 for(let d=1;d<=31;d++) day.innerHTML+="<option>"+d+"</option>";
 let old=localStorage.getItem("birthday");
 if(old){let p=old.split("-");year.value=p[0];month.value=p[1];day.value=p[2];saved.style.display="block";showDaily();}
+function runTimeline(done){
+  timeline.style.display="block";
+  timeline.scrollIntoView({behavior:"smooth",block:"center"});
+  let p=0;
+  step1.className="on"; step2.className=""; step3.className="";
+  let iv=setInterval(()=>{
+    p+=4;
+    if(p>100) p=100;
+    timelineBar.style.width=p+"%";
+    timelineText.textContent="🧧 計緊你嘅運程… "+p+"%";
+    if(p>=35) step2.className="on";
+    if(p>=85) step3.className="on";
+    if(p>=100){
+      clearInterval(iv);
+      timelineText.textContent="✅ 計好喇！向下睇👇";
+      setTimeout(()=>{ timeline.style.display="none"; done(); },350);
+    }
+  },45);
+}
 function updateMemberUI(){
   let t=T[lang];
   if(window.fbUser){
@@ -151,6 +196,7 @@ function updateMemberUI(){
     nameBtn.textContent=t.nameOpen; yearBtn.textContent=t.yearOpen;
     nameArea.style.display="block";
     nameBtnArea.style.display="block";
+    moreTeaser.style.display="none";
   }else{
     memberStatus.textContent=t.notLogin;
     memberBtn.textContent=t.loginBtn; memberBtn.className="login";
@@ -172,7 +218,7 @@ function memberBtnClick(){
 }
 function memberFeature(action){
   if(window.fbUser){
-    if(action=="name") englishName(); else yearly();
+    runTimeline(()=>{ if(action=="name") englishName(); else yearly(); });
   }else showLogin(action);
 }
 function setLang(l){
@@ -183,11 +229,11 @@ function setLang(l){
   goBtn.textContent=t.go;clearBtn.textContent=t.clear;saved.textContent=t.saved;
   shareBtn.textContent=t.share;visitors.textContent=t.visitors;membersLabel.textContent=t.members;note.textContent=t.note;
   updateMemberUI();
-  if(result.style.display=="block") fortune(); else if(daily.style.display=="block") showDaily();
+  if(result.style.display=="block") doFortune(); else if(daily.style.display=="block") showDaily();
 }
 function clearSaved(){
   localStorage.removeItem("birthday");
-  saved.style.display="none";daily.style.display="none";result.style.display="none";
+  saved.style.display="none";daily.style.display="none";result.style.display="none";moreTeaser.style.display="none";
   year.value=2026;month.value=1;day.value=1;
   alert(T[lang].cleared);
 }
@@ -260,6 +306,9 @@ function showDaily(){
   daily.style.display="block";
 }
 function fortune(){
+  runTimeline(doFortune);
+}
+function doFortune(){
   let t=T[lang],seed=year.value*10000+month.value*100+ +day.value;
   saveBirthday();
   function pick(a,n){return a[(seed+n*37)%a.length];}
@@ -272,11 +321,13 @@ function fortune(){
   "<p>🍀 <b>"+t.r[6]+"：</b>"+((seed%49)+1)+"　<b>"+t.r[7]+"：</b>"+pick(t.colors,5)+"</p>"+
   "<p>📅 <b>"+t.r[8]+"：</b>"+((seed%12)+1)+t.r[9]+"</p>";
   result.style.display="block";
+  moreTeaser.style.display = window.fbUser ? "none" : "block";
   showDaily();
-  shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=22";
+  shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=23";
+  result.scrollIntoView({behavior:"smooth"});
 }
 function share(){
-  if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=22"});}
+  if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=23"});}
   else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
@@ -311,8 +362,8 @@ onAuthStateChanged(auth, async u => {
   if(u){
     try{ await setDoc(doc(db,"members",u.uid),{email:u.email,birthday:localStorage.getItem("birthday")||"",updatedAt:serverTimestamp()},{merge:true}); }catch(e){}
     $("fbBox").style.display="none";
-    if(window.wantAction=="name") englishName();
-    else if(window.wantAction=="yearly") yearly();
+    if(window.wantAction=="name") runTimeline(englishName);
+    else if(window.wantAction=="yearly") runTimeline(yearly);
     window.wantAction="";
   }
 });
