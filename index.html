@@ -3,21 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2027免費全新運程</title>
-<meta property="og:title" content="2027免費全新運程">
-<meta property="og:description" content="完全免費，入生日即睇今日運程同2027流年，唔使登記，唔使俾錢。">
+<title>2027免費全新運程 Free Fortune 2027</title>
+<meta property="og:title" content="2027免費全新運程 Free Fortune 2027">
+<meta property="og:description" content="完全免費 Free, 入生日即睇今日運程同2027流年。">
 <style>
 body{margin:0;font-family:sans-serif;background:#8b0000;color:#333}
 .wrap{max-width:720px;margin:auto;padding:16px}
-.card{background:#fff8e6;border:3px solid #d4af37;border-radius:20px;padding:22px;margin:16px 0;line-height:1.8;box-shadow:0 4px 20px rgba(0,0,0,.3)}
-h1{text-align:center;color:#fff;margin:24px 0 4px;font-size:34px}
-.sub{text-align:center;color:#ffd700;font-weight:bold;margin-bottom:10px}
+.card{background:#fff8e6;border:3px solid #d4af37;border-radius:20px;padding:22px;margin:16px 0;line-height:1.8}
+h1{text-align:center;color:#fff;margin:20px 0 4px;font-size:32px}
+.sub{text-align:center;color:#ffd700;font-weight:bold}
 h2{color:#b30000;text-align:center;margin-top:0}
 label{font-weight:bold}
 select{width:100%;padding:14px;font-size:18px;margin:6px 0 14px;border-radius:10px;border:1px solid #ccc;background:#fff}
 button{width:100%;padding:16px;font-size:20px;font-weight:bold;border:0;border-radius:12px;background:#b30000;color:#fff;margin-top:8px}
-.share{background:#1877f2}
-.clear{background:#777;font-size:16px;padding:12px}
+.lang{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.lang button{width:auto;padding:10px 22px;font-size:17px;background:#fff;color:#b30000;border:2px solid #d4af37}
+.lang button.on{background:#d4af37;color:#000}
+.share{background:#1877f2}.clear{background:#777;font-size:16px;padding:12px}
 .big{font-size:22px;text-align:center;font-weight:bold;color:#b30000}
 .star{text-align:center;font-size:26px;color:#d4af37;letter-spacing:4px}
 .free{text-align:center;font-weight:bold;color:#b30000}
@@ -25,108 +27,108 @@ button{width:100%;padding:16px;font-size:20px;font-weight:bold;border:0;border-r
 </head>
 <body>
 <div class="wrap">
-<h1>🧧 2027免費全新運程</h1>
-<div class="sub">完全免費・唔使登記・唔使俾錢</div>
+<h1 id="title"></h1>
+<div class="sub" id="sub"></div>
+<div class="lang">
+<button id="btnZh" onclick="setLang('zh')">繁體中文</button>
+<button id="btnEn" onclick="setLang('en')">English</button>
+</div>
 
 <div class="card">
-<h2>入你嘅出生年月日</h2>
-<label>出生年份</label>
-<select id="y"></select>
-<label>出生月份</label>
-<select id="m"></select>
-<label>出生日子</label>
-<select id="d"></select>
-<button onclick="calc()">免費睇運程</button>
-<button class="clear" onclick="clearSave()">清除記住嘅生日</button>
-<p class="free">入過一次會記住，下次唔使再入</p>
+<h2 id="formTitle"></h2>
+<label id="ly"></label><select id="y"></select>
+<label id="lm"></label><select id="m"></select>
+<label id="ld"></label><select id="d"></select>
+<button id="go" onclick="calc()"></button>
+<button class="clear" id="clearBtn" onclick="clearSave()"></button>
+<p class="free" id="remember"></p>
 </div>
 
 <div id="out"></div>
 
 <div class="card">
-<h2>分享俾朋友</h2>
-<p style="text-align:center">叫朋友一齊免費睇2027運程</p>
-<button class="share" onclick="share()">分享呢個免費運程</button>
+<h2 id="shareTitle"></h2>
+<p style="text-align:center" id="shareText"></p>
+<button class="share" id="shareBtn" onclick="share()"></button>
 </div>
 </div>
 
 <script>
+let lang=localStorage.getItem('goodLuckLang')||'zh';
+const T={
+zh:{title:'🧧 2027免費全新運程',sub:'完全免費・唔使登記・唔使俾錢',form:'入你嘅出生年月日',y:'出生年份',m:'出生月份',d:'出生日子',go:'免費睇運程',clear:'清除記住嘅生日',remember:'入過一次會記住，下次唔使再入',shareT:'分享俾朋友',shareX:'叫朋友一齊免費睇2027運程',shareB:'分享呢個免費運程',today:'你今日運程',score:'今日運勢',overall:'整體',money:'財運',color:'幸運顏色',num:'幸運數字',dir:'幸運方向',good:'今日宜',bad:'今日忌',year:'2027免費流年運程',born:'你屬',tai:'犯太歲提示',career:'事業',love:'感情',health:'健康',free:'以上2027運程完全免費，歡迎分享俾朋友一齊睇',cleared:'已經清除記住嘅生日',copied:'已經複製連結，可以貼去Facebook分享'},
+en:{title:'🧧 Free Fortune 2027',sub:'Completely Free・No Sign-up・No Payment',form:'Enter Your Date of Birth',y:'Year of Birth',m:'Month of Birth',d:'Day of Birth',go:'View Free Fortune',clear:'Clear Saved Birthday',remember:'Saved on your phone, no need to enter again next time',shareT:'Share With Friends',shareX:'Invite friends to view their free 2027 fortune',shareB:'Share This Free Fortune',today:'Your Fortune Today',score:'Today Score',overall:'Overall',money:'Wealth',color:'Lucky Colour',num:'Lucky Numbers',dir:'Lucky Direction',good:'Good For',bad:'Avoid',year:'Free 2027 Yearly Fortune',born:'Your Zodiac: ',tai:'Tai Sui Warning',career:'Career',love:'Love',health:'Health',free:'This 2027 fortune is completely free, please share with friends',cleared:'Saved birthday cleared',copied:'Link copied, you can paste it on Facebook'}
+};
 const Y=document.getElementById('y'),M=document.getElementById('m'),D=document.getElementById('d');
 for(let i=2026;i>=1920;i--)Y.innerHTML+=`<option>${i}</option>`;
 for(let i=1;i<=12;i++)M.innerHTML+=`<option>${i}</option>`;
 for(let i=1;i<=31;i++)D.innerHTML+=`<option>${i}</option>`;
-
 const saved=JSON.parse(localStorage.getItem('goodLuckBirthday')||'null');
 if(saved){Y.value=saved.y;M.value=saved.m;D.value=saved.d;}
 
+function setLang(l){lang=l;localStorage.setItem('goodLuckLang',l);render();if(localStorage.getItem('goodLuckBirthday'))calc(false);}
+function render(){const t=T[lang];
+title.textContent=t.title;sub.textContent=t.sub;formTitle.textContent=t.form;
+ly.textContent=t.y;lm.textContent=t.m;ld.textContent=t.d;go.textContent=t.go;
+clearBtn.textContent=t.clear;remember.textContent=t.remember;
+shareTitle.textContent=t.shareT;shareText.textContent=t.shareX;shareBtn.textContent=t.shareB;
+btnZh.className=lang==='zh'?'on':'';btnEn.className=lang==='en'?'on':'';
+document.documentElement.lang=lang==='zh'?'zh-Hant':'en';}
 function seed(s){let h=0;for(let c of s)h=(h*31+c.charCodeAt(0))>>>0;return h}
 function pick(a,n){return a[n%a.length]}
 
-function calc(){
-  const y=+Y.value,m=+M.value,d=+D.value;
-  localStorage.setItem('goodLuckBirthday',JSON.stringify({y,m,d}));
+function calc(scroll=true){
+const t=T[lang],y=+Y.value,m=+M.value,d=+D.value;
+localStorage.setItem('goodLuckBirthday',JSON.stringify({y,m,d}));
+const animalsZh=['猴','雞','狗','豬','鼠','牛','虎','兔','龍','蛇','馬','羊'];
+const animalsEn=['Monkey','Rooster','Dog','Pig','Rat','Ox','Tiger','Rabbit','Dragon','Snake','Horse','Goat'];
+const idx=y%12,animalZh=animalsZh[idx],animal=lang==='zh'?animalZh:animalsEn[idx];
+const today=new Date().toISOString().slice(0,10),n=seed(y+'-'+m+'-'+d+'-'+today);
+const score=60+(n%41),stars='★'.repeat(Math.round(score/20))+'☆'.repeat(5-Math.round(score/20));
 
-  const animals=['猴','雞','狗','豬','鼠','牛','虎','兔','龍','蛇','馬','羊'];
-  const animal=animals[y%12];
-  const today=new Date().toISOString().slice(0,10);
-  const n=seed(y+'-'+m+'-'+d+'-'+today);
-  const score=60+(n%41);
-  const stars='★'.repeat(Math.round(score/20))+'☆'.repeat(5-Math.round(score/20));
+const data=lang==='zh'?{
+colors:['紅色','金色','紫色','綠色','粉紅色','黃色','藍色','白色'],dirs:['東方','南方','西方','北方','東南方','西南方','東北方','西北方'],
+good:['求財','見貴人','簽約','表白','買嘢','出門','學習','拜神'],bad:['借錢','衝動投資','同人嗌交','捱夜','做擔保','亂買嘢'],
+overall:['今日貴人運強，做事事半功倍。','今日財運唔錯，有意外驚喜。','今日平穩，適合處理重要事情。','今日桃花旺，人緣特別好。','今日宜低調，唔好衝動決定。'],
+money:['正財穩陣，偏財有機會。','今日唔宜大額投資，小注怡情。','有機會收到好消息，財運向好。','守財為主，唔好亂使錢。'],
+luck:'平穩向好，宜守不宜攻，穩中求進最著數。',warn:'你2027年唔係犯太歲，運勢相對平穩。',
+moneyY:'正財穩陣，偏財小試怡情，唔好借錢投資。',career:'上半年打好基礎，下半年有貴人扶持，適合爭取升職加薪。',
+love:'有伴者多溝通，單身者秋天桃花最旺。',health:'注意睡眠同腸胃，唔好捱夜，多做運動。'
+}:{
+colors:['Red','Gold','Purple','Green','Pink','Yellow','Blue','White'],dirs:['East','South','West','North','Southeast','Southwest','Northeast','Northwest'],
+good:['Making money','Meeting helpful people','Signing contracts','Confessing love','Shopping','Going out','Learning','Praying'],bad:['Lending money','Impulsive investing','Arguing','Staying up late','Guaranteeing loans','Impulse buying'],
+overall:['Helpful people are around you today, things will go smoothly.','Good wealth luck today, a pleasant surprise may come.','A stable day, good for important matters.','Great social luck today, people like you.','Keep a low profile today, avoid impulsive decisions.'],
+money:['Stable income, with a chance of extra luck.','Avoid big investments today, keep it small.','Good news about money may arrive.','Protect your money, avoid unnecessary spending.'],
+luck:'Stable and improving. Play safe and progress steadily.',warn:'You do not clash with Tai Sui in 2027, your luck is relatively stable.',
+moneyY:'Stable income, small extra luck possible. Do not borrow money to invest.',career:'Build a strong base in the first half, helpful people will support you later in the year.',
+love:'Couples should communicate more. Singles have strong love luck in autumn.',health:'Watch your sleep and stomach, avoid staying up late, exercise more.'
+};
 
-  const colors=['紅色','金色','紫色','綠色','粉紅色','黃色','藍色','白色'];
-  const dirs=['東方','南方','西方','北方','東南方','西南方','東北方','西北方'];
-  const good=['求財','見貴人','簽約','表白','買嘢','出門','學習','拜神'];
-  const bad=['借錢','衝動投資','同人嗌交','捱夜','做擔保','亂買嘢'];
+if(animalZh==='羊'){data.luck=lang==='zh'?'值太歲年，變化較多，凡事低調，唔好衝動轉工投資。':'Tai Sui year, many changes. Keep a low profile, avoid impulsive job or investment changes.';data.warn=lang==='zh'?'你今年犯太歲，建議拜太歲、戴紅繩、做事留一手。':'You clash with Tai Sui this year. Pray to Tai Sui, wear red, and be careful.';}
+if(animalZh==='牛'){data.luck=lang==='zh'?'沖太歲年，工作同感情易有變動，變中反而有新機會。':'Clash with Tai Sui, work and love may change, but new chances will come.';data.warn=lang==='zh'?'你今年沖太歲，出門小心，唔好同人硬碰硬。':'Be careful when travelling, avoid direct conflicts.';}
+if(animalZh==='狗'){data.luck=lang==='zh'?'刑太歲年，易有口舌是非，少講兩句，財運反而守得住。':'Tai Sui penalty year, avoid gossip and arguments to protect your wealth.';data.warn=lang==='zh'?'你今年刑太歲，小心合約同借貸。':'Be careful with contracts and loans.';}
+if(animalZh==='鼠'){data.luck=lang==='zh'?'害太歲年，易遇小人，交友投資要睇清楚。':'Tai Sui harm year, watch out for unhelpful people in friendship and investment.';data.warn=lang==='zh'?'你今年害太歲，唔好亂做擔保。':'Do not guarantee loans for others.';}
+if(['兔','馬','豬'].includes(animalZh))data.luck=lang==='zh'?'今年貴人運唔錯，事業財運都有機會升，適合主動爭取。':'Strong helpful-people luck this year, good chances in career and wealth.';
+if(['虎','龍','蛇'].includes(animalZh))data.luck=lang==='zh'?'今年財運漸旺，偏財有驚喜，但唔好貪心，見好就收。':'Wealth luck is rising, extra income may surprise you, but do not be greedy.';
 
-  let luck='平穩向好，宜守不宜攻，穩中求進最著數。';
-  let warn='你2027年唔係犯太歲，運勢相對平穩。';
-  if(animal==='羊'){luck='值太歲年，變化較多，凡事低調，唔好衝動轉工投資。';warn='你今年犯太歲，建議拜太歲、戴紅繩、做事留一手。';}
-  if(animal==='牛'){luck='沖太歲年，工作同感情易有變動，變中反而有新機會。';warn='你今年沖太歲，出門小心，唔好同人硬碰硬。';}
-  if(animal==='狗'){luck='刑太歲年，易有口舌是非，少講兩句，財運反而守得住。';warn='你今年刑太歲，小心合約同借貸。';}
-  if(animal==='鼠'){luck='害太歲年，易遇小人，交友投資要睇清楚。';warn='你今年害太歲，唔好亂做擔保。';}
-  if(['兔','馬','豬'].includes(animal))luck='今年貴人運唔錯，事業財運都有機會升，適合主動爭取。';
-  if(['虎','龍','蛇'].includes(animal))luck='今年財運漸旺，偏財有驚喜，但唔好貪心，見好就收。';
-
-  document.getElementById('out').innerHTML=`
-  <div class="card">
-    <h2>你今日運程</h2>
-    <div class="big">屬${animal}・今日運勢 ${score}分</div>
-    <div class="star">${stars}</div>
-    <p><b>整體：</b>${pick(['今日貴人運強，做事事半功倍。','今日財運唔錯，有意外驚喜。','今日平穩，適合處理重要事情。','今日桃花旺，人緣特別好。','今日宜低調，唔好衝動決定。'],n)}</p>
-    <p><b>財運：</b>${pick(['正財穩陣，偏財有機會。','今日唔宜大額投資，小注怡情。','有機會收到好消息，財運向好。','守財為主，唔好亂使錢。'],n>>2)}</p>
-    <p><b>幸運顏色：</b>${pick(colors,n>>3)}<br>
-    <b>幸運數字：</b>${n%9+1}、${(n>>4)%9+1}、${(n>>5)%9+1}<br>
-    <b>幸運方向：</b>${pick(dirs,n>>6)}<br>
-    <b>今日宜：</b>${pick(good,n>>7)}<br>
-    <b>今日忌：</b>${pick(bad,n>>8)}</p>
-  </div>
-
-  <div class="card">
-    <h2>2027免費流年運程</h2>
-    <div class="big">你屬${animal}</div>
-    <p><b>2027整體運：</b>${luck}</p>
-    <p><b>犯太歲提示：</b>${warn}</p>
-    <p><b>財運：</b>正財穩陣，偏財小試怡情，唔好借錢投資。</p>
-    <p><b>事業：</b>上半年打好基礎，下半年有貴人扶持，適合爭取升職加薪。</p>
-    <p><b>感情：</b>有伴者多溝通，單身者秋天桃花最旺。</p>
-    <p><b>健康：</b>注意睡眠同腸胃，唔好捱夜，多做運動。</p>
-    <p class="free">以上2027運程完全免費，歡迎分享俾朋友一齊睇</p>
-  </div>`;
-  window.scrollTo({top:document.getElementById('out').offsetTop-10,behavior:'smooth'});
+out.innerHTML=`
+<div class="card"><h2>${t.today}</h2>
+<div class="big">${t.born}${animal}・${t.score} ${score}</div><div class="star">${stars}</div>
+<p><b>${t.overall}：</b>${pick(data.overall,n)}</p>
+<p><b>${t.money}：</b>${pick(data.money,n>>2)}</p>
+<p><b>${t.color}：</b>${pick(data.colors,n>>3)}<br><b>${t.num}：</b>${n%9+1}、${(n>>4)%9+1}、${(n>>5)%9+1}<br>
+<b>${t.dir}：</b>${pick(data.dirs,n>>6)}<br><b>${t.good}：</b>${pick(data.good,n>>7)}<br><b>${t.bad}：</b>${pick(data.bad,n>>8)}</p></div>
+<div class="card"><h2>${t.year}</h2><div class="big">${t.born}${animal}</div>
+<p><b>2027：</b>${data.luck}</p><p><b>${t.tai}：</b>${data.warn}</p>
+<p><b>${t.money}：</b>${data.moneyY}</p><p><b>${t.career}：</b>${data.career}</p>
+<p><b>${t.love}：</b>${data.love}</p><p><b>${t.health}：</b>${data.health}</p>
+<p class="free">${t.free}</p></div>`;
+if(scroll)window.scrollTo({top:out.offsetTop-10,behavior:'smooth'});
 }
-
-function clearSave(){
-  localStorage.removeItem('goodLuckBirthday');
-  alert('已經清除記住嘅生日');
-}
-
-function share(){
-  const data={title:'2027免費全新運程',text:'完全免費，入生日即睇今日運程同2027流年，唔使登記，唔使俾錢。',url:location.href};
-  if(navigator.share)navigator.share(data);
-  else{navigator.clipboard.writeText(location.href);alert('已經複製連結，可以貼去Facebook分享');}
-}
-
-if(saved)calc();
+function clearSave(){localStorage.removeItem('goodLuckBirthday');alert(T[lang].cleared)}
+function share(){const data={title:T[lang].title,text:T[lang].sub,url:location.href};
+if(navigator.share)navigator.share(data);else{navigator.clipboard.writeText(location.href);alert(T[lang].copied)}}
+render();if(saved)calc(false);
 </script>
 </body>
 </html>
