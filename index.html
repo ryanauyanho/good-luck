@@ -35,6 +35,8 @@ small{color:#ffd9d9}
 #memberBar{max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
 #memberBar button{font-size:15px;font-weight:bold;padding:9px 16px;border:none;border-radius:10px;background:#c00000;color:#fff;white-space:nowrap}
 #memberBar button.login{background:#7b2d8b}
+#intro{max-width:480px;margin:0 auto;background:#2b0a3d;border:2px solid #ffd700;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.8;color:#fff;box-sizing:border-box}
+#intro b{color:#ffd700}
 #fbBox{display:none;max-width:420px;margin:14px auto;background:#fff;color:#222;border-radius:16px;padding:16px;text-align:center}
 #fbBox button{font-size:16px;font-weight:bold;padding:11px 16px;border:none;border-radius:10px;background:#7b2d8b;color:#fff}
 #fbBox button.grey{background:#eee;color:#333}
@@ -69,6 +71,11 @@ small{color:#ffd9d9}
 <div id="memberBar">
 <span id="memberStatus">👤 未登入・會員功能未解鎖</span>
 <button id="memberBtn" class="login" onclick="memberBtnClick()">登入 / 免費登記</button>
+</div>
+<div id="intro">
+🆓 <b>免費版：</b>總運程＋財運＋今日運程<br>
+📈 <b>會員版：</b>免費登記，睇多事業感情＋英文名＋生肖<br>
+👑 <b>付費版 HK$18：</b>每個月最詳細＋兩人配對＋中文姓名五行
 </div>
 <div class="box">
 <h2 id="label">入你嘅出生年月日</h2>
@@ -137,7 +144,7 @@ small{color:#ffd9d9}
 <p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=30";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=31";
 let openSection="";
 window.fbUser=null; window.wantAction=""; window.isPaid=false;
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
@@ -422,11 +429,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=30";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=31";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=30"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=31"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
