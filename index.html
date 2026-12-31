@@ -23,6 +23,7 @@ select:disabled,input:disabled{background:#ddd;color:#888}
 .nameBtn{width:100%;font-size:19px;font-weight:bold;background:#7b2d8b;color:#fff;border:none;border-radius:11px;padding:14px;margin-top:10px}
 .yearBtn{width:100%;font-size:19px;font-weight:bold;background:#d9a441;color:#fff;border:none;border-radius:11px;padding:14px;margin-top:10px}
 .paidBtn{width:100%;font-size:19px;font-weight:bold;background:#2b0a3d;color:#ffd700;border:2px solid #ffd700;border-radius:11px;padding:14px;margin-top:10px}
+.btnHint{display:block;font-size:13px;font-weight:normal;opacity:.85;margin-top:3px}
 .clear{width:100%;font-size:17px;background:#7a7a7a;color:#fff;border:none;border-radius:11px;padding:13px;margin-top:10px}
 .shareBlue{width:100%;font-size:19px;font-weight:bold;background:#1677c8;color:#fff;border:none;border-radius:11px;padding:14px;margin-top:10px}
 #saved{color:#c00000;text-align:center;font-weight:bold;display:none}
@@ -90,7 +91,7 @@ small{color:#ffd9d9}
 <select id="gender"><option value="boy">男仔名</option><option value="girl">女仔名</option><option value="neutral">中性名</option></select>
 </div>
 
-<button class="go" id="goBtn" onclick="fortune()">免費睇運程</button>
+<button class="go" id="goBtn" onclick="fortune()">免費睇運程<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="timeline">
 <div id="timelineText">🧧 計緊你嘅運程… 0%</div>
 <div id="timelineBarBg"><div id="timelineBar"></div></div>
@@ -104,13 +105,13 @@ small{color:#ffd9d9}
 <button onclick="showLogin('yearly')">免費登記，即刻解鎖 👉</button>
 </div>
 
-<div id="nameBtnArea" style="display:none"><button class="nameBtn" id="nameBtn" onclick="memberFeature('name')">🔤 免費英文名建議（已解鎖）</button></div>
+<div id="nameBtnArea" style="display:none"><button class="nameBtn" id="nameBtn" onclick="memberFeature('name')">🔤 免費英文名建議（已解鎖）<span class="btnHint">撳下打開／再撳關閉</span></button></div>
 <div id="nameResult"></div>
 
-<button class="yearBtn" id="yearBtn" onclick="memberFeature('yearly')">🔒 2027會員版（免費登記會員）</button>
+<button class="yearBtn" id="yearBtn" onclick="memberFeature('yearly')">🔒 2027會員版（免費登記會員）<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="yearResult"></div>
 
-<button class="paidBtn" id="paidBtn" onclick="memberFeature('paid')">👑 2027付費版 HK$18一年無限次</button>
+<button class="paidBtn" id="paidBtn" onclick="memberFeature('paid')">👑 2027付費版 HK$18一年無限次<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="partnerArea" style="display:none">
 <label>你嘅中文姓名（付費版計五行用）</label>
 <input id="chineseName" type="text" placeholder="例如：陳大文">
@@ -147,8 +148,9 @@ small{color:#ffd9d9}
 <p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=34";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=35";
 let openSection="";
+const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false;
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
 function zodiacOf(y){return ((y-4)%12+12)%12;}
@@ -234,17 +236,17 @@ if(p>=100){clearInterval(iv);timelineText.textContent="✅ 計好喇！向下睇
 }
 function updateMemberUI(){
 let t=T[lang];
-paidBtn.textContent=window.isPaid?"👑 2027付費版（已開通・一年無限次）":"👑 2027付費版 HK$18一年無限次";
+paidBtn.innerHTML=(window.isPaid?"👑 2027付費版（已開通・一年無限次）":"👑 2027付費版 HK$18一年無限次")+HINT;
 partnerArea.style.display=window.isPaid?"block":"none";
 payBox.style.display=(window.fbUser&&!window.isPaid)?"block":"none";
 if(window.fbUser){
 memberStatus.textContent=t.loggedIn+window.fbUser.email+(window.isPaid?"・👑已開通":"");
 memberBtn.textContent=t.logoutBtn;memberBtn.className="";
-nameBtn.textContent=t.nameOpen;yearBtn.textContent=t.yearOpen;
+nameBtn.innerHTML=t.nameOpen+HINT;yearBtn.innerHTML=t.yearOpen+HINT;
 nameArea.style.display="block";nameBtnArea.style.display="block";moreTeaser.style.display="none";
 }else{
 memberStatus.textContent=t.notLogin;memberBtn.textContent=t.loginBtn;memberBtn.className="login";
-yearBtn.textContent=t.yearLock;nameArea.style.display="none";nameBtnArea.style.display="none";
+yearBtn.innerHTML=t.yearLock+HINT;nameArea.style.display="none";nameBtnArea.style.display="none";
 closeAll();
 }
 checkLock();
@@ -264,7 +266,7 @@ lang=l;btnZh.className=l=="zh"?"on":"";btnEn.className=l=="en"?"on":"";
 let t=T[l];title.textContent=t.title;sub.textContent=t.sub;label.textContent=t.label;
 yLabel.textContent=t.y;mLabel.textContent=t.m;dLabel.textContent=t.d;gLabel.textContent=t.g;
 gender.options[0].text=t.boy;gender.options[1].text=t.girl;gender.options[2].text=t.neutral;
-goBtn.textContent=t.go;clearBtn.textContent=t.clear;saved.textContent=t.saved;
+goBtn.innerHTML=t.go+HINT;clearBtn.textContent=t.clear;saved.textContent=t.saved;
 shareBtn.textContent=t.share;visitors.textContent=t.visitors;membersLabel.textContent=t.members;note.textContent=t.note;
 updateMemberUI();
 }
@@ -308,7 +310,7 @@ function yearly(){
 saveBirthday();
 let seed=+year.value*10000+ +month.value*100+ +day.value;
 yearResult.innerHTML="<h3>📈 2027會員版</h3>"+yearlySummary(seed,false)+
-"<p style='color:#7b2d8b'><b>👑 付費版 HK$18一年無限次，包上面全部，再加：</b>健康、幸運數字顏色、相沖相害、每個月最詳細、破財指數、兩人配對、中文姓名五行。</p>";
+"<p style='color:#7b2d8b'><b>👑 付費版 HK$18一年無限次，包上面全部，再加：</b>健康、幸運數字顏色、相沖相害、每個月最詳細＋破財指數、兩人配對、中文姓名五行。</p>";
 yearResult.style.display="block";yearResult.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function toggleMonth(m){
@@ -390,10 +392,10 @@ html+="<p>💰 <b>最旺財月份："+best+"月</b>（"+bestScore+"分）</p>";
 html+="<p>⚠️ <b>要小心月份："+worst+"月</b>（"+worstScore+"分）嗰個月唔好大投資，講嘢小心啲</p>";
 html+="<p style='font-size:14px;color:#888'>撳邊個月，嗰個月先展開👇</p>";
 for(let m=1;m<=12;m++){
-let breakScore=Math.max(5,Math.min(95,105-months[m-1]+((seed+m*3)%11)-5));
-let breakLevel=breakScore>=60?"高 🔴":(breakScore>=35?"中 🟠":"低 🟢");
-let breakTip=breakScore>=60?"呢個月好易破財，唔好大投資、唔好借錢俾人、唔好衝動買貴嘢，守住荷包最緊要":(breakScore>=35?"呢個月使錢要諗清楚，小心小破財，買嘢前停一停，唔好貪平買多":"呢個月破財機會低，財運穩陣，適合儲錢同小投資，唔好太貪心就得");
-html+="<button class='monthHead' id='monthHead"+m+"' onclick='toggleMonth("+m+")'>📅 2027年"+m+"月："+months[m-1]+"分　▼</button>";
+let breakIdx=Math.max(5,Math.min(85,100-months[m-1]+((seed+m*17)%11)-5));
+let breakLevel=breakIdx>=50?"高 🔴":(breakIdx>=30?"中 🟠":"低 🟢");
+let breakTip=breakIdx>=50?"小心破財，唔好大投資、唔好借錢俾人、買嘢諗清楚":(breakIdx>=30?"使錢要留神，唔好衝動消費，小注怡情好喇":"破財機會低，適合儲錢同小投資，唔好貪心");
+html+="<button class='monthHead' id='monthHead"+m+"' onclick='toggleMonth("+m+")'>📅 2027年"+m+"月："+months[m-1]+"分　▼<span class='btnHint'>撳下打開／再撳關閉</span></button>";
 html+="<div class='monthBody' id='monthBody"+m+"'>"+
 "<p>⭐ <b>總運：</b>"+tips[(seed+m)%tips.length]+"</p>"+
 "<p>💰 <b>財運：</b>"+wealthM[(seed+m*2)%wealthM.length]+"</p>"+
@@ -401,7 +403,7 @@ html+="<div class='monthBody' id='monthBody"+m+"'>"+
 "<p>❤️ <b>感情人緣：</b>"+loveM[(seed+m*5)%loveM.length]+"</p>"+
 "<p>🏥 <b>健康：</b>"+healthM[(seed+m*7)%healthM.length]+"</p>"+
 "<p>🍀 <b>幸運數字：</b>"+(((seed+m*11)%49)+1)+"　<b>幸運顏色：</b>"+T.zh.colors[(seed+m)%T.zh.colors.length]+"</p>"+
-"<p>🧨 <b>破財指數："+breakScore+"分（"+breakLevel+"）</b><br>"+breakTip+"</p></div>";
+"<p>👑 <b>破財指數："+breakIdx+"%（"+breakLevel+"）</b><br>"+breakTip+"</p></div>";
 }
 html+="</div>";
 let me=zodiacOf(+year.value),other=zodiacOf(+partnerYear.value);
@@ -480,11 +482,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=34";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=35";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=34"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=35"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
