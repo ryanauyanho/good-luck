@@ -78,9 +78,11 @@ small{color:#ffd9d9}
 <label id="gLabel">英文名類型</label>
 <select id="gender"><option value="boy">男仔名</option><option value="girl">女仔名</option><option value="neutral">中性名</option></select>
 </div>
+<div id="partnerArea" style="display:none">
 <label>另一半／想配對嘅人出生年份（付費版用）</label><select id="partnerYear"></select>
 <label>對方出生月份</label><select id="partnerMonth"></select>
 <label>對方出生日子</label><select id="partnerDay"></select>
+</div>
 <button class="go" id="goBtn" onclick="fortune()">免費睇運程</button>
 <div id="nameBtnArea" style="display:none"><button class="nameBtn" id="nameBtn" onclick="memberFeature('name')">🔤 免費英文名建議（已解鎖）</button></div>
 <button class="yearBtn" id="yearBtn" onclick="memberFeature('yearly')">🔒 2027流年運程＋生肖（免費登記會員）</button>
@@ -127,7 +129,7 @@ small{color:#ffd9d9}
 <p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=25";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=26";
 window.fbUser=null; window.wantAction=""; window.isPaid=false;
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
 function zodiacOf(y){return ((y-4)%12+12)%12;}
@@ -173,6 +175,7 @@ if(p>=100){clearInterval(iv);timelineText.textContent="✅ 計好喇！向下睇
 function updateMemberUI(){
 let t=T[lang];
 paidBtn.textContent=window.isPaid?"👑 2027詳細版（已開通）":"👑 2027詳細版 HK$18一次過";
+partnerArea.style.display=window.isPaid?"block":"none";
 payBox.style.display=(window.fbUser&&!window.isPaid)?"block":"none";
 if(window.fbUser){
 memberStatus.textContent=t.loggedIn+window.fbUser.email+(window.isPaid?"・👑已開通":"");
@@ -330,11 +333,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"："+score+" "+t.r[1]+"</b></p>"+
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=25";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=26";
 result.scrollIntoView({behavior:"smooth"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=25"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=26"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
