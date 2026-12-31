@@ -46,6 +46,7 @@ small{color:#ffd9d9}
 .monthHead.open{background:#c00000;color:#ffd700}
 .monthBody{display:none;border:2px solid #d9a441;border-top:none;border-radius:0 0 11px 11px;padding:6px 14px;background:#fff}
 #nameArea{display:none}
+#partnerArea{margin-top:12px}
 #timeline{display:none;margin:12px 0 4px;text-align:center}
 #timelineText{font-size:15px;font-weight:bold;color:#c00000;margin-bottom:8px}
 #timelineBarBg{height:16px;background:#f3d9a4;border-radius:20px;overflow:hidden}
@@ -78,11 +79,6 @@ small{color:#ffd9d9}
 <label id="gLabel">英文名類型</label>
 <select id="gender"><option value="boy">男仔名</option><option value="girl">女仔名</option><option value="neutral">中性名</option></select>
 </div>
-<div id="partnerArea" style="display:none">
-<label>另一半／想配對嘅人出生年份（付費版用）</label><select id="partnerYear"></select>
-<label>對方出生月份</label><select id="partnerMonth"></select>
-<label>對方出生日子</label><select id="partnerDay"></select>
-</div>
 
 <button class="go" id="goBtn" onclick="fortune()">免費睇運程</button>
 <div id="timeline">
@@ -105,6 +101,11 @@ small{color:#ffd9d9}
 <div id="yearResult"></div>
 
 <button class="paidBtn" id="paidBtn" onclick="memberFeature('paid')">👑 2027付費版 HK$18一次過</button>
+<div id="partnerArea" style="display:none">
+<label>另一半／想配對嘅人出生年份（付費版用）</label><select id="partnerYear"></select>
+<label>對方出生月份</label><select id="partnerMonth"></select>
+<label>對方出生日子</label><select id="partnerDay"></select>
+</div>
 <div id="paidResult"></div>
 
 <button class="clear" id="clearBtn" onclick="clearSaved()">清除記住嘅生日</button>
@@ -134,11 +135,16 @@ small{color:#ffd9d9}
 <p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=28";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=29";
+let openSection="";
 window.fbUser=null; window.wantAction=""; window.isPaid=false;
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
 function zodiacOf(y){return ((y-4)%12+12)%12;}
-function yearsOf(idx){let a=[];for(let y=2026;y>=1950;y--)if(zodiacOf(y)==idx)a.push(y);return a.slice(0,4).join("、");}
+function closeAll(){
+result.style.display="none";daily.style.display="none";moreTeaser.style.display="none";
+nameResult.style.display="none";yearResult.style.display="none";paidResult.style.display="none";
+openSection="";
+}
 const T={
 zh:{title:"🧧 2027全新免費運程 🧧",sub:"免費版照舊・付費版HK$18一次過",label:"入你嘅出生年月日",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameOpen:"🔤 免費英文名建議（已解鎖）",yearLock:"🔒 2027會員版（免費登記會員）",yearOpen:"📈 2027會員版（已解鎖）",clear:"清除記住嘅生日",cleared:"已經清除生日",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",notLogin:"👤 未登入・會員功能未解鎖",loginBtn:"登入 / 免費登記",logoutBtn:"登出",loggedIn:"✅ 已登入：",
 wealth:["偏財運好旺，有機會中獎同有意外之財","正財穩定，儲到錢，唔好亂投資","財運先慢後快，下半年明顯好轉","有貴人帶財，合作搵錢最有利"],
@@ -170,7 +176,7 @@ for(let d=1;d<=31;d++){day.innerHTML+="<option>"+d+"</option>";partnerDay.innerH
 year.value=2026;month.value=1;day.value=1;
 partnerYear.value=2026;partnerMonth.value=1;partnerDay.value=1;
 let old=localStorage.getItem("birthday");
-if(old){let p=old.split("-");year.value=p[0];month.value=p[1];day.value=p[2];saved.style.display="block";showDaily();}
+if(old){let p=old.split("-");year.value=p[0];month.value=p[1];day.value=p[2];saved.style.display="block";}
 let oldPartner=localStorage.getItem("partnerBirthday");
 if(oldPartner){let p=oldPartner.split("-");partnerYear.value=p[0];partnerMonth.value=p[1];partnerDay.value=p[2];}
 function savePartner(){localStorage.setItem("partnerBirthday",partnerYear.value+"-"+partnerMonth.value+"-"+partnerDay.value);}
@@ -195,14 +201,16 @@ nameArea.style.display="block";nameBtnArea.style.display="block";moreTeaser.styl
 }else{
 memberStatus.textContent=t.notLogin;memberBtn.textContent=t.loginBtn;memberBtn.className="login";
 yearBtn.textContent=t.yearLock;nameArea.style.display="none";nameBtnArea.style.display="none";
-nameResult.style.display="none";yearResult.style.display="none";paidResult.style.display="none";
+closeAll();
 }
 }
 function showLogin(action){window.wantAction=action||"";fbBox.style.display="block";fbBox.scrollIntoView({behavior:"smooth"});setTimeout(()=>fbEmail.focus(),500);}
 function memberBtnClick(){if(window.fbUser){if(window.fbLogout)window.fbLogout();}else showLogin("");}
 function memberFeature(action){
+if(openSection==action){closeAll();return;}
 if(!window.fbUser){showLogin(action);return;}
 if(action=="paid"&&!window.isPaid){payBox.style.display="block";payBox.scrollIntoView({behavior:"smooth"});return;}
+closeAll();openSection=action;
 runTimeline(()=>{if(action=="name")englishName();else if(action=="paid")premium();else yearly();});
 }
 function setLang(l){
@@ -213,9 +221,8 @@ gender.options[0].text=t.boy;gender.options[1].text=t.girl;gender.options[2].tex
 goBtn.textContent=t.go;clearBtn.textContent=t.clear;saved.textContent=t.saved;
 shareBtn.textContent=t.share;visitors.textContent=t.visitors;membersLabel.textContent=t.members;note.textContent=t.note;
 updateMemberUI();
-if(result.style.display=="block")doFortune();else if(daily.style.display=="block")showDaily();
 }
-function clearSaved(){localStorage.removeItem("birthday");localStorage.removeItem("partnerBirthday");saved.style.display="none";daily.style.display="none";result.style.display="none";moreTeaser.style.display="none";nameResult.style.display="none";yearResult.style.display="none";paidResult.style.display="none";year.value=2026;month.value=1;day.value=1;partnerYear.value=2026;partnerMonth.value=1;partnerDay.value=1;alert(T[lang].cleared);}
+function clearSaved(){localStorage.removeItem("birthday");localStorage.removeItem("partnerBirthday");saved.style.display="none";closeAll();year.value=2026;month.value=1;day.value=1;partnerYear.value=2026;partnerMonth.value=1;partnerDay.value=1;alert(T[lang].cleared);}
 function saveBirthday(){localStorage.setItem("birthday",year.value+"-"+month.value+"-"+day.value);saved.style.display="block";}
 function englishName(){
 let t=T[lang];saveBirthday();
@@ -328,7 +335,11 @@ daily.innerHTML="<h3>"+t.dailyTitle+"（免費版）</h3>"+
 }
 daily.style.display="block";
 }
-function fortune(){runTimeline(doFortune);}
+function fortune(){
+if(openSection=="free"){closeAll();return;}
+closeAll();openSection="free";
+runTimeline(doFortune);
+}
 function doFortune(){
 let t=T[lang],seed=year.value*10000+month.value*100+ +day.value;
 saveBirthday();
@@ -356,11 +367,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=28";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=29";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=28"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=29"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
@@ -399,9 +410,7 @@ await setDoc(doc(db,"members",u.uid),{email:u.email,birthday:localStorage.getIte
 }catch(e){}
 $("fbBox").style.display="none";
 updateMemberUI();
-if(window.wantAction=="name")runTimeline(englishName);
-else if(window.wantAction=="yearly")runTimeline(yearly);
-else if(window.wantAction=="paid")memberFeature("paid");
+if(window.wantAction)memberFeature(window.wantAction);
 window.wantAction="";
 }else updateMemberUI();
 });
