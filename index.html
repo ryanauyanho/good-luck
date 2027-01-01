@@ -44,6 +44,8 @@ small{color:#ffd9d9}
 #memberBar{max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
 #memberBar button{font-size:15px;font-weight:bold;padding:9px 16px;border:none;border-radius:10px;background:#c00000;color:#fff;white-space:nowrap}
 #memberBar button.login{background:#7b2d8b}
+.whatsappBtn{display:block;max-width:480px;margin:0 auto 12px;background:#25D366;color:#fff;font-size:19px;font-weight:bold;text-decoration:none;border-radius:14px;padding:14px;box-sizing:border-box;transition:transform .08s,filter .08s;-webkit-tap-highlight-color:transparent}
+.whatsappBtn:active{transform:scale(.96);filter:brightness(1.15)}
 #intro{max-width:480px;margin:0 auto;background:#2b0a3d;border:2px solid #ffd700;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.8;color:#fff;box-sizing:border-box}
 #intro b{color:#ffd700}
 #fbBox{display:none;max-width:420px;margin:14px auto;background:#fff;color:#222;border-radius:16px;padding:16px;text-align:center}
@@ -83,6 +85,7 @@ small{color:#ffd9d9}
 <span id="memberStatus">👤 未登入・會員功能未解鎖</span>
 <button id="memberBtn" class="login" onclick="memberBtnClick()">登入 / 免費登記</button>
 </div>
+<a class="whatsappBtn" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%95%8F2027%E9%81%8B%E7%A8%8B%EF%BC%8F%E4%BB%98%E6%AC%BE%E5%95%8F%E9%A1%8C" target="_blank">💬 WhatsApp問問題／付款問題<span class="btnHint">撳一下即刻訊息對話，唔使打電話</span></a>
 <div id="intro">
 🆓 <b>免費版 一日3次：</b>總運程＋財運＋今日運程＋12生肖排行<br>
 📈 <b>會員版 一日5次：</b>免費登記，睇多事業感情＋英文名＋生肖<br>
@@ -138,6 +141,7 @@ small{color:#ffd9d9}
 <p>📈 包會員版全部<br>📅 2027每個月運程＋破財指數<br>🧨 今日破財指數＋偏財運<br>📱 電話／車牌號碼運程<br>❤️ 兩人生肖配對<br>🀄 中文姓名＋五行</p>
 <p>俾錢時喺PayMe訊息寫低你登記嘅電郵，8小時內開通，開通後一年無限次。</p>
 <a class="payLink" href="https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294" target="_blank">PayMe俾 HK$18 👉<span class="btnHint">撳下打開PayMe俾錢</span></a>
+<a class="whatsappBtn" style="margin-top:12px" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%B7%B2%E7%B6%93%E4%BF%BE%E5%92%97HK%2418%EF%BC%8C%E6%88%91%E7%99%BB%E8%A8%98%E9%9B%BB%E9%83%B5%E4%BF%82" target="_blank">💬 俾咗錢，WhatsApp話你知<span class="btnHint">撳一下訊息對話，寫低登記電郵</span></a>
 </div>
 <div id="fbBox">
 <b style="font-size:19px;color:#7b2d8b">🍀 免費登記會員</b>
@@ -164,7 +168,7 @@ b.classList.add("pressed");
 setTimeout(function(){b.classList.remove("pressed");},220);
 if(navigator.vibrate)navigator.vibrate(15);
 },true);
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=43";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=44";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
@@ -581,11 +585,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=43";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=44";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=43"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=44"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
