@@ -807,7 +807,7 @@ margin-top:6px;
 </div>
 <div class="topBtns">
 <a class="whatsappBtn" id="whatsappBtn" href="https://wa.me/85266252256" target="_blank" onclick="topPress('wa')">💬 WhatsApp查詢<span class="btnHint">點擊開啟對話</span></a>
-<button class="installBtn" id="installBtn" onclick="topPress('install')">📲 加入主畫面 ▼<span class="btnHint">點擊開啟／再次點擊關閉</span></button>
+<button class="installBtn" id="installBtn" onclick="topPress('install')">📲 加入主畫面 ▼<span class="btnHint">點擊開啟教學／再次點擊關閉</span></button>
 </div>
 <div id="topTimeline">
 <div id="topTimelineText">⏳ 處理中… 0%</div>
@@ -971,7 +971,7 @@ if(new Date().toDateString()!=startDay)location.reload();
 let topTimer=null;
 function topPress(kind){
 let label=lang=="en"?"💬 Opening WhatsApp… ":"💬 正在開啟WhatsApp… ";
-if(kind=="install")label=lang=="en"?"📲 Opening guide… ":"📲 正在開啟教學… ";
+if(kind=="install")label=lang=="en"?(installHelp.style.display=="block"?"📲 Closing guide… ":"📲 Opening guide… "):(installHelp.style.display=="block"?"📲 正在關閉教學… ":"📲 正在開啟教學… ");
 topTimeline.style.display="block";
 let p=0;
 clearInterval(topTimer);
@@ -1013,12 +1013,14 @@ return;
 }
 if(installHelp.style.display=="block"){
 installHelp.style.display="none";
+installBtn.innerHTML=lang=="en"?"📲 Add to Home ▼<span class='btnHint'>Tap to open guide / tap again to close</span>":"📲 加入主畫面 ▼<span class='btnHint'>點擊開啟教學／再次點擊關閉</span>";
 }else{
 installHelp.style.display="block";
+installBtn.innerHTML=lang=="en"?"📲 Hide Guide ▲<span class='btnHint'>Tap to open guide / tap again to close</span>":"📲 收起教學 ▲<span class='btnHint'>點擊開啟教學／再次點擊關閉</span>";
 installHelp.scrollIntoView({behavior:"smooth",block:"center"});
 }
 }
-let shareText="🧧2027免費運程，歡迎免費查看：https://ryanauyanho.github.io/good-luck/?v=74";
+let shareText="🧧2027免費運程，歡迎免費查看：https://ryanauyanho.github.io/good-luck/?v=75";
 let openSection="";
 function hint(){
 return lang=="en"?"<span class='btnHint'>Tap to open / tap again to close</span>":"<span class='btnHint'>點擊查看／再次點擊關閉</span>";
@@ -1442,7 +1444,7 @@ tag=lang=="en"?"Six Harmony":"六合太歲，貴人運較旺";
 score=92;
 tag=lang=="en"?"Three Harmony":"三合太歲，人緣較佳";
 }else{
-tag=lang=="en"?(score>=85?"Great wealth and career":score>=75?"Stable with gains":"Be careful with investment"):(score>=85?"財運與事業俱佳":score>=75?"平穩並有收穫":"宜穩重，不宜胡亂投資");
+tag=lang=="en"?(score>=85?"Great wealth and career":score>=75?"Stable with gains":"Be careful"):(score>=85?"財運與事業俱佳":score>=75?"平穩並有收穫":"宜穩重，不宜胡亂投資");
 }
 list.push({i:i,score:score,tag:tag});
 }
@@ -1480,12 +1482,24 @@ visitors.textContent=t.visitors;
 membersLabel.textContent=t.members;
 note.textContent=t.note;
 closeAll();
+installHelp.style.display="none";
 if(l=="en"){
 topPaid.innerHTML="🏮 👑 Paid HK$18 🍊<br>Unlimited to 31 Dec 2027<small>Detailed analysis</small>";
 midnightBar.innerHTML="🕛 Resets 24:00 nightly<br>Free and Member can use again after 24:00";
 whatsappBtn.innerHTML="💬 WhatsApp Us<span class='btnHint'>Tap to open chat</span>";
-installBtn.innerHTML="📲 Add to Home ▼<span class='btnHint'>Tap to open / close</span>";
-installHelp.innerHTML="<img src='51646393-03e3-f93e-e4c6-1be272fd7832.jpeg'><b>📱 iPhone:</b> Share, Add to Home Screen<br><b>📱 Android:</b> Menu, Install";
+installBtn.innerHTML="📲 Add to Home ▼<span class='btnHint'>Tap to open guide / tap again to close</span>";
+installHelp.innerHTML="<img src='51646393-03e3-f93e-e4c6-1be272fd7832.jpeg'>"+
+"<b>📱 iPhone Add to Home Screen:</b><br>"+
+"1️⃣ Open this page in Safari<br>"+
+"2️⃣ Tap the Share button below ⬆️<br>"+
+"3️⃣ Scroll down, tap Add to Home Screen<br>"+
+"4️⃣ Tap Add at top right, done<br><br>"+
+"<b>📱 Android Add to Home Screen:</b><br>"+
+"1️⃣ Open this page in Chrome<br>"+
+"2️⃣ Tap ⋮ Menu at top right<br>"+
+"3️⃣ Tap Install App or Add to Home Screen<br>"+
+"4️⃣ Tap Install / Add, done<br><br>"+
+"<b>⚠️ Note:</b> WhatsApp / Facebook browser may not support this. Copy the link and open in Safari or Chrome.";
 intro.innerHTML="🆓 <b>Free 3/day</b><br>📈 <b>Member 5/day</b>, with Avoid Tips<br>👑 <b>Paid HK$18</b>, with Detailed Avoid Guide<br>🎁 <b>7-day Draw, prize guaranteed</b>";
 moreTeaser.innerHTML="<b>🔒 Log in to see more!</b><button onclick=\"showLogin('yearly')\">Free Register 👉</button>";
 rankBtn.innerHTML="🐾 Zodiac 2027 Ranking (Free)"+hint();
@@ -1517,8 +1531,19 @@ step3.textContent="③ Result";
 topPaid.innerHTML="🏮 👑 付費版 HK$18 🍊<br>有效至2027年12月31日，無限次使用<small>付費會員可獲得詳細分析</small>";
 midnightBar.innerHTML="🕛 每晚24:00自動更新<br>免費和會員24:00後可以再次使用";
 whatsappBtn.innerHTML="💬 WhatsApp查詢<span class='btnHint'>點擊開啟對話</span>";
-installBtn.innerHTML="📲 加入主畫面 ▼<span class='btnHint'>點擊開啟／再次點擊關閉</span>";
-installHelp.innerHTML="<img src='51646393-03e3-f93e-e4c6-1be272fd7832.jpeg'><b>📱 iPhone：</b>分享，加入主畫面<br><b>📱 Android：</b>選單，安裝應用程式";
+installBtn.innerHTML="📲 加入主畫面 ▼<span class='btnHint'>點擊開啟教學／再次點擊關閉</span>";
+installHelp.innerHTML="<img src='51646393-03e3-f93e-e4c6-1be272fd7832.jpeg'>"+
+"<b>📱 iPhone加入主畫面：</b><br>"+
+"1️⃣ 請用Safari開啟本頁<br>"+
+"2️⃣ 點擊下方「分享」按鈕 ⬆️<br>"+
+"3️⃣ 向下捲動，點擊「加入主畫面」<br>"+
+"4️⃣ 點擊右上角「加入」，完成<br><br>"+
+"<b>📱 Android加入主畫面：</b><br>"+
+"1️⃣ 請用Chrome開啟本頁<br>"+
+"2️⃣ 點擊右上角「⋮」選單<br>"+
+"3️⃣ 點擊「安裝應用程式」或「加入主畫面」<br>"+
+"4️⃣ 點擊「安裝／加入」，完成<br><br>"+
+"<b>⚠️ 注意：</b>WhatsApp、Facebook入面開啟，未必可以加入主畫面。請複製連結，改用Safari或Chrome開啟。";
 intro.innerHTML="🆓 <b>免費版每日3次</b><br>📈 <b>會員版每日5次</b>，另有避開方法<br>👑 <b>付費版 HK$18</b>，另有詳細避開分析<br>🎁 <b>連續登入7日抽獎，保證有獎</b>";
 moreTeaser.innerHTML="<b>🔒 登入後可查看更多內容</b><button onclick=\"showLogin('yearly')\">免費登記，立即啟用 👉</button>";
 rankBtn.innerHTML="🐾 十二生肖2027運程排行（免費）"+hint();
@@ -1591,16 +1616,11 @@ let avoid=["Black","Grey","White","Dark Blue","Brown","Pink"][(seed+2)%6];
 let dir=["East","South","West","North","Southeast","Northeast","Southwest","Northwest"][seed%8];
 let badDir=["West","North","East","South","Northwest","Southwest","Northeast","Southeast"][seed%8];
 let weakName=["Wealth","Career","Love","Health"][weak];
-let weakTip=["Do not lend money, no big bets, think before buying","Check work twice, avoid arguing with boss","Listen first, avoid hurtful words","Sleep early, less cold spicy food"][weak];
+let weakTip=["Do not lend money, no big bets","Check work twice","Listen first","Sleep early, less cold spicy food"][weak];
 if(!paid){
-return "<div class='yearRow'><h3>🛡️ Avoid Tips (Member)</h3><p>⚠️ <b>Weakest: "+weakName+"</b><br>"+weakTip+"</p><p>👕 <b>Wear:</b> "+wear+" top<br>🚫 <b>Avoid:</b> All "+avoid+"</p><p>🧭 <b>Go:</b> "+dir+"　<b>Avoid:</b> "+badDir+" for big decisions</p></div>";
+return "<div class='yearRow'><h3>🛡️ Avoid Tips (Member)</h3><p>⚠️ <b>Weakest: "+weakName+"</b><br>"+weakTip+"</p><p>👕 <b>Wear:</b> "+wear+"<br>🚫 <b>Avoid:</b> All "+avoid+"</p><p>🧭 <b>Go:</b> "+dir+"</p></div>";
 }
-return "<div class='yearRow'><h3>🛡️ Detailed Avoid Guide (Paid)</h3><p>⚠️ <b>Weakest: "+weakName+"</b><br>"+weakTip+"</p>"+
-"<p>👕 <b>Clothes:</b> "+wear+" top, light trousers, clean shoes<br>🚫 <b>Avoid:</b> All "+avoid+", old dull clothes</p>"+
-"<p>📿 <b>Accessory:</b> "+["Gold bracelet","Red string","Jade pendant","Silver ring","Wood beads","Crystal bracelet"][seed%6]+" on left hand<br>🧭 <b>Direction:</b> Face "+dir+" for business and contracts, avoid "+badDir+" for signing</p>"+
-"<p>⏰ <b>Best Time:</b> "+["9-11am","11am-1pm","1-3pm","3-5pm","5-7pm","7-9pm"][seed%6]+"<br>🍲 <b>Food:</b> "+["Warm soup, ginger tea","Green vegetables, fruit","Less spicy, drink water","Warm rice, less cold drinks","Sweet potato, nuts","Light food"][seed%6]+"</p>"+
-"<p>🪑 <b>Home / Desk:</b> Put green plant or gold decor in "+dir+", clear clutter<br>🗣️ <b>Words:</b> Pause before replying, do not send messages when emotional</p>"+
-"<p>🍀 <b>Remedy:</b> Wear "+wear+" for 3 days, walk "+dir+" for 10 minutes, be polite and greet people</p></div>";
+return "<div class='yearRow'><h3>🛡️ Detailed Avoid Guide (Paid)</h3><p>⚠️ <b>Weakest: "+weakName+"</b><br>"+weakTip+"</p><p>👕 <b>Clothes:</b> "+wear+" top<br>🚫 <b>Avoid:</b> All "+avoid+"</p><p>🧭 <b>Direction:</b> Face "+dir+" for business, avoid "+badDir+" for signing</p><p>🍀 <b>Remedy:</b> Wear "+wear+" for 3 days, walk "+dir+" for 10 minutes</p></div>";
 }
 let wear=["紅色","金色","綠色","紫色","黃色","藍色"][seed%6];
 let avoid=["黑色","灰色","白色","深藍色","啡色","粉紅色"][(seed+2)%6];
@@ -1662,13 +1682,10 @@ h.className="monthHead";
 function fiveElementsHtml(seed){
 let ELE=lang=="en"?["Metal","Wood","Water","Fire","Earth"]:["金","木","水","火","土"];
 let COL=lang=="en"?["White, Gold","Green","Black, Blue","Red, Purple","Yellow, Brown"]:["白色、金色","綠色","黑色、藍色","紅色、紫色","黃色、啡色"];
-let y=+year.value;
-let m=+month.value;
-let d=+day.value;
 let counts=[0,0,0,0,0];
-counts[Math.floor(((y-4)%10+10)%10/2)]++;
-counts[(seed+m+d)%5]++;
-counts[m%5]++;
+counts[Math.floor(((+year.value-4)%10+10)%10/2)]++;
+counts[(seed+ +month.value+ +day.value)%5]++;
+counts[+month.value%5]++;
 let weak=counts.indexOf(Math.min.apply(null,counts));
 let html="<div class='yearRow'><h3>🏮 🀄 "+(lang=="en"?"Chinese Name + Five Elements":"中文姓名及五行分析")+" 🧧</h3>";
 html+="<p>☯️ <b>"+(lang=="en"?"Weak, add: ":"較弱，宜補：")+ELE[weak]+"</b></p>";
@@ -1704,17 +1721,9 @@ let breakIdx=Math.max(5,Math.min(85,100-score+((sum*7)%11)-5));
 let goodText=goodList.length?goodList.join(lang=="en"?", ":"、"):(lang=="en"?"None":"無");
 let badText=badList.length?badList.join(lang=="en"?", ":"、"):(lang=="en"?"None":"無");
 if(lang=="en"){
-return html+
-"<p>📱 <b>Number: "+raw+"</b></p>"+
-"<p>⭐ <b>Score: "+score+"</b></p>"+
-"<p>🧨 <b>Money Loss Index: "+breakIdx+"</b></p>"+
-"<p>🍀 <b>Lucky Digits: "+goodText+" ("+good+")</b><br><span style='font-size:14px;color:#666'>Lucky digits are 1, 3, 6, 8, 9</span></p>"+
-"<p>⚠️ <b>Careful Digits: "+badText+" ("+bad+")</b><br><span style='font-size:14px;color:#666'>Careful digits are 0, 4</span></p></div>";
+return html+"<p>📱 <b>Number: "+raw+"</b></p><p>⭐ <b>Score: "+score+"</b></p><p>🧨 <b>Money Loss Index: "+breakIdx+"</b></p><p>🍀 <b>Lucky Digits: "+goodText+" ("+good+")</b></p><p>⚠️ <b>Careful Digits: "+badText+" ("+bad+")</b></p></div>";
 }
-return html+
-"<p>📱 <b>號碼："+raw+"</b></p>"+
-"<p>⭐ <b>號碼評分："+score+"分</b></p>"+
-"<p>🧨 <b>破財指數："+breakIdx+"</b></p>"+
+return html+"<p>📱 <b>號碼："+raw+"</b></p><p>⭐ <b>號碼評分："+score+"分</b></p><p>🧨 <b>破財指數："+breakIdx+"</b></p>"+
 "<p>🍀 <b>吉利數字："+goodText+"（共"+good+"個）</b><br><span style='font-size:14px;color:#666'>吉利數字包括1、3、6、8、9</span></p>"+
 "<p>⚠️ <b>宜留意數字："+badText+"（共"+bad+"個）</b><br><span style='font-size:14px;color:#666'>宜留意數字包括0、4</span></p></div>";
 }
@@ -1722,7 +1731,7 @@ function premium(){
 saveBirthday();
 savePartner();
 let seed=+year.value*10000+ +month.value*100+ +day.value;
-let tips=lang=="en"?["Good wealth, good for saving","Career chance, show yourself","Good popularity, good for deals","Careful spending","Benefactor luck","Love improves","Busy work, rest more","Windfall chance","Learn new skills","Speak carefully","Health first","Harvest month"]:["財運較旺，適合儲蓄","事業有機會，宜主動表現","人緣較佳，適合商談合作","宜謹慎消費","貴人運較強","感情升溫","工作較忙，宜注意休息","偏財或有驚喜","適合學習新知識","言談宜謹慎","宜注意健康","收成之月"];
+let tips=lang=="en"?["Good wealth","Career chance","Good popularity","Careful spending","Benefactor luck","Love improves","Rest more","Windfall chance","Learn new skills","Speak carefully","Health first","Harvest month"]:["財運較旺，適合儲蓄","事業有機會，宜主動表現","人緣較佳，適合商談合作","宜謹慎消費","貴人運較強","感情升溫","工作較忙，宜注意休息","偏財或有驚喜","適合學習新知識","言談宜謹慎","宜注意健康","收成之月"];
 let monthNames=lang=="en"?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]:["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"];
 let months=[];
 let best=1;
@@ -1738,10 +1747,10 @@ if(s<worstScore){worstScore=s;worst=m;}
 let html="<h3>🏮 👑 2027"+(lang=="en"?" Paid Detailed Analysis":"付費版詳細分析")+" 🧧</h3>"+yearlySummary(seed,true);
 html+="<div class='yearRow'><h3>📅 2027"+(lang=="en"?" Monthly Fortune":"年每月運程")+"</h3>";
 html+="<p>💰 <b>"+(lang=="en"?"Best Wealth Month: ":"財運較旺月份：")+monthNames[best-1]+"</b></p>";
-html+="<p>⚠️ <b>"+(lang=="en"?"Careful Month: ":"宜謹慎月份：")+monthNames[worst-1]+"</b>"+(lang=="en"?", no big investment": "，不宜大額投資，言談宜謹慎")+"</p>";
+html+="<p>⚠️ <b>"+(lang=="en"?"Careful Month: ":"宜謹慎月份：")+monthNames[worst-1]+"</b></p>";
 for(let m=1;m<=12;m++){
 let breakIdx=Math.max(5,Math.min(85,100-months[m-1]+((seed+m*17)%11)-5));
-html+="<button class='monthHead' id='monthHead"+m+"' onclick='toggleMonth("+m+")'>📅 2027 "+monthNames[m-1]+"："+months[m-1]+(lang=="en"?" points":"分")+"　▼<span class='btnHint'>"+(lang=="en"?"Tap to open / close":"點擊查看／再次點擊關閉")+"</span></button>";
+html+="<button class='monthHead' id='monthHead"+m+"' onclick='toggleMonth("+m+")'>📅 2027 "+monthNames[m-1]+"："+months[m-1]+(lang=="en"?" points":"分")+"　▼</button>";
 html+="<div class='monthBody' id='monthBody"+m+"'><p>⭐ <b>"+(lang=="en"?"Overall: ":"總運：")+"</b>"+tips[(seed+m)%12]+"</p><p>👑 <b>"+(lang=="en"?"Money Loss Index: ":"破財指數：")+breakIdx+"</b></p>"+avoidHtml(seed+m*31,true)+"</div>";
 }
 let names=lang=="en"?ZODIAC_EN:ZODIAC;
@@ -1798,12 +1807,12 @@ window.fbUser?"<p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p>"+avoidHtml(s
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧 2027免費運程\n⭐ "+score+"分\n🍀 "+luckyNum+"　🎨 "+luckyColor+"\nhttps://ryanauyanho.github.io/good-luck/?v=74";
+shareText="🧧 2027免費運程\n⭐ "+score+"分\n🍀 "+luckyNum+"　🎨 "+luckyColor+"\nhttps://ryanauyanho.github.io/good-luck/?v=75";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
 if(navigator.share){
-navigator.share({title:"2027免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=74"});
+navigator.share({title:"2027免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=75"});
 }else{
 navigator.clipboard.writeText(shareText);
 alert(T[lang].copied);
@@ -1937,7 +1946,7 @@ try{
 await createUserWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);
 msg("✅ 登記成功");
 }catch(e){
-msg(lang=="en"?"Password 6+ characters":"未能登記，密碼最少6個字元");
+msg(lang=="en"?"Password 6+":"未能登記，密碼最少6個字元");
 }
 busy(false);
 };
@@ -1947,7 +1956,7 @@ try{
 await signInWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);
 msg("✅ 登入成功");
 }catch(e){
-msg(lang=="en"?"Check email and password":"未能登入，請檢查電郵及密碼");
+msg(lang=="en"?"Check email/password":"未能登入，請檢查電郵及密碼");
 }
 busy(false);
 };
