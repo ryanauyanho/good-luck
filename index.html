@@ -16,8 +16,8 @@
 <style>
 body{margin:0;font-family:sans-serif;background:linear-gradient(#8b0000,#b00000);text-align:center;padding:18px;color:#fff}
 button{cursor:pointer;transition:transform .08s,filter .08s,opacity .08s;-webkit-tap-highlight-color:transparent}
-button:active{transform:scale(.96);filter:brightness(1.25)}
-button.pressed{transform:scale(.96);filter:brightness(1.25);opacity:.85}
+button:active{transform:scale(.94);filter:brightness(1.35)}
+button.pressed{transform:scale(.94);filter:brightness(1.35);opacity:.85;box-shadow:inset 0 0 0 4px rgba(255,255,255,.9)}
 button:disabled{opacity:.55}
 h1{color:#ffd700;font-size:32px;margin:14px 0 6px}
 .sub{color:#ffd700;font-weight:bold;margin-bottom:16px}
@@ -49,11 +49,15 @@ small{color:#ffd9d9}
 #memberBar{max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;box-sizing:border-box}
 #memberBar button{font-size:15px;font-weight:bold;padding:9px 16px;border:none;border-radius:10px;background:#c00000;color:#fff;white-space:nowrap}
 #memberBar button.login{background:#7b2d8b}
-.topBtns{display:flex;gap:8px;max-width:480px;margin:0 auto 12px}
-.whatsappBtn{flex:1;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;font-size:16px;font-weight:bold;text-decoration:none;border-radius:14px;padding:13px 6px;box-sizing:border-box;transition:transform .08s,filter .08s;-webkit-tap-highlight-color:transparent}
-.whatsappBtn:active{transform:scale(.96);filter:brightness(1.15)}
+.topBtns{display:flex;gap:8px;max-width:480px;margin:0 auto 8px}
+.whatsappBtn{flex:1;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;font-size:16px;font-weight:bold;text-decoration:none;border:3px solid #fff;border-radius:14px;padding:13px 6px;box-sizing:border-box;transition:transform .08s,filter .08s,opacity .08s;-webkit-tap-highlight-color:transparent}
+.whatsappBtn:active,.whatsappBtn.pressed{transform:scale(.94);filter:brightness(1.35);opacity:.85;box-shadow:inset 0 0 0 4px rgba(255,255,255,.9)}
 .installBtn{flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(#ffd700,#d9a441);color:#8b0000;font-size:16px;font-weight:bold;border:3px solid #fff;border-radius:14px;padding:13px 6px;box-sizing:border-box}
-.payWhatsapp{display:block;max-width:480px;margin:12px auto 0;background:#25D366;color:#fff;font-size:19px;font-weight:bold;text-decoration:none;border-radius:14px;padding:14px;box-sizing:border-box}
+#topTimeline{display:none;max-width:480px;margin:0 auto 12px;background:#fff;color:#c00000;border:3px solid #ffd700;border-radius:14px;padding:10px 14px;box-sizing:border-box}
+#topTimelineText{font-size:15px;font-weight:bold;margin-bottom:8px}
+#topTimelineBarBg{height:16px;background:#f3d9a4;border-radius:20px;overflow:hidden}
+#topTimelineBar{height:100%;width:0%;background:linear-gradient(90deg,#25D366,#ffd700,#c00000);border-radius:20px;transition:width .1s}
+.payWhatsapp{display:block;max-width:480px;margin:12px auto 0;background:#25D366;color:#fff;font-size:19px;font-weight:bold;text-decoration:none;border:3px solid #fff;border-radius:14px;padding:14px;box-sizing:border-box}
 #installHelp{display:none;max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border:3px solid #ffd700;border-radius:14px;padding:16px;text-align:left;font-size:17px;line-height:1.9;box-sizing:border-box}
 #installHelp b{color:#c00000}
 #installHelp img{width:96px;height:96px;border-radius:20px;display:block;margin:0 auto 10px}
@@ -97,8 +101,12 @@ small{color:#ffd9d9}
 <button id="memberBtn" class="login" onclick="memberBtnClick()">登入 / 免費登記</button>
 </div>
 <div class="topBtns">
-<a class="whatsappBtn" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%95%8F2027%E9%81%8B%E7%A8%8B%EF%BC%8F%E4%BB%98%E6%AC%BE%E5%95%8F%E9%A1%8C" target="_blank">💬 WhatsApp問問題</a>
-<button class="installBtn" id="installBtn" onclick="installApp()">📲 加到電話桌面</button>
+<a class="whatsappBtn" id="whatsappBtn" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%95%8F2027%E9%81%8B%E7%A8%8B%EF%BC%8F%E4%BB%98%E6%AC%BE%E5%95%8F%E9%A1%8C" target="_blank" onclick="topPress('wa')">💬 WhatsApp問問題</a>
+<button class="installBtn" id="installBtn" onclick="topPress('install')">📲 加到電話桌面</button>
+</div>
+<div id="topTimeline">
+<div id="topTimelineText">⏳ 開緊… 0%</div>
+<div id="topTimelineBarBg"><div id="topTimelineBar"></div></div>
 </div>
 <div id="installHelp">
 <img src="51646393-03e3-f93e-e4c6-1be272fd7832.jpeg" alt="2027免費每日全新運程">
@@ -188,12 +196,30 @@ small{color:#ffd9d9}
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
 document.addEventListener("click",function(e){
-let b=e.target.closest("button");
+let b=e.target.closest("button,a.whatsappBtn");
 if(!b)return;
 b.classList.add("pressed");
-setTimeout(function(){b.classList.remove("pressed");},220);
-if(navigator.vibrate)navigator.vibrate(15);
+setTimeout(function(){b.classList.remove("pressed");},450);
+if(navigator.vibrate)navigator.vibrate(25);
 },true);
+let topTimer=null;
+function topPress(kind){
+let label=kind=="wa"?"💬 開緊WhatsApp… ":"📲 開緊加桌面教學… ";
+topTimeline.style.display="block";
+let p=0;
+clearInterval(topTimer);
+topTimer=setInterval(function(){
+p+=10;if(p>100)p=100;
+topTimelineBar.style.width=p+"%";
+topTimelineText.textContent=label+p+"%";
+if(p>=100){
+clearInterval(topTimer);
+topTimelineText.textContent="✅ 撳咗喇，開緊俾你！";
+setTimeout(function(){topTimeline.style.display="none";topTimelineBar.style.width="0%";},700);
+if(kind=="install")installApp();
+}
+},55);
+}
 let deferredInstall=null;
 window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;});
 window.addEventListener("appinstalled",function(){installBtn.style.display="none";installHelp.style.display="none";});
@@ -210,7 +236,7 @@ deferredInstall=null;return;
 installHelp.style.display=installHelp.style.display=="block"?"none":"block";
 if(installHelp.style.display=="block")installHelp.scrollIntoView({behavior:"smooth",block:"center"});
 }
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=46";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=47";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
@@ -594,11 +620,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=46";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=47";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=46"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=47"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
