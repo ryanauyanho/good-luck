@@ -2129,5 +2129,23 @@ linear-gradient(180deg,#e60000,#7a0000) !important;
 <script>
 if(location.search.indexOf('testbag')>-1) localStorage.removeItem('bagTime');
 </script>
+  <style>
+#faiInner{position:relative;overflow:hidden;}
+#faiInner::before{content:"🌸🏮🌸";position:absolute;top:8px;left:0;right:0;font-size:38px;letter-spacing:25px;}
+#faiInner::after{content:"🧧🌸🧧";position:absolute;bottom:8px;left:0;right:0;font-size:38px;letter-spacing:25px;}
+#luckyBag{
+width:230px !important;height:230px !important;border-radius:50% !important;
+background:radial-gradient(circle,#fff3a0,#ffd700 45%,#ff8c00 75%,#c40000) !important;
+border:6px solid #ffe680 !important;
+box-shadow:0 0 35px gold,0 0 70px red,inset 0 0 30px #fff !important;
+display:flex !important;flex-direction:column;align-items:center;justify-content:center;
+}
+</style>
+<script>
+(function(){
+var b=document.getElementById('luckyBag');
+if(b) b.innerHTML='<div style="font-size:105px;line-height:1">🧧</div><div style="font-size:26px;font-weight:900;color:#7a0000;text-shadow:0 0 6px #fff">✨福袋大獎✨</div>';
+})();
+</script>
 </body>
 </html>
