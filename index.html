@@ -2042,5 +2042,21 @@ function toggleMusic(){
   else{a.pause();b.textContent='🎵 音樂';}
 }
 </script>
+  <style>
+#musicBtn{background:#000 !important;color:#ffd700 !important;border:2px solid #ffd700 !important;box-shadow:0 0 12px #ffd700;}
+</style>
+<script>
+(function(){
+  var b=document.getElementById('musicBtn');
+  var x=window.innerWidth-130,y=80,dx=0.4,dy=0.3;
+  b.style.right='auto';
+  setInterval(function(){
+    x+=dx; y+=dy;
+    if(x<5||x>window.innerWidth-125) dx=-dx;
+    if(y<5||y>window.innerHeight-60) dy=-dy;
+    b.style.left=x+'px'; b.style.top=y+'px';
+  },30);
+})();
+</script>
 </body>
 </html>
