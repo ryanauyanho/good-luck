@@ -2147,5 +2147,26 @@ var b=document.getElementById('luckyBag');
 if(b) b.innerHTML='<div style="font-size:105px;line-height:1">🧧</div><div style="font-size:26px;font-weight:900;color:#7a0000;text-shadow:0 0 6px #fff">✨福袋大獎✨</div>';
 })();
 </script>
+  <style>
+#faiInner{width:94vw !important;max-width:380px !important;font-size:150px !important;min-height:92vh !important;letter-spacing:16px !important;line-height:1.12 !important;padding:25px 45px !important;box-sizing:border-box;}
+#faiInner::before,#faiInner::after{
+content:"🌸\A🏮\A🌸\A🧧\A🌸\A🏮\A🌸\A🧧\A🌸\A🏮" !important;
+white-space:pre !important;position:absolute;top:10px;bottom:10px;
+font-size:36px !important;line-height:1.55 !important;letter-spacing:0 !important;
+writing-mode:horizontal-tb !important;
+}
+#faiInner::before{left:6px !important;right:auto !important;}
+#faiInner::after{right:6px !important;left:auto !important;}
+#luckyBag{width:190px !important;height:190px !important;right:12px !important;left:auto !important;}
+</style>
+<script>
+(function(){
+var b=document.getElementById('luckyBag');
+if(b){b.addEventListener('click',function(){
+localStorage.setItem('bagTime',Date.now());
+setTimeout(function(){b.style.display='none';},100);
+});}
+})();
+</script>
 </body>
 </html>
