@@ -91,7 +91,6 @@ small{color:#ffd9d9}
 <label id="gLabel">英文名類型</label>
 <select id="gender"><option value="boy">男仔名</option><option value="girl">女仔名</option><option value="neutral">中性名</option></select>
 </div>
-
 <button class="go" id="goBtn" onclick="fortune()">免費睇運程<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="timeline">
 <div id="timelineText">🧧 計緊你嘅運程… 0%</div>
@@ -102,19 +101,15 @@ small{color:#ffd9d9}
 <div id="daily"></div>
 <div id="moreTeaser">
 <b>🔒 登入之後，睇多啲！</b>
-<p>📈 2027會員版 一日5次<br>🐾 生肖相合相沖<br>🔤 免費英文名建議<br>👑 付費版 HK$18一年無限次，睇晒全部最詳細</p>
+<p>📈 2027會員版 一日5次<br>🐾 生肖相合相沖<br>🔤 會員英文名建議<br>👑 付費版 HK$18一年無限次，睇晒全部最詳細</p>
 <button onclick="showLogin('yearly')">免費登記，即刻解鎖 👉</button>
 </div>
-
 <button class="rankBtn" id="rankBtn" onclick="toggleRank()">🐾 12生肖2027運程排行（免費）<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="rankResult"></div>
-
-<div id="nameBtnArea" style="display:none"><button class="nameBtn" id="nameBtn" onclick="memberFeature('name')">🔤 免費英文名建議（已解鎖）<span class="btnHint">撳下打開／再撳關閉</span></button></div>
+<div id="nameBtnArea" style="display:none"><button class="nameBtn" id="nameBtn" onclick="memberFeature('name')">🔤 會員英文名建議（已解鎖）<span class="btnHint">撳下打開／再撳關閉</span></button></div>
 <div id="nameResult"></div>
-
 <button class="yearBtn" id="yearBtn" onclick="memberFeature('yearly')">🔒 2027會員版（免費登記會員）<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="yearResult"></div>
-
 <button class="paidBtn" id="paidBtn" onclick="memberFeature('paid')">👑 2027付費版 HK$18一年無限次<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="partnerArea" style="display:none">
 <label>你嘅中文姓名（付費版計五行用）</label>
@@ -126,7 +121,6 @@ small{color:#ffd9d9}
 <label>對方出生日子</label><select id="partnerDay"></select>
 </div>
 <div id="paidResult"></div>
-
 <button class="clear" id="clearBtn" onclick="clearSaved()">清除記住嘅生日</button>
 <button class="shareBlue" id="shareBtn" onclick="share()">📤 分享給其他人</button>
 <p id="saved">已經記住你生日，下次唔使再入</p>
@@ -154,10 +148,15 @@ small{color:#ffd9d9}
 <p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=39";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=40";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
-window.fbUser=null; window.wantAction=""; window.isPaid=false;
+window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
+function paidUntilText(){
+if(!window.paidUntil)return "";
+let p=String(window.paidUntil).split("-");
+return p.length==3?("・到期："+p[0]+"年"+(+p[1])+"月"+(+p[2])+"日"):"・到期："+window.paidUntil;
+}
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
 function zodiacOf(y){return ((y-4)%12+12)%12;}
 function closeAll(){
@@ -186,7 +185,7 @@ quotaMsg.innerHTML=window.fbUser?
 "🔒 今日免費3次用完喇，唔可以再入年月日<br>免費登記會員一日5次，付費版 HK$18一年無限次 👑";
 }else{
 quotaMsg.style.background="#7b2d8b";
-quotaMsg.innerHTML=window.isPaid?"👑 付費版：一年無限次":("今日仲有 "+(limit-used)+" 次");
+quotaMsg.innerHTML=window.isPaid?("👑 付費版：一年無限次"+paidUntilText()):("今日仲有 "+(limit-used)+" 次");
 }
 return locked;
 }
@@ -197,7 +196,7 @@ setUsage(getUsage()+1);
 return true;
 }
 const T={
-zh:{title:"🧧 2027全新免費運程 🧧",sub:"免費版一日3次・付費版HK$18一年無限次",label:"入你嘅出生年月日",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameOpen:"🔤 免費英文名建議（已解鎖）",yearLock:"🔒 2027會員版（免費登記會員）",yearOpen:"📈 2027會員版（已解鎖）",clear:"清除記住嘅生日",cleared:"已經清除生日",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",notLogin:"👤 未登入・會員功能未解鎖",loginBtn:"登入 / 免費登記",logoutBtn:"登出",loggedIn:"✅ 已登入：",
+zh:{title:"🧧 2027全新免費運程 🧧",sub:"免費版一日3次・付費版HK$18一年無限次",label:"入你嘅出生年月日",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameOpen:"🔤 會員英文名建議（已解鎖）",yearLock:"🔒 2027會員版（免費登記會員）",yearOpen:"📈 2027會員版（已解鎖）",clear:"清除記住嘅生日",cleared:"已經清除生日",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",notLogin:"👤 未登入・會員功能未解鎖",loginBtn:"登入 / 免費登記",logoutBtn:"登出",loggedIn:"✅ 已登入：",
 wealth:["偏財運好旺，有機會中獎同有意外之財","正財穩定，儲到錢，唔好亂投資","財運先慢後快，下半年明顯好轉","有貴人帶財，合作搵錢最有利"],
 career:["事業有新機會，夠膽試新嘢會成功","工作順利，上司賞識你","適合自己做生意同搞網上嘢","上半年辛苦啲，下半年收成"],
 love:["桃花運旺，單身有機會識到啱嘅人","感情穩定，多啲陪屋企人","人緣特別好，朋友幫到你","貴人運強，出門遇貴人"],
@@ -206,7 +205,7 @@ daily:["今日財運特別旺，買嘢有機會平啲","今日貴人運強，有
 gamble:["偏財運旺，可以小注怡情，贏咗就收手，唔好貪心","偏財運一般，玩下好喇，唔好大注，輸咗唔好追","偏財運弱，今日唔好賭，收工休息，聽日再嚟"],
 colors:["紅色","金色","綠色","紫色","黃色","藍色"],
 r:["2027總運程","分","財運","事業","感情人緣","健康","幸運數字","幸運顏色","最旺月份","月","今日運程","今日幸運數字","今日幸運顏色","今日提示","今日偏財運"]},
-en:{title:"🧧 Free Fortune 2027 🧧",sub:"Free 3/day・Paid HK$18/year unlimited",label:"Enter Your Birth Date",y:"Birth Year",m:"Birth Month",d:"Birth Day",g:"English Name Type",boy:"Boy Name",girl:"Girl Name",neutral:"Neutral Name",go:"Get My Free Fortune",nameOpen:"🔤 Free English Name (Unlocked)",yearLock:"🔒 2027 Member Version (Free Membership)",yearOpen:"📈 2027 Member Version (Unlocked)",clear:"Clear Saved Birthday",cleared:"Birthday cleared",saved:"Birthday saved",share:"📤 Share With Others",visitors:"Visitors",members:"Registered Member Visitors",note:"For entertainment only. Wishing you health and prosperity in 2027!",copied:"Copied!",dailyTitle:"📅 Today's Daily Fortune",dailyDate:"Today",welcome:"You are now a free member",nameTitle:"🔤 Your English Name Suggestion",meaning:"Meaning",based:"Chosen from your birth date",notLogin:"👤 Not logged in",loginBtn:"Log In / Free Sign Up",logoutBtn:"Log Out",loggedIn:"✅ Logged in: ",
+en:{title:"🧧 Free Fortune 2027 🧧",sub:"Free 3/day・Paid HK$18/year unlimited",label:"Enter Your Birth Date",y:"Birth Year",m:"Birth Month",d:"Birth Day",g:"English Name Type",boy:"Boy Name",girl:"Girl Name",neutral:"Neutral Name",go:"Get My Free Fortune",nameOpen:"🔤 Member English Name (Unlocked)",yearLock:"🔒 2027 Member Version (Free Membership)",yearOpen:"📈 2027 Member Version (Unlocked)",clear:"Clear Saved Birthday",cleared:"Birthday cleared",saved:"Birthday saved",share:"📤 Share With Others",visitors:"Visitors",members:"Registered Member Visitors",note:"For entertainment only. Wishing you health and prosperity in 2027!",copied:"Copied!",dailyTitle:"📅 Today's Daily Fortune",dailyDate:"Today",welcome:"You are now a free member",nameTitle:"🔤 Your English Name Suggestion",meaning:"Meaning",based:"Chosen from your birth date",notLogin:"👤 Not logged in",loginBtn:"Log In / Free Sign Up",logoutBtn:"Log Out",loggedIn:"✅ Logged in: ",
 wealth:["Great luck with windfalls","Stable income, good for saving","Money luck improves later in the year","Partnerships bring money"],
 career:["New career opportunities","Work goes smoothly","Good for online projects","Hard work early, rewards later"],
 love:["Strong romance luck","Stable relationships","Great popularity","Strong benefactor luck"],
@@ -245,11 +244,11 @@ if(p>=100){clearInterval(iv);timelineText.textContent="✅ 計好喇！向下睇
 }
 function updateMemberUI(){
 let t=T[lang];
-paidBtn.innerHTML=(window.isPaid?"👑 2027付費版（已開通・一年無限次）":"👑 2027付費版 HK$18一年無限次")+HINT;
+paidBtn.innerHTML=(window.isPaid?("👑 2027付費版（已開通・一年無限次"+paidUntilText()+"）"):"👑 2027付費版 HK$18一年無限次")+HINT;
 partnerArea.style.display=window.isPaid?"block":"none";
 payBox.style.display=(window.fbUser&&!window.isPaid)?"block":"none";
 if(window.fbUser){
-memberStatus.textContent=t.loggedIn+window.fbUser.email+(window.isPaid?"・👑已開通":"");
+memberStatus.textContent=t.loggedIn+window.fbUser.email+(window.isPaid?("・👑已開通"+paidUntilText()):"");
 memberBtn.textContent=t.logoutBtn;memberBtn.className="";
 nameBtn.innerHTML=t.nameOpen+HINT;yearBtn.innerHTML=t.yearOpen+HINT;
 nameArea.style.display="block";nameBtnArea.style.display="block";moreTeaser.style.display="none";
@@ -557,11 +556,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=39";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=40";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=39"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=40"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
@@ -591,11 +590,14 @@ try{await signInWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").
 catch(e){msg("登入唔到，檢查電郵同密碼");}
 };
 onAuthStateChanged(auth,async u=>{
-window.fbUser=u;window.isPaid=false;
+window.fbUser=u;window.isPaid=false;window.paidUntil="";
 if(u){
 try{
 let snap=await getDoc(doc(db,"members",u.uid));
-if(snap.exists()&&snap.data().paid===true)window.isPaid=true;
+if(snap.exists()&&snap.data().paid===true){
+window.paidUntil=snap.data().paidUntil||"";
+window.isPaid=!window.paidUntil||String(window.paidUntil)>=new Date().toISOString().slice(0,10);
+}
 await setDoc(doc(db,"members",u.uid),{email:u.email,birthday:localStorage.getItem("birthday")||"",updatedAt:serverTimestamp()},{merge:true});
 }catch(e){}
 $("fbBox").style.display="none";
