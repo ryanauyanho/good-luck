@@ -46,12 +46,14 @@ select:disabled,input:disabled{background:#ddd;color:#888}
 .bigName{font-size:34px;font-weight:bold;color:#7b2d8b;text-align:center}
 small{color:#ffd9d9}
 .visitors{margin-top:22px;font-size:17px}
-#memberBar{max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
+#memberBar{max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;box-sizing:border-box}
 #memberBar button{font-size:15px;font-weight:bold;padding:9px 16px;border:none;border-radius:10px;background:#c00000;color:#fff;white-space:nowrap}
 #memberBar button.login{background:#7b2d8b}
-.whatsappBtn{display:block;max-width:480px;margin:0 auto 12px;background:#25D366;color:#fff;font-size:19px;font-weight:bold;text-decoration:none;border-radius:14px;padding:14px;box-sizing:border-box;transition:transform .08s,filter .08s;-webkit-tap-highlight-color:transparent}
+.topBtns{display:flex;gap:8px;max-width:480px;margin:0 auto 12px}
+.whatsappBtn{flex:1;display:flex;align-items:center;justify-content:center;background:#25D366;color:#fff;font-size:16px;font-weight:bold;text-decoration:none;border-radius:14px;padding:13px 6px;box-sizing:border-box;transition:transform .08s,filter .08s;-webkit-tap-highlight-color:transparent}
 .whatsappBtn:active{transform:scale(.96);filter:brightness(1.15)}
-.installBtn{display:block;width:100%;max-width:480px;margin:0 auto 12px;background:linear-gradient(#ffd700,#d9a441);color:#8b0000;font-size:20px;font-weight:bold;border:3px solid #fff;border-radius:14px;padding:14px;box-sizing:border-box}
+.installBtn{flex:1;display:flex;align-items:center;justify-content:center;background:linear-gradient(#ffd700,#d9a441);color:#8b0000;font-size:16px;font-weight:bold;border:3px solid #fff;border-radius:14px;padding:13px 6px;box-sizing:border-box}
+.payWhatsapp{display:block;max-width:480px;margin:12px auto 0;background:#25D366;color:#fff;font-size:19px;font-weight:bold;text-decoration:none;border-radius:14px;padding:14px;box-sizing:border-box}
 #installHelp{display:none;max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border:3px solid #ffd700;border-radius:14px;padding:16px;text-align:left;font-size:17px;line-height:1.9;box-sizing:border-box}
 #installHelp b{color:#c00000}
 #installHelp img{width:96px;height:96px;border-radius:20px;display:block;margin:0 auto 10px}
@@ -94,8 +96,10 @@ small{color:#ffd9d9}
 <span id="memberStatus">👤 未登入・會員功能未解鎖</span>
 <button id="memberBtn" class="login" onclick="memberBtnClick()">登入 / 免費登記</button>
 </div>
-<a class="whatsappBtn" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%95%8F2027%E9%81%8B%E7%A8%8B%EF%BC%8F%E4%BB%98%E6%AC%BE%E5%95%8F%E9%A1%8C" target="_blank">💬 WhatsApp問問題／付款問題<span class="btnHint">撳一下即刻訊息對話，唔使打電話</span></a>
-<button class="installBtn" id="installBtn" onclick="installApp()">📲 加到電話桌面<span class="btnHint">撳一下，以後桌面一撳就入嚟睇運程</span></button>
+<div class="topBtns">
+<a class="whatsappBtn" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%95%8F2027%E9%81%8B%E7%A8%8B%EF%BC%8F%E4%BB%98%E6%AC%BE%E5%95%8F%E9%A1%8C" target="_blank">💬 WhatsApp問問題</a>
+<button class="installBtn" id="installBtn" onclick="installApp()">📲 加到電話桌面</button>
+</div>
 <div id="installHelp">
 <img src="51646393-03e3-f93e-e4c6-1be272fd7832.jpeg" alt="2027免費每日全新運程">
 <b>📱 iPhone加到桌面：</b><br>
@@ -163,7 +167,7 @@ small{color:#ffd9d9}
 <p>📈 包會員版全部<br>📅 2027每個月運程＋破財指數<br>🧨 今日破財指數＋偏財運<br>📱 電話／車牌號碼運程<br>❤️ 兩人生肖配對<br>🀄 中文姓名＋五行</p>
 <p>俾錢時喺PayMe訊息寫低你登記嘅電郵，8小時內開通，開通後一年無限次。</p>
 <a class="payLink" href="https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294" target="_blank">PayMe俾 HK$18 👉<span class="btnHint">撳下打開PayMe俾錢</span></a>
-<a class="whatsappBtn" style="margin-top:12px" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%B7%B2%E7%B6%93%E4%BF%BE%E5%92%97HK%2418%EF%BC%8C%E6%88%91%E7%99%BB%E8%A8%98%E9%9B%BB%E9%83%B5%E4%BF%82" target="_blank">💬 俾咗錢，WhatsApp話你知<span class="btnHint">撳一下訊息對話，寫低登記電郵</span></a>
+<a class="payWhatsapp" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%B7%B2%E7%B6%93%E4%BF%BE%E5%92%97HK%2418%EF%BC%8C%E6%88%91%E7%99%BB%E8%A8%98%E9%9B%BB%E9%83%B5%E4%BF%82" target="_blank">💬 俾咗錢，WhatsApp話你知<span class="btnHint">撳一下訊息對話，寫低登記電郵</span></a>
 </div>
 <div id="fbBox">
 <b style="font-size:19px;color:#7b2d8b">🍀 免費登記會員</b>
@@ -191,14 +195,8 @@ setTimeout(function(){b.classList.remove("pressed");},220);
 if(navigator.vibrate)navigator.vibrate(15);
 },true);
 let deferredInstall=null;
-window.addEventListener("beforeinstallprompt",function(e){
-e.preventDefault();
-deferredInstall=e;
-});
-window.addEventListener("appinstalled",function(){
-installBtn.style.display="none";
-installHelp.style.display="none";
-});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;});
+window.addEventListener("appinstalled",function(){installBtn.style.display="none";installHelp.style.display="none";});
 if(window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone){
 document.addEventListener("DOMContentLoaded",function(){installBtn.style.display="none";});
 }
@@ -206,17 +204,13 @@ async function installApp(){
 if(deferredInstall){
 deferredInstall.prompt();
 let choice=await deferredInstall.userChoice;
-if(choice.outcome=="accepted"){
-installBtn.style.display="none";
-installHelp.style.display="none";
-}
-deferredInstall=null;
-return;
+if(choice.outcome=="accepted"){installBtn.style.display="none";installHelp.style.display="none";}
+deferredInstall=null;return;
 }
 installHelp.style.display=installHelp.style.display=="block"?"none":"block";
 if(installHelp.style.display=="block")installHelp.scrollIntoView({behavior:"smooth",block:"center"});
 }
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=45";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=46";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
@@ -229,17 +223,11 @@ const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗",
 function zodiacOf(y){return ((y-4)%12+12)%12;}
 function closeAll(){
 result.style.display="none";daily.style.display="none";moreTeaser.style.display="none";
-rankResult.style.display="none";
-nameResult.style.display="none";yearResult.style.display="none";paidResult.style.display="none";
+rankResult.style.display="none";nameResult.style.display="none";yearResult.style.display="none";paidResult.style.display="none";
 openSection="";
 }
 function todayKey(){let n=new Date();return n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();}
-function getUsage(){
-let raw=localStorage.getItem("usage");
-if(!raw)return 0;
-let p=raw.split(":");
-return p[0]==todayKey()?+p[1]:0;
-}
+function getUsage(){let raw=localStorage.getItem("usage");if(!raw)return 0;let p=raw.split(":");return p[0]==todayKey()?+p[1]:0;}
 function setUsage(n){localStorage.setItem("usage",todayKey()+":"+n);}
 function usageLimit(){return window.isPaid?999999:(window.fbUser?5:3);}
 function checkLock(){
@@ -248,9 +236,7 @@ let used=getUsage(),limit=usageLimit(),locked=used>=limit;
 quotaMsg.style.display="block";
 if(locked){
 quotaMsg.style.background="#c00000";
-quotaMsg.innerHTML=window.fbUser?
-"🔒 今日5次用完喇，唔可以再入年月日<br>聽日再嚟，或者付費版 HK$18一年無限次 👑":
-"🔒 今日免費3次用完喇，唔可以再入年月日<br>免費登記會員一日5次，付費版 HK$18一年無限次 👑";
+quotaMsg.innerHTML=window.fbUser?"🔒 今日5次用完喇，唔可以再入年月日<br>聽日再嚟，或者付費版 HK$18一年無限次 👑":"🔒 今日免費3次用完喇，唔可以再入年月日<br>免費登記會員一日5次，付費版 HK$18一年無限次 👑";
 }else{
 quotaMsg.style.background="#7b2d8b";
 quotaMsg.innerHTML=window.isPaid?("👑 付費版：一年無限次"+paidUntilText()):("今日仲有 "+(limit-used)+" 次");
@@ -260,8 +246,7 @@ return locked;
 function useOnce(){
 if(window.isPaid)return true;
 if(getUsage()>=usageLimit()){checkLock();alert(window.fbUser?"今日5次用完喇，聽日再嚟，或者付費版一年無限次":"今日免費3次用完喇，免費登記會員一日5次");return false;}
-setUsage(getUsage()+1);
-return true;
+setUsage(getUsage()+1);return true;
 }
 const T={
 zh:{title:"🧧 2027全新免費運程 🧧",sub:"免費版一日3次・付費版HK$18一年無限次",label:"入你嘅出生年月日",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameOpen:"🔤 會員英文名建議（已解鎖）",yearLock:"🔒 2027會員版（免費登記會員）",yearOpen:"📈 2027會員版（已解鎖）",clear:"清除記住嘅生日",cleared:"已經清除生日",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",notLogin:"👤 未登入・會員功能未解鎖",loginBtn:"登入 / 免費登記",logoutBtn:"登出",loggedIn:"✅ 已登入：",
@@ -291,8 +276,7 @@ neutral:[["Alex","保護者"],["Jordan","流動有活力"],["Taylor","勤力有�
 for(let y=2026;y>=1920;y--){year.innerHTML+="<option>"+y+"</option>";partnerYear.innerHTML+="<option>"+y+"</option>";}
 for(let m=1;m<=12;m++){month.innerHTML+="<option>"+m+"</option>";partnerMonth.innerHTML+="<option>"+m+"</option>";}
 for(let d=1;d<=31;d++){day.innerHTML+="<option>"+d+"</option>";partnerDay.innerHTML+="<option>"+d+"</option>";}
-year.value=2026;month.value=1;day.value=1;
-partnerYear.value=2026;partnerMonth.value=1;partnerDay.value=1;
+year.value=2026;month.value=1;day.value=1;partnerYear.value=2026;partnerMonth.value=1;partnerDay.value=1;
 let old=localStorage.getItem("birthday");
 if(old){let p=old.split("-");year.value=p[0];month.value=p[1];day.value=p[2];saved.style.display="block";}
 let oldPartner=localStorage.getItem("partnerBirthday");
@@ -307,8 +291,7 @@ function submitPaid(){
 if(!window.isPaid)return;
 localStorage.setItem("chineseName",chineseName.value.trim());
 localStorage.setItem("luckyNumber",luckyNumber.value.trim());
-savePartner();
-closeAll();openSection="paid";
+savePartner();closeAll();openSection="paid";
 runTimeline(function(){premium();});
 }
 function runTimeline(done){
@@ -369,8 +352,7 @@ let medal=idx==0?"🥇":idx==1?"🥈":idx==2?"🥉":(idx+1)+".";
 html+="<p>"+medal+" <b>"+ZODIAC[x.i]+"："+x.score+"分</b>"+(x.i==me?" 👈你":"")+"<br><span style='font-size:14px;color:#666'>"+x.tag+"</span></p>";
 });
 html+="<p style='color:#7b2d8b'><b>想知你自己每個月點？免費登記會員一日5次，付費版一年無限次睇晒全部。</b></p>";
-rankResult.innerHTML=html;
-rankResult.style.display="block";rankResult.scrollIntoView({behavior:"smooth",block:"center"});
+rankResult.innerHTML=html;rankResult.style.display="block";rankResult.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function setLang(l){
 lang=l;btnZh.className=l=="zh"?"on":"";btnEn.className=l=="en"?"on":"";
@@ -454,11 +436,7 @@ html+="<p>🍀 <b>旺你顏色：</b>"+ELE_COLOR[weak]+"<br>💡 "+ELE_TIP[weak]
 let name=chineseName.value.trim();
 if(name){
 let chars=name.split(""),detail=[],match=0;
-chars.forEach(function(ch){
-let e=ch.charCodeAt(0)%5;
-detail.push(ch+"（"+ELE[e]+"）");
-if(e==weak)match++;
-});
+chars.forEach(function(ch){let e=ch.charCodeAt(0)%5;detail.push(ch+"（"+ELE[e]+"）");if(e==weak)match++;});
 let score=Math.min(98,68+match*12+((seed+name.length*7)%12));
 html+="<p>✍️ <b>你個名："+name+"</b><br>"+detail.join("　")+"</p>";
 html+="<p>⭐ <b>姓名五行分數："+score+"分</b><br>"+(match>0?"個名有補到你最弱嘅"+ELE[weak]+"，幾夾你，唔使改都得。":"個名未補到你最弱嘅"+ELE[weak]+"，可以考慮加個屬"+ELE[weak]+"嘅字，或者用下面建議名做花名／英文名以外嘅稱呼。")+"</p>";
@@ -474,19 +452,14 @@ const SUGGEST={
 };
 let list=SUGGEST[weak];
 html+="<p>🎁 <b>幫你改嘅中文名建議（補"+ELE[weak]+"）：</b></p>";
-for(let i=0;i<list.length;i++){
-let pick=list[(seed+i)%list.length];
-html+="<p>✨ <b>"+pick[0]+"</b>："+pick[1]+"</p>";
-}
+for(let i=0;i<list.length;i++){let pick=list[(seed+i)%list.length];html+="<p>✨ <b>"+pick[0]+"</b>："+pick[1]+"</p>";}
 html+="<p style='font-size:13px;color:#888'>五行以出生年月日簡化計算，只供娛樂參考</p></div>";
 return html;
 }
 function numberHtml(seed){
 let raw=luckyNumber.value.trim().toUpperCase();
 let html="<div class='yearRow'><h3>📱 電話／車牌號碼運程</h3>";
-if(!raw){
-return html+"<p>📱 <b>未入號碼</b>，喺上面格仔入電話或者車牌號碼，再撳輸入掣。</p></div>";
-}
+if(!raw)return html+"<p>📱 <b>未入號碼</b>，喺上面格仔入電話或者車牌號碼，再撳輸入掣。</p></div>";
 let digits=raw.replace(/[^0-9]/g,""),sum=0,good=0,bad=0;
 for(let i=0;i<raw.length;i++){
 let c=raw[i];
@@ -497,9 +470,7 @@ let score=Math.max(55,Math.min(98,68+good*3-bad*4+((sum+seed)%15)));
 let breakIdx=Math.max(5,Math.min(85,100-score+((sum*7)%11)-5));
 let breakLevel=breakIdx>=50?"高 🔴":(breakIdx>=30?"中 🟠":"低 🟢");
 let wealth=score>=85?"號碼好旺財，偏財同正財都唔錯，唔使換":(score>=72?"號碼財運中上，穩定儲到錢，唔使急住換":"號碼財運一般，容易使多咗錢，可以考慮加個8或者6做花名號碼");
-html+="<p>📱 <b>你個號碼："+raw+"</b></p>"+
-"<p>⭐ <b>號碼運程："+score+"分</b></p>"+
-"<p>💰 <b>財運：</b>"+wealth+"</p>"+
+html+="<p>📱 <b>你個號碼："+raw+"</b></p><p>⭐ <b>號碼運程："+score+"分</b></p><p>💰 <b>財運：</b>"+wealth+"</p>"+
 "<p>🧨 <b>破財指數："+breakIdx+"%（"+breakLevel+"）</b></p>"+
 "<p>🍀 <b>旺數字：</b>"+good+"個（1、3、6、8、9）　<b>要留意：</b>"+bad+"個（0、4）</p>"+
 "<p>💡 <b>提示：</b>"+(digits.includes("8")?"有8，發財數字，好意頭":digits.includes("6")?"有6，順順利利":"加多啲6同8會更旺")+(digits.includes("4")?"，有4要小心使錢，唔好借錢俾人":"")+"</p></div>";
@@ -515,12 +486,7 @@ const careerM=["工作順利，上司賞識，適合爭取新機會","忙碌月�
 const loveM=["桃花運旺，單身多出街識人，有機會遇到啱嘅","感情穩定，多陪另一半同屋企人，少啲嗌交","人緣特別好，朋友聚會多，貴人喺朋友入面","小心誤會同口舌，講嘢留三分，唔好翻舊帳","感情升溫，適合去旅行同慶祝","平穩月份，唔好急，順其自然最好"];
 const healthM=["健康唔錯，瞓多啲，精神自然好","注意腸胃，少食生冷同太辣","多做運動，腰骨唔好坐太耐","小心感冒同喉嚨，多飲水","眼攰頭痛，少睇電話，早啲瞓","注意血壓同心跳，唔好太勞累"];
 let months=[],best=1,worst=1,bestScore=-1,worstScore=999;
-for(let m=1;m<=12;m++){
-let s=62+((seed+m*137)%38);
-months.push(s);
-if(s>bestScore){bestScore=s;best=m;}
-if(s<worstScore){worstScore=s;worst=m;}
-}
+for(let m=1;m<=12;m++){let s=62+((seed+m*137)%38);months.push(s);if(s>bestScore){bestScore=s;best=m;}if(s<worstScore){worstScore=s;worst=m;}}
 let html="<h3>👑 2027付費版（一年無限次・全部最詳細）</h3>";
 html+=yearlySummary(seed,true);
 html+="<div class='yearRow'><h3>📅 2027每個月運程</h3>";
@@ -562,8 +528,7 @@ html+="<div class='yearRow'><h3>❤️ 兩人生肖配對</h3>"+
 "<p>💚 <b>你嘅三合：</b>"+ZODIAC[mySanhe[0]]+"、"+ZODIAC[mySanhe[1]]+"　<b>六合：</b>"+ZODIAC[liuhe[me]]+"<br>🔴 <b>相沖：</b>"+ZODIAC[(me+6)%12]+"　🟠 <b>相害：</b>"+ZODIAC[hai[me]]+"</p></div>";
 html+=numberHtml(seed);
 html+=fiveElementsHtml(seed);
-paidResult.innerHTML=html;
-paidResult.style.display="block";paidResult.scrollIntoView({behavior:"smooth",block:"center"});
+paidResult.innerHTML=html;paidResult.style.display="block";paidResult.scrollIntoView({behavior:"smooth",block:"center"});
 toggleMonth(1);
 }
 function showDaily(){
@@ -603,8 +568,7 @@ daily.style.display="block";
 function fortune(){
 if(openSection=="free"){closeAll();return;}
 if(!useOnce())return;
-closeAll();openSection="free";
-runTimeline(doFortune);
+closeAll();openSection="free";runTimeline(doFortune);
 }
 function doFortune(){
 let t=T[lang],seed=year.value*10000+month.value*100+ +day.value;
@@ -613,16 +577,13 @@ function pick(a,n){return a[(seed+n*37)%a.length];}
 let score=75+(seed%25);
 if(window.isPaid){
 result.innerHTML="<p>⭐ <b>"+t.r[0]+"（付費版）："+score+" "+t.r[1]+"</b></p>"+
-"<p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p>"+
-"<p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p>"+
-"<p>❤️ <b>"+t.r[4]+"：</b>"+pick(t.love,3)+"</p>"+
-"<p>🏥 <b>"+t.r[5]+"：</b>"+pick(t.health,4)+"</p>"+
+"<p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p><p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p>"+
+"<p>❤️ <b>"+t.r[4]+"：</b>"+pick(t.love,3)+"</p><p>🏥 <b>"+t.r[5]+"：</b>"+pick(t.health,4)+"</p>"+
 "<p>🍀 <b>"+t.r[6]+"：</b>"+((seed%49)+1)+"　<b>"+t.r[7]+"：</b>"+pick(t.colors,5)+"</p>"+
 "<p>📅 <b>"+t.r[8]+"：</b>"+((seed%12)+1)+t.r[9]+"</p>";
 }else if(window.fbUser){
 result.innerHTML="<p>⭐ <b>"+t.r[0]+"（會員版）："+score+" "+t.r[1]+"</b></p>"+
-"<p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p>"+
-"<p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p>"+
+"<p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p><p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p>"+
 "<p>❤️ <b>"+t.r[4]+"：</b>"+pick(t.love,3)+"</p>"+
 "<p style='color:#7b2d8b'><b>👑 付費版一年無限次，仲有健康、幸運數字顏色、最旺月份同每個月最詳細。</b></p>";
 }else{
@@ -633,11 +594,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=45";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=46";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=45"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=46"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
@@ -657,9 +618,7 @@ appId:"1:666767167290:web:a40146822a498240424a03"
 const auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const msg=t=>$("fbMsg").innerText=t;
-function busy(on){
-$("fbRegister").disabled=on;$("fbLogin").disabled=on;$("fbForgot").disabled=on;
-}
+function busy(on){$("fbRegister").disabled=on;$("fbLogin").disabled=on;$("fbForgot").disabled=on;}
 window.fbLogout=()=>signOut(auth);
 $("fbRegister").onclick=async()=>{
 busy(true);msg("⏳ 登記緊，請等一陣…");
@@ -677,12 +636,8 @@ $("fbForgot").onclick=async()=>{
 let email=$("fbEmail").value.trim();
 if(!email){msg("先入你登記嘅電郵，再撳忘記密碼");$("fbEmail").focus();return;}
 busy(true);msg("⏳ 寄緊重設密碼電郵，請等一陣…");
-try{
-await sendPasswordResetEmail(auth,email);
-msg("✅ 已經寄出，去你電郵撳連結重設密碼，記得睇埋垃圾郵件");
-}catch(e){
-msg(e.code=="auth/invalid-email"?"電郵格式唔啱，檢查下":"寄唔到，檢查電郵係咪登記嗰個");
-}
+try{await sendPasswordResetEmail(auth,email);msg("✅ 已經寄出，去你電郵撳連結重設密碼，記得睇埋垃圾郵件");}
+catch(e){msg(e.code=="auth/invalid-email"?"電郵格式唔啱，檢查下":"寄唔到，檢查電郵係咪登記嗰個");}
 busy(false);
 };
 onAuthStateChanged(auth,async u=>{
@@ -696,8 +651,7 @@ window.isPaid=!window.paidUntil||String(window.paidUntil)>=new Date().toISOStrin
 }
 await setDoc(doc(db,"members",u.uid),{email:u.email,birthday:localStorage.getItem("birthday")||"",updatedAt:serverTimestamp()},{merge:true});
 }catch(e){}
-$("fbBox").style.display="none";
-updateMemberUI();
+$("fbBox").style.display="none";updateMemberUI();
 if(window.wantAction)memberFeature(window.wantAction);
 window.wantAction="";
 }else updateMemberUI();
