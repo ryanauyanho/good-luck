@@ -55,6 +55,27 @@ small{color:#ffd9d9}
 #memberBar{max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;box-sizing:border-box}
 #memberBar button{font-size:15px;font-weight:bold;padding:9px 16px;border:none;border-radius:10px;background:#c00000;color:#fff;white-space:nowrap}
 #memberBar button.login{background:#7b2d8b}
+#streakBox{max-width:480px;margin:0 auto 12px;background:#2b0a3d;color:#fff;border:3px solid #ffd700;border-radius:14px;padding:14px;box-sizing:border-box}
+#streakBox b{color:#ffd700;font-size:18px}
+#streakText{font-size:15px;line-height:1.7;margin:6px 0}
+.dayBoxes{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.dayBox{flex:1;max-width:52px;height:52px;border:3px solid #ffd700;border-radius:10px;background:#fff;color:#999;font-size:22px;font-weight:bold;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.dayBox.on{background:linear-gradient(#ffd700,#d9a441);color:#8b0000}
+#drawOpenBtn{width:100%;font-size:19px;font-weight:bold;background:#ffd700;color:#7b2d8b;border:none;border-radius:11px;padding:13px;margin-top:6px}
+#giftCode{margin:10px 0 6px;text-align:center;text-transform:uppercase}
+#giftBtn{width:100%;font-size:17px;font-weight:bold;background:#25D366;color:#fff;border:none;border-radius:11px;padding:12px}
+#drawModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+#drawCard{background:#fff6dd;color:#222;border:4px solid #ffd700;border-radius:20px;padding:20px;max-width:420px;width:100%;text-align:center;box-sizing:border-box;max-height:92vh;overflow:auto}
+#drawCard h2{color:#c00000;margin:0 0 6px}
+#wheelWrap{position:relative;width:260px;height:260px;margin:14px auto}
+#wheelPointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:34px;z-index:2}
+#wheel{width:260px;height:260px;border-radius:50%;border:8px solid #c00000;box-sizing:border-box;background:conic-gradient(#ffd700 0deg 45deg,#7b2d8b 45deg 90deg,#25D366 90deg 135deg,#1677c8 135deg 180deg,#e67e22 180deg 225deg,#c00000 225deg 270deg,#d9a441 270deg 315deg,#2b0a3d 315deg 360deg);transition:transform 4.2s cubic-bezier(.12,.8,.08,1);display:flex;align-items:center;justify-content:center}
+#wheelCenter{background:#fff;color:#c00000;border:3px solid #ffd700;border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:17px;line-height:1.4}
+#drawResult{font-size:17px;font-weight:bold;color:#7b2d8b;line-height:1.7;min-height:28px;white-space:pre-line}
+#drawSpinBtn{width:100%;font-size:21px;font-weight:bold;background:#c00000;color:#ffd700;border:none;border-radius:11px;padding:15px;margin-top:10px}
+#drawCloseBtn{width:100%;font-size:17px;font-weight:bold;background:#7a7a7a;color:#fff;border:none;border-radius:11px;padding:12px;margin-top:8px}
+.prizeList{text-align:left;font-size:15px;line-height:1.8;background:#fff;color:#222;border:2px dashed #d9a441;border-radius:12px;padding:10px 14px;margin-top:10px}
+.prizeList b{color:#c00000;font-size:16px}
 .topBtns{display:flex;gap:8px;max-width:480px;margin:0 auto 8px}
 .whatsappBtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#25D366;color:#fff;font-size:16px;font-weight:bold;text-decoration:none;border:3px solid #fff;border-radius:14px;padding:13px 6px;box-sizing:border-box;transition:transform .08s,filter .08s,opacity .08s;-webkit-tap-highlight-color:transparent}
 .whatsappBtn:active,.whatsappBtn.pressed{transform:scale(.94);filter:brightness(1.35);opacity:.85;box-shadow:inset 0 0 0 4px rgba(255,255,255,.9)}
@@ -110,6 +131,23 @@ small{color:#ffd9d9}
 <span id="memberStatus">👤 未登入・會員功能未解鎖</span>
 <button id="memberBtn" class="login" onclick="memberBtnClick()">登入 / 免費登記</button>
 </div>
+<div id="streakBox">
+<b id="streakTitle">🎁 會員登入計劃・連續登入7日抽獎</b>
+<div id="streakText">🔒 只有會員先可以玩，免費未登入唔得<br>免費登記登入，每日登入填1格，連續7日跳出抽獎箱</div>
+<div class="dayBoxes">
+<div class="dayBox" id="dayBox1">1</div>
+<div class="dayBox" id="dayBox2">2</div>
+<div class="dayBox" id="dayBox3">3</div>
+<div class="dayBox" id="dayBox4">4</div>
+<div class="dayBox" id="dayBox5">5</div>
+<div class="dayBox" id="dayBox6">6</div>
+<div class="dayBox" id="dayBox7">7</div>
+</div>
+<div class="prizeList" id="prizeListBox"></div>
+<button id="drawOpenBtn" onclick="openDraw()">🎁 抽獎箱<span class="btnHint">連續登入7日先開得</span></button>
+<input id="giftCode" type="text" placeholder="入多一個電郵付費號碼">
+<button id="giftBtn" onclick="redeemGift()">🎁 兌換多一個電郵付費<span class="btnHint">登入後入號碼，最遲去到2027年12月31日完</span></button>
+</div>
 <div class="topBtns">
 <a class="whatsappBtn" id="whatsappBtn" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%95%8F2027%E9%81%8B%E7%A8%8B%EF%BC%8F%E4%BB%98%E6%AC%BE%E5%95%8F%E9%A1%8C" target="_blank" onclick="topPress('wa')">💬 WhatsApp問問題<span class="btnHint">撳一下訊息對話</span></a>
 <button class="installBtn" id="installBtn" onclick="topPress('install')">📲 加到電話桌面 ▼<span class="btnHint">撳下打開／再撳關閉</span></button>
@@ -135,7 +173,8 @@ small{color:#ffd9d9}
 🆓 <b>免費版 一日3次：</b>總運程＋財運＋今日運程＋12生肖排行<br>
 📈 <b>會員版 一日5次：</b>免費登記，睇多事業感情＋英文名＋生肖<br>
 👑 <b>付費版 HK$18去到2027年12月31日無限次：</b>包會員版全部＋每個月最詳細＋破財指數＋今日破財偏財＋電話車牌號碼＋兩人配對＋中文姓名五行<br>
-🕛 <b>每晚24:00全部自動更新，過咗24:00免費同會員又可以再玩</b>
+🕛 <b>每晚24:00全部自動更新，過咗24:00免費同會員又可以再玩</b><br>
+🎁 <b>會員連續登入7日抽獎</b>，付費會員高級版頭獎多一個電郵付費1個月
 </div>
 <div class="box">
 <h2 id="label">入你嘅出生年月日</h2>
@@ -184,7 +223,7 @@ small{color:#ffd9d9}
 </div>
 <div id="payBox">
 <b>👑 2027付費版 HK$18 去到2027年12月31日無限次</b>
-<p>📈 包會員版全部<br>📅 2027每個月運程＋破財指數<br>🧨 今日破財指數＋偏財運<br>📱 電話／車牌號碼運程<br>❤️ 兩人生肖配對<br>🀄 中文姓名＋五行</p>
+<p>📈 包會員版全部<br>📅 2027每個月運程＋破財指數<br>🧨 今日破財指數＋偏財運<br>📱 電話／車牌號碼運程<br>❤️ 兩人生肖配對<br>🀄 中文姓名＋五行<br>🎁 連續登入7日高級抽獎，頭獎多一個電郵付費1個月</p>
 <p>俾錢時喺PayMe訊息寫低你登記嘅電郵，8小時內開通，開通後去到2027年12月31日無限次。</p>
 <a class="payLink" href="https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294" target="_blank">PayMe俾 HK$18 👉<span class="btnHint">撳下打開PayMe俾錢</span></a>
 <a class="payWhatsapp" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%B7%B2%E7%B6%93%E4%BF%BE%E5%92%97HK%2418%EF%BC%8C%E6%88%91%E7%99%BB%E8%A8%98%E9%9B%BB%E9%83%B5%E4%BF%82" target="_blank">💬 俾咗錢，WhatsApp話你知<span class="btnHint">撳一下訊息對話，寫低登記電郵</span></a>
@@ -200,6 +239,20 @@ small{color:#ffd9d9}
 </div>
 <button id="fbForgot" class="forgot">🔑 忘記密碼？撳呢度寄重設電郵</button>
 <div id="fbMsg" style="font-size:14px;margin-top:10px;color:#c00000;font-weight:bold"></div>
+</div>
+<div id="drawModal">
+<div id="drawCard">
+<h2>🎁 連續登入7日抽獎箱</h2>
+<p style="margin:0" id="drawSub">恭喜你連續登入7日！撳下面轉抽獎箱</p>
+<div id="wheelWrap">
+<div id="wheelPointer">▼</div>
+<div id="wheel"><div id="wheelCenter">🎁<br>抽獎箱</div></div>
+</div>
+<div id="drawResult">頭獎等緊你</div>
+<button id="drawSpinBtn" onclick="spinDraw()">🎁 撳下轉抽獎箱<span class="btnHint">轉完停低就知中邊樣獎</span></button>
+<div class="prizeList" id="drawPrizeList"></div>
+<button id="drawCloseBtn" onclick="closeDraw()">關閉抽獎箱<span class="btnHint">撳下關閉，之後再撳抽獎箱開返</span></button>
+</div>
 </div>
 <small id="note">只供娛樂參考，祝你2027年身體健康，財源廣進！</small>
 <p class="visitors"><span id="visitors">參觀人數</span><br>
@@ -278,14 +331,117 @@ installBtn.innerHTML="📲 收起教學 ▲<span class='btnHint'>撳下打開／
 installHelp.scrollIntoView({behavior:"smooth",block:"center"});
 }
 }
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=54";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=57";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
+window.streakCount=0; window.drawReady=false; window.bonusPlays=0;
+window.unlimitedToday=false; window.tomorrowUnlock=false; window.dayAfterUnlock=false; window.trialUntil="";
+let drawSpinning=false; let drawAutoOpened=false;
+const FREE_PRIZES="<b>🎁 免費會員抽獎獎品，連續登入7日抽1次：</b><br>🏆 頭獎 1%：免費1日付費會員，睇晒最詳細<br>🥈 二獎 4%：今日無限次<br>🥉 三獎 10%：今日多3次<br>🎁 四獎 15%：明日運程即刻睇晒<br>🎁 五獎 20%：今日多2次<br>🎁 六獎 20%：今日多1次<br>🍀 七獎 15%：幸運數字＋幸運顏色卡<br>🔤 八獎 15%：英文名建議多1個<br><span style='color:#7b2d8b;font-weight:bold'>👑 付費會員獎品高級D，頭獎多一個電郵付費1個月</span><br><span style='color:#7b2d8b;font-weight:bold'>只有會員先可以玩，每晚24:00後登入填下一格，漏一日由1重新計</span>";
+const PAID_PRIZES="<b>👑 付費會員高級抽獎獎品，連續登入7日抽1次：</b><br>🏆 頭獎 1%：多一個電郵付費1個月<br>🥈 二獎 4%：多一個電郵付費7日<br>🥉 三獎 10%：多一個電郵付費3日<br>🎁 四獎 15%：多兩個電郵，各付費1日<br>🎁 五獎 20%：多一個電郵付費1日<br>🎁 六獎 20%：明日＋後日運程即刻睇晒<br>🍀 七獎 15%：高級幸運數字＋幸運顏色＋財位卡<br>🔤 八獎 15%：英文名＋中文名建議各多1個<br><span style='color:#7b2d8b;font-weight:bold'>多一個電郵付費，最遲去到2027年12月31日完，唔會過2027</span><br><span style='color:#7b2d8b;font-weight:bold'>每晚24:00後登入填下一格，漏一日由1重新計</span>";
 function paidUntilText(){
+if(window.trialUntil&&!window.paidUntil)return "・免費到期："+window.trialUntil;
 if(!window.paidUntil)return "・到期：2027年12月31日";
 let p=String(window.paidUntil).split("-");
 return p.length==3?("・到期："+p[0]+"年"+(+p[1])+"月"+(+p[2])+"日"):"・到期："+window.paidUntil;
+}
+function updateStreakUI(){
+for(let i=1;i<=7;i++){
+document.getElementById("dayBox"+i).className="dayBox"+(i<=window.streakCount?" on":"");
+}
+prizeListBox.innerHTML=window.isPaid?PAID_PRIZES:FREE_PRIZES;
+drawPrizeList.innerHTML=window.isPaid?PAID_PRIZES:FREE_PRIZES;
+streakTitle.textContent=window.isPaid?"👑 付費會員高級登入計劃・連續登入7日抽獎":"🎁 會員登入計劃・連續登入7日抽獎";
+drawSub.textContent=window.isPaid?"👑 付費會員高級抽獎，頭獎多一個電郵付費1個月":"恭喜你連續登入7日！撳下面轉抽獎箱";
+if(!window.fbUser){
+streakText.innerHTML="🔒 只有會員先可以玩，免費未登入唔得<br>免費登記登入，每日登入填1格，連續7日跳出抽獎箱";
+drawOpenBtn.innerHTML="🔒 登入先玩得抽獎<span class='btnHint'>撳下免費登記／登入</span>";
+}else if(window.drawReady){
+streakText.innerHTML=window.isPaid?"🎉 連續登入7日成功！高級抽獎箱開得喇<br>頭獎多一個電郵付費1個月，100分之1機會":"🎉 連續登入7日成功！抽獎箱開得喇<br>頭獎免費1日付費會員，100分之1機會";
+drawOpenBtn.innerHTML="🎁 開抽獎箱<span class='btnHint'>撳下打開會轉嘅抽獎箱</span>";
+if(!drawAutoOpened){
+drawAutoOpened=true;
+setTimeout(openDraw,600);
+}
+}else{
+streakText.innerHTML="✅ 你連續登入第"+window.streakCount+"日<br>每晚24:00自動更新，過咗24:00再登入填下一格，漏一日由1重新計";
+drawOpenBtn.innerHTML="🎁 抽獎箱未開<span class='btnHint'>連續登入7日先開得・而家第"+window.streakCount+"日</span>";
+}
+}
+async function redeemGift(){
+if(!window.fbUser){showLogin("");return;}
+let code=giftCode.value.trim().toUpperCase();
+if(!code){alert("先入多一個電郵付費號碼");return;}
+if(window.redeemGiftCode)await window.redeemGiftCode(code);
+}
+function openDraw(){
+if(!window.fbUser){showLogin("");return;}
+if(!window.drawReady){
+alert("未夠連續登入7日，而家第"+window.streakCount+"日，每晚24:00後再登入填下一格");
+return;
+}
+drawModal.style.display="flex";
+}
+function closeDraw(){
+if(drawSpinning)return;
+drawModal.style.display="none";
+}
+function spinDraw(){
+if(drawSpinning||!window.drawReady)return;
+drawSpinning=true;
+drawSpinBtn.disabled=true;
+drawResult.textContent="🎁 抽獎箱轉緊…";
+let wasPaid=window.isPaid;
+let r=Math.floor(Math.random()*100)+1;
+let prize=8;
+if(r<=1)prize=1;
+else if(r<=5)prize=2;
+else if(r<=15)prize=3;
+else if(r<=30)prize=4;
+else if(r<=50)prize=5;
+else if(r<=70)prize=6;
+else if(r<=85)prize=7;
+else prize=8;
+let rotate=1800+(360-(prize-1)*45-22);
+wheel.style.transform="rotate("+rotate+"deg)";
+setTimeout(async function(){
+let text="";
+let seed=+year.value*10000+ +month.value*100+ +day.value+Date.now()%1000;
+if(wasPaid){
+if(prize==1)text="🏆 頭獎！多一個電郵付費1個月";
+else if(prize==2)text="🥈 二獎！多一個電郵付費7日";
+else if(prize==3)text="🥉 三獎！多一個電郵付費3日";
+else if(prize==4)text="🎁 四獎！多兩個電郵，各付費1日";
+else if(prize==5)text="🎁 五獎！多一個電郵付費1日";
+else if(prize==6)text="🎁 六獎！明日＋後日運程即刻睇晒，撳免費睇運程下面睇";
+else if(prize==7)text="🍀 七獎！高級幸運數字："+((seed%49)+1)+"、"+(((seed+17)%49)+1)+"、"+(((seed+31)%49)+1)+"　幸運顏色："+T.zh.colors[seed%T.zh.colors.length]+"　財位："+["東","南","西","北","東南","東北","西南","西北"][seed%8]+"面";
+else{
+let pick=NAMES.neutral[seed%NAMES.neutral.length];
+text="🔤 八獎！英文名建議多1個："+pick[0]+"（"+pick[1]+"）\n中文名建議多1個：嘉銘（嘉獎＋銘記）";
+}
+}else{
+if(prize==1)text="🏆 頭獎！免費1日付費會員，已經開通，睇晒付費版最詳細";
+else if(prize==2)text="🥈 二獎！今日無限次，今日任玩";
+else if(prize==3)text="🥉 三獎！今日多3次";
+else if(prize==4)text="🎁 四獎！明日運程即刻睇晒，撳免費睇運程下面睇";
+else if(prize==5)text="🎁 五獎！今日多2次";
+else if(prize==6)text="🎁 六獎！今日多1次";
+else if(prize==7)text="🍀 七獎！幸運數字："+((seed%49)+1)+"、"+(((seed+17)%49)+1)+"、"+(((seed+31)%49)+1)+"　幸運顏色："+T.zh.colors[seed%T.zh.colors.length];
+else{
+let pick=NAMES.neutral[seed%NAMES.neutral.length];
+text="🔤 八獎！英文名建議多1個："+pick[0]+"（"+pick[1]+"）";
+}
+}
+let codes=[];
+if(window.saveDrawPrize)codes=await window.saveDrawPrize(prize,wasPaid)||[];
+if(codes.length)text+="\n🎁 號碼："+codes.join("　")+"\n另一個電郵登記登入，入號碼兌換，影低號碼唔好唔見";
+drawResult.textContent=text;
+drawSpinning=false;
+drawSpinBtn.disabled=false;
+updateStreakUI();
+updateMemberUI();
+},4400);
 }
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
 function zodiacOf(y){return ((y-4)%12+12)%12;}
@@ -297,23 +453,26 @@ openSection="";
 function todayKey(){let n=new Date();return n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();}
 function getUsage(){let raw=localStorage.getItem("usage");if(!raw)return 0;let p=raw.split(":");return p[0]==todayKey()?+p[1]:0;}
 function setUsage(n){localStorage.setItem("usage",todayKey()+":"+n);}
-function usageLimit(){return window.isPaid?999999:(window.fbUser?5:3);}
+function usageLimit(){
+if(window.isPaid||window.unlimitedToday)return 999999;
+return (window.fbUser?5:3)+window.bonusPlays;
+}
 function checkLock(){
 let used=getUsage(),limit=usageLimit(),locked=used>=limit;
 [year,month,day,gender,partnerYear,partnerMonth,partnerDay,chineseName,luckyNumber].forEach(function(el){el.disabled=locked;});
 quotaMsg.style.display="block";
 if(locked){
 quotaMsg.style.background="#c00000";
-quotaMsg.innerHTML=window.fbUser?"🔒 今日5次用完喇，唔可以再入年月日<br>🕛 每晚24:00全部自動更新，過咗24:00又可以再玩，或者付費版 HK$18去到2027年12月31日無限次 👑":"🔒 今日免費3次用完喇，唔可以再入年月日<br>🕛 每晚24:00全部自動更新，過咗24:00又可以再玩，免費登記會員一日5次，付費版 HK$18去到2027年12月31日無限次 👑";
+quotaMsg.innerHTML=window.fbUser?"🔒 今日次數用完喇，唔可以再入年月日<br>🕛 每晚24:00全部自動更新，過咗24:00又可以再玩，或者付費版 HK$18去到2027年12月31日無限次 👑":"🔒 今日免費3次用完喇，唔可以再入年月日<br>🕛 每晚24:00全部自動更新，過咗24:00又可以再玩，免費登記會員一日5次，付費版 HK$18去到2027年12月31日無限次 👑";
 }else{
 quotaMsg.style.background="#7b2d8b";
-quotaMsg.innerHTML=window.isPaid?("👑 付費版：去到2027年12月31日無限次"+paidUntilText()):("今日仲有 "+(limit-used)+" 次・每晚24:00自動更新，過咗24:00又可以再玩");
+quotaMsg.innerHTML=window.isPaid?("👑 付費版：去到2027年12月31日無限次"+paidUntilText()):(window.unlimitedToday?"🎁 抽獎二獎：今日無限次":("今日仲有 "+(limit-used)+" 次・每晚24:00自動更新，過咗24:00又可以再玩"));
 }
 return locked;
 }
 function useOnce(){
-if(window.isPaid)return true;
-if(getUsage()>=usageLimit()){checkLock();alert(window.fbUser?"今日5次用完喇，每晚24:00全部自動更新，過咗24:00又可以再玩，或者付費版去到2027年12月31日無限次":"今日免費3次用完喇，每晚24:00全部自動更新，過咗24:00又可以再玩，免費登記會員一日5次");return false;}
+if(window.isPaid||window.unlimitedToday)return true;
+if(getUsage()>=usageLimit()){checkLock();alert(window.fbUser?"今日次數用完喇，每晚24:00全部自動更新，過咗24:00又可以再玩，或者付費版去到2027年12月31日無限次":"今日免費3次用完喇，每晚24:00全部自動更新，過咗24:00又可以再玩，免費登記會員一日5次");return false;}
 setUsage(getUsage()+1);return true;
 }
 const T={
@@ -384,6 +543,7 @@ memberStatus.textContent=t.notLogin;memberBtn.textContent=t.loginBtn;memberBtn.c
 yearBtn.innerHTML=t.yearLock+HINT;nameArea.style.display="none";nameBtnArea.style.display="none";
 closeAll();
 }
+updateStreakUI();
 checkLock();
 }
 function showLogin(action){window.wantAction=action||"";fbBox.style.display="block";fbBox.scrollIntoView({behavior:"smooth"});setTimeout(()=>fbEmail.focus(),500);}
@@ -471,7 +631,7 @@ function yearly(){
 saveBirthday();
 let seed=+year.value*10000+ +month.value*100+ +day.value;
 yearResult.innerHTML="<h3>📈 2027會員版</h3>"+yearlySummary(seed,false)+
-"<p style='color:#7b2d8b'><b>👑 付費版 HK$18去到2027年12月31日無限次，包上面全部，再加：</b>健康、幸運數字顏色、相沖相害、每個月最詳細＋破財指數、今日破財偏財、電話車牌號碼、兩人配對、中文姓名五行。</p>";
+"<p style='color:#7b2d8b'><b>👑 付費版 HK$18去到2027年12月31日無限次，包上面全部，再加：</b>健康、幸運數字顏色、相沖相害、每個月最詳細＋破財指數、今日破財偏財、電話車牌號碼、兩人配對、中文姓名五行、高級抽獎頭獎多一個電郵付費1個月。</p>";
 yearResult.style.display="block";yearResult.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function toggleMonth(m){
@@ -601,21 +761,27 @@ toggleMonth(1);
 }
 function tomorrowHtml(seed){
 let t=T[lang];
-let tomorrow=new Date();
-tomorrow.setDate(tomorrow.getDate()+1);
-let tSeed=seed+tomorrow.getFullYear()*372+(tomorrow.getMonth()+1)*31+tomorrow.getDate();
+let html="";
+for(let add=1;add<=2;add++){
+let d=new Date();
+d.setDate(d.getDate()+add);
+let tSeed=seed+d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
 let tScore=70+(tSeed%30);
 let tTip=t.daily[tSeed%t.daily.length];
-let html="<div class='yearRow'><h3>🔮 明日運程預告</h3>";
-html+="<p>📅 <b>明日：</b>"+tomorrow.getFullYear()+"年"+(tomorrow.getMonth()+1)+"月"+tomorrow.getDate()+"日</p>";
-html+="<p>⭐ <b>明日運程："+tScore+"分</b></p>";
-if(window.isPaid){
-html+="<p>💡 <b>明日提示：</b>"+tTip+"</p>";
-html+="<p>🍀 <b>明日幸運數字：</b>"+((tSeed%49)+1)+"　<b>幸運顏色：</b>"+t.colors[tSeed%t.colors.length]+"</p>";
-}else{
+html+="<div class='yearRow'><h3>🔮 "+(add==1?"明日":"後日")+"運程預告</h3>";
+html+="<p>📅 <b>"+(add==1?"明日":"後日")+"：</b>"+d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日</p>";
+html+="<p>⭐ <b>"+(add==1?"明日":"後日")+"運程："+tScore+"分</b></p>";
+let canSee=window.isPaid&&add==1||window.tomorrowUnlock&&add==1||window.dayAfterUnlock&&add==2;
+if(canSee){
+html+="<p>💡 <b>提示：</b>"+tTip+"</p>";
+html+="<p>🍀 <b>幸運數字：</b>"+((tSeed%49)+1)+"　<b>幸運顏色：</b>"+t.colors[tSeed%t.colors.length]+"</p>";
+}else if(add==1){
 html+="<p>🔒 <b>明日提示每晚24:00自動更新，過咗24:00又可以再玩</b>，或者付費版去到2027年12月31日無限次即刻睇晒。</p>";
+}else{
+html+="<p>🔒 <b>後日運程付費會員高級抽獎六獎先即刻睇晒</b></p>";
 }
 html+="</div>";
+}
 return html;
 }
 function showDaily(){
@@ -685,11 +851,11 @@ result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
 let now=new Date();
-shareText="🧧2027全新免費運程\n📅 "+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日\n⭐ 我運程"+score+"分\n🍀 幸運數字："+luckyNum+"\n🎨 幸運顏色："+luckyColor+"\n"+todayQuote.textContent+"\n🕛 每晚24:00全部自動更新，過咗24:00又可以再玩\n免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=54";
+shareText="🧧2027全新免費運程\n📅 "+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日\n⭐ 我運程"+score+"分\n🍀 幸運數字："+luckyNum+"\n🎨 幸運顏色："+luckyColor+"\n"+todayQuote.textContent+"\n🕛 每晚24:00全部自動更新，過咗24:00又可以再玩\n🎁 會員連續登入7日抽獎，付費會員高級版頭獎多一個電郵付費1個月\n免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=57";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=54"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=57"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
@@ -697,7 +863,7 @@ updateMemberUI();
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, doc, setDoc, getDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({
 apiKey:"AIzaSyBavXssqqq4P4mFZ6S25SNAea5YXg_gII0",
 authDomain:"good-luck-ff49e.firebaseapp.com",
@@ -711,6 +877,66 @@ const $=id=>document.getElementById(id);
 const msg=t=>$("fbMsg").innerText=t;
 function busy(on){$("fbRegister").disabled=on;$("fbLogin").disabled=on;$("fbForgot").disabled=on;}
 window.fbLogout=()=>signOut(auth);
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function makeCode(){
+let chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",code="";
+for(let i=0;i<8;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+return code;
+}
+window.saveDrawPrize=async function(prize,wasPaid){
+let u=auth.currentUser;
+if(!u)return [];
+let today=dateKey(new Date());
+let tomorrow=new Date();
+tomorrow.setDate(tomorrow.getDate()+1);
+let data={streakCount:0,drawReady:false,streakLastDate:today,lastPrize:prize,lastPrizeDate:today,lastPrizePaid:wasPaid,updatedAt:serverTimestamp()};
+let codes=[];
+if(wasPaid){
+let daysList=[];
+if(prize==1)daysList=[30];
+if(prize==2)daysList=[7];
+if(prize==3)daysList=[3];
+if(prize==4)daysList=[1,1];
+if(prize==5)daysList=[1];
+for(let days of daysList){
+let code=makeCode();
+codes.push(code);
+try{await setDoc(doc(db,"giftCodes",code),{days:days,used:false,createdBy:u.email,createdAt:serverTimestamp()});}catch(e){}
+}
+if(prize==6){data.tomorrowUnlockDate=today;data.dayAfterUnlockDate=today;window.tomorrowUnlock=true;window.dayAfterUnlock=true;}
+}else{
+if(prize==1){data.trialUntil=dateKey(tomorrow);window.trialUntil=data.trialUntil;window.isPaid=true;}
+if(prize==2){data.unlimitedDate=today;window.unlimitedToday=true;}
+if(prize==3){data.bonusDate=today;data.bonusPlays=(window.bonusPlays||0)+3;window.bonusPlays=data.bonusPlays;}
+if(prize==4){data.tomorrowUnlockDate=today;window.tomorrowUnlock=true;}
+if(prize==5){data.bonusDate=today;data.bonusPlays=(window.bonusPlays||0)+2;window.bonusPlays=data.bonusPlays;}
+if(prize==6){data.bonusDate=today;data.bonusPlays=(window.bonusPlays||0)+1;window.bonusPlays=data.bonusPlays;}
+}
+window.streakCount=0;window.drawReady=false;
+try{await setDoc(doc(db,"members",u.uid),data,{merge:true});}catch(e){}
+return codes;
+};
+window.redeemGiftCode=async function(code){
+let u=auth.currentUser;
+if(!u)return;
+try{
+let snap=await getDoc(doc(db,"giftCodes",code));
+if(!snap.exists()){alert("號碼唔啱，檢查下");return;}
+let data=snap.data();
+if(data.used){alert("呢個號碼已經用咗");return;}
+let until=new Date();
+until.setDate(until.getDate()+(data.days||1));
+let untilKey=dateKey(until);
+if(untilKey>"2027-12-31")untilKey="2027-12-31";
+if(window.trialUntil&&window.trialUntil>untilKey)untilKey=window.trialUntil;
+await updateDoc(doc(db,"giftCodes",code),{used:true,usedBy:u.email,usedAt:serverTimestamp()});
+await setDoc(doc(db,"members",u.uid),{trialUntil:untilKey,updatedAt:serverTimestamp()},{merge:true});
+window.trialUntil=untilKey;
+window.isPaid=true;
+updateMemberUI();
+alert("✅ 兌換成功，付費會員去到"+untilKey);
+}catch(e){alert("兌換唔到，檢查號碼或者稍後再試");}
+};
 $("fbRegister").onclick=async()=>{
 busy(true);msg("⏳ 登記緊，請等一陣…");
 try{await createUserWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);msg("✅ 登記成功");}
@@ -733,14 +959,39 @@ busy(false);
 };
 onAuthStateChanged(auth,async u=>{
 window.fbUser=u;window.isPaid=false;window.paidUntil="";
+window.streakCount=0;window.drawReady=false;window.bonusPlays=0;
+window.unlimitedToday=false;window.tomorrowUnlock=false;window.dayAfterUnlock=false;window.trialUntil="";
 if(u){
 try{
 let snap=await getDoc(doc(db,"members",u.uid));
-if(snap.exists()&&snap.data().paid===true){
-window.paidUntil=snap.data().paidUntil||"2027-12-31";
-window.isPaid=String(window.paidUntil)>=new Date().toISOString().slice(0,10);
+let data=snap.exists()?snap.data():{};
+let today=dateKey(new Date());
+let yesterdayDate=new Date();
+yesterdayDate.setDate(yesterdayDate.getDate()-1);
+let yesterday=dateKey(yesterdayDate);
+if(data.paid===true){
+window.paidUntil=data.paidUntil||"2027-12-31";
+if(String(window.paidUntil)>=today)window.isPaid=true;
 }
-await setDoc(doc(db,"members",u.uid),{email:u.email,birthday:localStorage.getItem("birthday")||"",updatedAt:serverTimestamp()},{merge:true});
+if(data.trialUntil&&String(data.trialUntil)>=today){
+window.trialUntil=data.trialUntil;
+window.isPaid=true;
+}
+window.bonusPlays=data.bonusDate==today?(data.bonusPlays||0):0;
+window.unlimitedToday=data.unlimitedDate==today;
+window.tomorrowUnlock=data.tomorrowUnlockDate==today;
+window.dayAfterUnlock=data.dayAfterUnlockDate==today;
+window.drawReady=data.drawReady===true;
+window.streakCount=data.streakCount||0;
+if(!window.drawReady&&data.streakLastDate!=today){
+if(data.streakLastDate==yesterday)window.streakCount=window.streakCount+1;
+else window.streakCount=1;
+if(window.streakCount>=7){
+window.streakCount=7;
+window.drawReady=true;
+}
+}
+await setDoc(doc(db,"members",u.uid),{email:u.email,birthday:localStorage.getItem("birthday")||"",streakCount:window.streakCount,streakLastDate:today,drawReady:window.drawReady,updatedAt:serverTimestamp()},{merge:true});
 }catch(e){}
 $("fbBox").style.display="none";updateMemberUI();
 if(window.wantAction)memberFeature(window.wantAction);
