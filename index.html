@@ -62,18 +62,26 @@ small{color:#ffd9d9}
 .dayBox{flex:1;max-width:52px;height:52px;border:3px solid #ffd700;border-radius:10px;background:#fff;color:#999;font-size:22px;font-weight:bold;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .dayBox.on{background:linear-gradient(#ffd700,#d9a441);color:#8b0000}
 #drawOpenBtn{width:100%;font-size:19px;font-weight:bold;background:#ffd700;color:#7b2d8b;border:none;border-radius:11px;padding:13px;margin-top:6px}
-#giftCode{margin:10px 0 6px;text-align:center;text-transform:uppercase}
-#giftBtn{width:100%;font-size:17px;font-weight:bold;background:#25D366;color:#fff;border:none;border-radius:11px;padding:12px}
-#drawModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
-#drawCard{background:#fff6dd;color:#222;border:4px solid #ffd700;border-radius:20px;padding:20px;max-width:420px;width:100%;text-align:center;box-sizing:border-box;max-height:92vh;overflow:auto}
-#drawCard h2{color:#c00000;margin:0 0 6px}
+#redeemOpenBtn{width:100%;font-size:15px;font-weight:bold;background:#fff;color:#7b2d8b;border:2px solid #ffd700;border-radius:11px;padding:11px;margin-top:8px}
+#drawModal,#redeemModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+#drawCard,#redeemCard{background:#fff6dd;color:#222;border:4px solid #ffd700;border-radius:20px;padding:20px;max-width:420px;width:100%;text-align:center;box-sizing:border-box;max-height:92vh;overflow:auto}
+#drawCard h2,#redeemCard h2{color:#c00000;margin:0 0 6px}
 #wheelWrap{position:relative;width:260px;height:260px;margin:14px auto}
 #wheelPointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:34px;z-index:2}
 #wheel{width:260px;height:260px;border-radius:50%;border:8px solid #c00000;box-sizing:border-box;background:conic-gradient(#ffd700 0deg 45deg,#7b2d8b 45deg 90deg,#25D366 90deg 135deg,#1677c8 135deg 180deg,#e67e22 180deg 225deg,#c00000 225deg 270deg,#d9a441 270deg 315deg,#2b0a3d 315deg 360deg);transition:transform 4.2s cubic-bezier(.12,.8,.08,1);display:flex;align-items:center;justify-content:center}
 #wheelCenter{background:#fff;color:#c00000;border:3px solid #ffd700;border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:17px;line-height:1.4}
 #drawResult{font-size:17px;font-weight:bold;color:#7b2d8b;line-height:1.7;min-height:28px;white-space:pre-line}
 #drawSpinBtn{width:100%;font-size:21px;font-weight:bold;background:#c00000;color:#ffd700;border:none;border-radius:11px;padding:15px;margin-top:10px}
-#drawCloseBtn{width:100%;font-size:17px;font-weight:bold;background:#7a7a7a;color:#fff;border:none;border-radius:11px;padding:12px;margin-top:8px}
+#drawCloseBtn,#redeemCloseBtn{width:100%;font-size:17px;font-weight:bold;background:#7a7a7a;color:#fff;border:none;border-radius:11px;padding:12px;margin-top:8px}
+#prizeBox{display:none;background:#2b0a3d;color:#fff;border:3px solid #ffd700;border-radius:16px;padding:16px;margin-top:12px;text-align:center}
+#prizeBoxTitle{font-size:20px;font-weight:bold;color:#ffd700;line-height:1.6}
+#prizeClaimBtn{width:100%;font-size:19px;font-weight:bold;background:#ffd700;color:#7b2d8b;border:none;border-radius:11px;padding:14px;margin-top:10px}
+#prizeDetail{display:none;background:#fff;color:#222;border:2px dashed #d9a441;border-radius:12px;padding:14px;margin-top:12px;text-align:left;font-size:16px;line-height:1.8}
+#prizeDetail b{color:#c00000}
+#prizeDetail h3{color:#c00000;text-align:center;margin:0 0 8px}
+#giftCodeBox{display:none;background:#fff;color:#c00000;border:3px dashed #c00000;border-radius:12px;padding:14px;margin-top:12px;font-size:20px;font-weight:bold;line-height:1.8;word-break:break-all}
+#giftCode{margin:10px 0 6px;text-align:center;text-transform:uppercase}
+#giftBtn{width:100%;font-size:17px;font-weight:bold;background:#25D366;color:#fff;border:none;border-radius:11px;padding:12px}
 .prizeList{text-align:left;font-size:15px;line-height:1.8;background:#fff;color:#222;border:2px dashed #d9a441;border-radius:12px;padding:10px 14px;margin-top:10px}
 .prizeList b{color:#c00000;font-size:16px}
 .topBtns{display:flex;gap:8px;max-width:480px;margin:0 auto 8px}
@@ -145,8 +153,7 @@ small{color:#ffd9d9}
 </div>
 <div class="prizeList" id="prizeListBox"></div>
 <button id="drawOpenBtn" onclick="openDraw()">🎁 抽獎箱<span class="btnHint">連續登入7日先開得</span></button>
-<input id="giftCode" type="text" placeholder="入多一個電郵付費號碼">
-<button id="giftBtn" onclick="redeemGift()">🎁 兌換多一個電郵付費<span class="btnHint">登入後入號碼，最遲去到2027年12月31日完</span></button>
+<button id="redeemOpenBtn" onclick="openRedeem()">🎁 有多一個電郵付費號碼兌換<span class="btnHint">撳下先跳出兌換框框</span></button>
 </div>
 <div class="topBtns">
 <a class="whatsappBtn" id="whatsappBtn" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%95%8F2027%E9%81%8B%E7%A8%8B%EF%BC%8F%E4%BB%98%E6%AC%BE%E5%95%8F%E9%A1%8C" target="_blank" onclick="topPress('wa')">💬 WhatsApp問問題<span class="btnHint">撳一下訊息對話</span></a>
@@ -174,7 +181,7 @@ small{color:#ffd9d9}
 📈 <b>會員版 一日5次：</b>免費登記，睇多事業感情＋英文名＋生肖<br>
 👑 <b>付費版 HK$18去到2027年12月31日無限次：</b>包會員版全部＋每個月最詳細＋破財指數＋今日破財偏財＋電話車牌號碼＋兩人配對＋中文姓名五行<br>
 🕛 <b>每晚24:00全部自動更新，過咗24:00免費同會員又可以再玩</b><br>
-🎁 <b>會員連續登入7日抽獎</b>，付費會員高級版頭獎多一個電郵付費1個月
+🎁 <b>會員連續登入7日抽獎，包有獎</b>，付費會員高級版頭獎多一個電郵付費1個月
 </div>
 <div class="box">
 <h2 id="label">入你嘅出生年月日</h2>
@@ -223,7 +230,7 @@ small{color:#ffd9d9}
 </div>
 <div id="payBox">
 <b>👑 2027付費版 HK$18 去到2027年12月31日無限次</b>
-<p>📈 包會員版全部<br>📅 2027每個月運程＋破財指數<br>🧨 今日破財指數＋偏財運<br>📱 電話／車牌號碼運程<br>❤️ 兩人生肖配對<br>🀄 中文姓名＋五行<br>🎁 連續登入7日高級抽獎，頭獎多一個電郵付費1個月</p>
+<p>📈 包會員版全部<br>📅 2027每個月運程＋破財指數<br>🧨 今日破財指數＋偏財運<br>📱 電話／車牌號碼運程<br>❤️ 兩人生肖配對<br>🀄 中文姓名＋五行<br>🎁 連續登入7日高級抽獎，包有獎，頭獎多一個電郵付費1個月</p>
 <p>俾錢時喺PayMe訊息寫低你登記嘅電郵，8小時內開通，開通後去到2027年12月31日無限次。</p>
 <a class="payLink" href="https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294" target="_blank">PayMe俾 HK$18 👉<span class="btnHint">撳下打開PayMe俾錢</span></a>
 <a class="payWhatsapp" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%B7%B2%E7%B6%93%E4%BF%BE%E5%92%97HK%2418%EF%BC%8C%E6%88%91%E7%99%BB%E8%A8%98%E9%9B%BB%E9%83%B5%E4%BF%82" target="_blank">💬 俾咗錢，WhatsApp話你知<span class="btnHint">撳一下訊息對話，寫低登記電郵</span></a>
@@ -240,16 +247,31 @@ small{color:#ffd9d9}
 <button id="fbForgot" class="forgot">🔑 忘記密碼？撳呢度寄重設電郵</button>
 <div id="fbMsg" style="font-size:14px;margin-top:10px;color:#c00000;font-weight:bold"></div>
 </div>
+<div id="redeemModal">
+<div id="redeemCard">
+<h2>🎁 多一個電郵付費兌換</h2>
+<p>登入後入號碼，最遲去到2027年12月31日完</p>
+<input id="giftCode" type="text" placeholder="入多一個電郵付費號碼">
+<button id="giftBtn" onclick="redeemGift()">🎁 兌換<span class="btnHint">撳下即刻開通付費會員</span></button>
+<button id="redeemCloseBtn" onclick="closeRedeem()">關閉<span class="btnHint">撳下關閉兌換框框</span></button>
+</div>
+</div>
 <div id="drawModal">
 <div id="drawCard">
 <h2>🎁 連續登入7日抽獎箱</h2>
-<p style="margin:0" id="drawSub">恭喜你連續登入7日！撳下面轉抽獎箱</p>
+<p style="margin:0" id="drawSub">恭喜你連續登入7日！撳下面轉抽獎箱，包有獎</p>
 <div id="wheelWrap">
 <div id="wheelPointer">▼</div>
 <div id="wheel"><div id="wheelCenter">🎁<br>抽獎箱</div></div>
 </div>
-<div id="drawResult">頭獎等緊你</div>
-<button id="drawSpinBtn" onclick="spinDraw()">🎁 撳下轉抽獎箱<span class="btnHint">轉完停低就知中邊樣獎</span></button>
+<div id="drawResult">包有獎，唔會空手</div>
+<button id="drawSpinBtn" onclick="spinDraw()">🎁 撳下轉抽獎箱<span class="btnHint">轉完停低，中獎先跳出獎品框框</span></button>
+<div id="prizeBox">
+<div id="prizeBoxTitle">🎉 中獎喇</div>
+<button id="prizeClaimBtn" onclick="claimPrize()">🎁 撳下領取獎品<span class="btnHint">撳下先跳出獎品內容</span></button>
+<div id="prizeDetail"></div>
+<div id="giftCodeBox"></div>
+</div>
 <div class="prizeList" id="drawPrizeList"></div>
 <button id="drawCloseBtn" onclick="closeDraw()">關閉抽獎箱<span class="btnHint">撳下關閉，之後再撳抽獎箱開返</span></button>
 </div>
@@ -331,15 +353,16 @@ installBtn.innerHTML="📲 收起教學 ▲<span class='btnHint'>撳下打開／
 installHelp.scrollIntoView({behavior:"smooth",block:"center"});
 }
 }
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=57";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=59";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
 window.streakCount=0; window.drawReady=false; window.bonusPlays=0;
 window.unlimitedToday=false; window.tomorrowUnlock=false; window.dayAfterUnlock=false; window.trialUntil="";
 let drawSpinning=false; let drawAutoOpened=false;
-const FREE_PRIZES="<b>🎁 免費會員抽獎獎品，連續登入7日抽1次：</b><br>🏆 頭獎 1%：免費1日付費會員，睇晒最詳細<br>🥈 二獎 4%：今日無限次<br>🥉 三獎 10%：今日多3次<br>🎁 四獎 15%：明日運程即刻睇晒<br>🎁 五獎 20%：今日多2次<br>🎁 六獎 20%：今日多1次<br>🍀 七獎 15%：幸運數字＋幸運顏色卡<br>🔤 八獎 15%：英文名建議多1個<br><span style='color:#7b2d8b;font-weight:bold'>👑 付費會員獎品高級D，頭獎多一個電郵付費1個月</span><br><span style='color:#7b2d8b;font-weight:bold'>只有會員先可以玩，每晚24:00後登入填下一格，漏一日由1重新計</span>";
-const PAID_PRIZES="<b>👑 付費會員高級抽獎獎品，連續登入7日抽1次：</b><br>🏆 頭獎 1%：多一個電郵付費1個月<br>🥈 二獎 4%：多一個電郵付費7日<br>🥉 三獎 10%：多一個電郵付費3日<br>🎁 四獎 15%：多兩個電郵，各付費1日<br>🎁 五獎 20%：多一個電郵付費1日<br>🎁 六獎 20%：明日＋後日運程即刻睇晒<br>🍀 七獎 15%：高級幸運數字＋幸運顏色＋財位卡<br>🔤 八獎 15%：英文名＋中文名建議各多1個<br><span style='color:#7b2d8b;font-weight:bold'>多一個電郵付費，最遲去到2027年12月31日完，唔會過2027</span><br><span style='color:#7b2d8b;font-weight:bold'>每晚24:00後登入填下一格，漏一日由1重新計</span>";
+let pendingPrize=0; let pendingPaid=false; let pendingSeed=0; let prizeClaimed=false;
+const FREE_PRIZES="<b>🎁 免費會員抽獎獎品，連續登入7日抽1次，包有獎：</b><br>🏆 頭獎：免費1日付費會員，睇晒最詳細<br>🥈 二獎：今日無限次<br>🥉 三獎：今日多3次<br>🎁 四獎：明日運程即刻睇晒<br>🎁 五獎：今日多2次<br>🎁 六獎：今日多1次<br>🀄 七獎：送中文名加五行<br>🍀 安慰獎：每日金句幸運卡，有金句、幸運數字、幸運顏色<br><span style='color:#7b2d8b;font-weight:bold'>👑 付費會員獎品高級D，頭獎多一個電郵付費1個月</span><br><span style='color:#7b2d8b;font-weight:bold'>只有會員先可以玩，每晚24:00後登入填下一格，漏一日由1重新計</span>";
+const PAID_PRIZES="<b>👑 付費會員高級抽獎獎品，連續登入7日抽1次，包有獎：</b><br>🏆 頭獎：多一個電郵付費1個月<br>🥈 二獎：多一個電郵付費7日<br>🥉 三獎：多一個電郵付費3日<br>🎁 四獎：多兩個電郵，各付費1日<br>🎁 五獎：多一個電郵付費1日<br>🎁 六獎：明日＋後日運程即刻睇晒<br>🀄 七獎：送中文名加五行<br>🍀 安慰獎：高級每日金句幸運卡，有金句、幸運數字、幸運顏色、財位<br><span style='color:#7b2d8b;font-weight:bold'>多一個電郵付費，最遲去到2027年12月31日完，唔會過2027</span><br><span style='color:#7b2d8b;font-weight:bold'>每晚24:00後登入填下一格，漏一日由1重新計</span>";
 function paidUntilText(){
 if(window.trialUntil&&!window.paidUntil)return "・免費到期："+window.trialUntil;
 if(!window.paidUntil)return "・到期：2027年12月31日";
@@ -353,12 +376,12 @@ document.getElementById("dayBox"+i).className="dayBox"+(i<=window.streakCount?" 
 prizeListBox.innerHTML=window.isPaid?PAID_PRIZES:FREE_PRIZES;
 drawPrizeList.innerHTML=window.isPaid?PAID_PRIZES:FREE_PRIZES;
 streakTitle.textContent=window.isPaid?"👑 付費會員高級登入計劃・連續登入7日抽獎":"🎁 會員登入計劃・連續登入7日抽獎";
-drawSub.textContent=window.isPaid?"👑 付費會員高級抽獎，頭獎多一個電郵付費1個月":"恭喜你連續登入7日！撳下面轉抽獎箱";
+drawSub.textContent=window.isPaid?"👑 付費會員高級抽獎，包有獎，頭獎多一個電郵付費1個月":"恭喜你連續登入7日！撳下面轉抽獎箱，包有獎";
 if(!window.fbUser){
 streakText.innerHTML="🔒 只有會員先可以玩，免費未登入唔得<br>免費登記登入，每日登入填1格，連續7日跳出抽獎箱";
 drawOpenBtn.innerHTML="🔒 登入先玩得抽獎<span class='btnHint'>撳下免費登記／登入</span>";
 }else if(window.drawReady){
-streakText.innerHTML=window.isPaid?"🎉 連續登入7日成功！高級抽獎箱開得喇<br>頭獎多一個電郵付費1個月，100分之1機會":"🎉 連續登入7日成功！抽獎箱開得喇<br>頭獎免費1日付費會員，100分之1機會";
+streakText.innerHTML=window.isPaid?"🎉 連續登入7日成功！高級抽獎箱開得喇，包有獎<br>頭獎多一個電郵付費1個月":"🎉 連續登入7日成功！抽獎箱開得喇，包有獎<br>頭獎免費1日付費會員";
 drawOpenBtn.innerHTML="🎁 開抽獎箱<span class='btnHint'>撳下打開會轉嘅抽獎箱</span>";
 if(!drawAutoOpened){
 drawAutoOpened=true;
@@ -369,8 +392,13 @@ streakText.innerHTML="✅ 你連續登入第"+window.streakCount+"日<br>每晚2
 drawOpenBtn.innerHTML="🎁 抽獎箱未開<span class='btnHint'>連續登入7日先開得・而家第"+window.streakCount+"日</span>";
 }
 }
-async function redeemGift(){
+function openRedeem(){
 if(!window.fbUser){showLogin("");return;}
+redeemModal.style.display="flex";
+}
+function closeRedeem(){redeemModal.style.display="none";}
+async function redeemGift(){
+if(!window.fbUser){closeRedeem();showLogin("");return;}
 let code=giftCode.value.trim().toUpperCase();
 if(!code){alert("先入多一個電郵付費號碼");return;}
 if(window.redeemGiftCode)await window.redeemGiftCode(code);
@@ -387,61 +415,111 @@ function closeDraw(){
 if(drawSpinning)return;
 drawModal.style.display="none";
 }
+function prizeTitle(prize,wasPaid){
+if(wasPaid){
+if(prize==1)return "🏆 頭獎：多一個電郵付費1個月";
+if(prize==2)return "🥈 二獎：多一個電郵付費7日";
+if(prize==3)return "🥉 三獎：多一個電郵付費3日";
+if(prize==4)return "🎁 四獎：多兩個電郵，各付費1日";
+if(prize==5)return "🎁 五獎：多一個電郵付費1日";
+if(prize==6)return "🎁 六獎：明日＋後日運程即刻睇晒";
+if(prize==7)return "🀄 七獎：送中文名加五行";
+return "🍀 安慰獎：高級每日金句幸運卡";
+}
+if(prize==1)return "🏆 頭獎：免費1日付費會員";
+if(prize==2)return "🥈 二獎：今日無限次";
+if(prize==3)return "🥉 三獎：今日多3次";
+if(prize==4)return "🎁 四獎：明日運程即刻睇晒";
+if(prize==5)return "🎁 五獎：今日多2次";
+if(prize==6)return "🎁 六獎：今日多1次";
+if(prize==7)return "🀄 七獎：送中文名加五行";
+return "🍀 安慰獎：每日金句幸運卡";
+}
+function prizeButtonText(prize,wasPaid){
+if(wasPaid&&prize<=5)return "🎁 撳下顯示多一個電郵付費號碼<span class='btnHint'>撳下先跳出號碼框框，影低唔好唔見</span>";
+if(prize==7)return "🀄 撳下睇中文名加五行<span class='btnHint'>撳下先跳出中文名加五行框框</span>";
+if(prize==8)return "🍀 撳下睇每日金句幸運卡<span class='btnHint'>撳下先跳出金句幸運卡框框</span>";
+return "🎁 撳下領取獎品<span class='btnHint'>撳下先跳出獎品內容</span>";
+}
 function spinDraw(){
-if(drawSpinning||!window.drawReady)return;
+if(drawSpinning||!window.drawReady||pendingPrize)return;
 drawSpinning=true;
 drawSpinBtn.disabled=true;
+prizeBox.style.display="none";
+prizeDetail.style.display="none";
+giftCodeBox.style.display="none";
 drawResult.textContent="🎁 抽獎箱轉緊…";
-let wasPaid=window.isPaid;
+pendingPaid=window.isPaid;
 let r=Math.floor(Math.random()*100)+1;
 let prize=8;
 if(r<=1)prize=1;
-else if(r<=5)prize=2;
-else if(r<=15)prize=3;
-else if(r<=30)prize=4;
-else if(r<=50)prize=5;
-else if(r<=70)prize=6;
-else if(r<=85)prize=7;
+else if(r<=3)prize=2;
+else if(r<=6)prize=3;
+else if(r<=10)prize=4;
+else if(r<=15)prize=5;
+else if(r<=20)prize=6;
+else if(r<=30)prize=7;
 else prize=8;
 let rotate=1800+(360-(prize-1)*45-22);
 wheel.style.transform="rotate("+rotate+"deg)";
-setTimeout(async function(){
-let text="";
-let seed=+year.value*10000+ +month.value*100+ +day.value+Date.now()%1000;
-if(wasPaid){
-if(prize==1)text="🏆 頭獎！多一個電郵付費1個月";
-else if(prize==2)text="🥈 二獎！多一個電郵付費7日";
-else if(prize==3)text="🥉 三獎！多一個電郵付費3日";
-else if(prize==4)text="🎁 四獎！多兩個電郵，各付費1日";
-else if(prize==5)text="🎁 五獎！多一個電郵付費1日";
-else if(prize==6)text="🎁 六獎！明日＋後日運程即刻睇晒，撳免費睇運程下面睇";
-else if(prize==7)text="🍀 七獎！高級幸運數字："+((seed%49)+1)+"、"+(((seed+17)%49)+1)+"、"+(((seed+31)%49)+1)+"　幸運顏色："+T.zh.colors[seed%T.zh.colors.length]+"　財位："+["東","南","西","北","東南","東北","西南","西北"][seed%8]+"面";
-else{
-let pick=NAMES.neutral[seed%NAMES.neutral.length];
-text="🔤 八獎！英文名建議多1個："+pick[0]+"（"+pick[1]+"）\n中文名建議多1個：嘉銘（嘉獎＋銘記）";
+setTimeout(function(){
+pendingPrize=prize;
+pendingSeed=+year.value*10000+ +month.value*100+ +day.value+Date.now()%1000;
+prizeClaimed=false;
+drawResult.textContent="🎉 中獎喇，包有獎！";
+prizeBoxTitle.textContent=prizeTitle(prize,pendingPaid);
+prizeClaimBtn.innerHTML=prizeButtonText(prize,pendingPaid);
+prizeClaimBtn.disabled=false;
+prizeBox.style.display="block";
+prizeBox.scrollIntoView({behavior:"smooth",block:"center"});
+drawSpinning=false;
+},4400);
 }
-}else{
-if(prize==1)text="🏆 頭獎！免費1日付費會員，已經開通，睇晒付費版最詳細";
-else if(prize==2)text="🥈 二獎！今日無限次，今日任玩";
-else if(prize==3)text="🥉 三獎！今日多3次";
-else if(prize==4)text="🎁 四獎！明日運程即刻睇晒，撳免費睇運程下面睇";
-else if(prize==5)text="🎁 五獎！今日多2次";
-else if(prize==6)text="🎁 六獎！今日多1次";
-else if(prize==7)text="🍀 七獎！幸運數字："+((seed%49)+1)+"、"+(((seed+17)%49)+1)+"、"+(((seed+31)%49)+1)+"　幸運顏色："+T.zh.colors[seed%T.zh.colors.length];
-else{
-let pick=NAMES.neutral[seed%NAMES.neutral.length];
-text="🔤 八獎！英文名建議多1個："+pick[0]+"（"+pick[1]+"）";
-}
-}
+async function claimPrize(){
+if(!pendingPrize||prizeClaimed)return;
+prizeClaimed=true;
+prizeClaimBtn.disabled=true;
+let prize=pendingPrize,wasPaid=pendingPaid,seed=pendingSeed;
 let codes=[];
 if(window.saveDrawPrize)codes=await window.saveDrawPrize(prize,wasPaid)||[];
-if(codes.length)text+="\n🎁 號碼："+codes.join("　")+"\n另一個電郵登記登入，入號碼兌換，影低號碼唔好唔見";
-drawResult.textContent=text;
-drawSpinning=false;
+let html="";
+if(prize==7){
+html=fiveElementsHtml(seed);
+}else if(prize==8){
+html="<h3>🍀 "+(wasPaid?"高級":"")+"每日金句幸運卡</h3>"+
+"<p>"+QUOTES[seed%QUOTES.length]+"</p>"+
+"<p>🍀 <b>幸運數字：</b>"+((seed%49)+1)+"、"+(((seed+17)%49)+1)+"、"+(((seed+31)%49)+1)+"</p>"+
+"<p>🎨 <b>幸運顏色：</b>"+T.zh.colors[seed%T.zh.colors.length]+"</p>";
+if(wasPaid)html+="<p>🧭 <b>今日財位：</b>"+["東","南","西","北","東南","東北","西南","西北"][seed%8]+"面</p>";
+html+="<p>🎁 包有獎，連續登入7日再抽，頭獎等緊你</p>";
+}else if(wasPaid&&prize<=5){
+html="<h3>"+prizeTitle(prize,wasPaid)+"</h3><p>下面號碼框框就係獎品，另一個電郵登記登入，撳「有多一個電郵付費號碼兌換」入號碼。</p><p>最遲去到2027年12月31日完，影低號碼唔好唔見。</p>";
+}else if(!wasPaid&&prize==1){
+html="<h3>🏆 頭獎：免費1日付費會員</h3><p>已經開通，撳付費版睇晒最詳細。</p>";
+}else if(!wasPaid&&prize==2){
+html="<h3>🥈 二獎：今日無限次</h3><p>已經開通，今日任玩。</p>";
+}else if(!wasPaid&&prize==3){
+html="<h3>🥉 三獎：今日多3次</h3><p>已經加咗，今日多3次。</p>";
+}else if(!wasPaid&&prize==4){
+html="<h3>🎁 四獎：明日運程即刻睇晒</h3><p>已經開通，撳免費睇運程，下面明日運程即刻睇晒。</p>";
+}else if(!wasPaid&&prize==5){
+html="<h3>🎁 五獎：今日多2次</h3><p>已經加咗，今日多2次。</p>";
+}else if(!wasPaid&&prize==6){
+html="<h3>🎁 六獎：今日多1次</h3><p>已經加咗，今日多1次。</p>";
+}else if(wasPaid&&prize==6){
+html="<h3>🎁 六獎：明日＋後日運程即刻睇晒</h3><p>已經開通，撳免費睇運程，下面明日同後日即刻睇晒。</p>";
+}
+prizeDetail.innerHTML=html;
+prizeDetail.style.display="block";
+if(codes.length){
+giftCodeBox.innerHTML="🎁 多一個電郵付費號碼<br>"+codes.join("<br>")+"<br><span style='font-size:14px;color:#7b2d8b'>影低號碼，另一個電郵登入兌換</span>";
+giftCodeBox.style.display="block";
+}
+pendingPrize=0;
 drawSpinBtn.disabled=false;
 updateStreakUI();
 updateMemberUI();
-},4400);
+prizeBox.scrollIntoView({behavior:"smooth",block:"center"});
 }
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
 function zodiacOf(y){return ((y-4)%12+12)%12;}
@@ -631,7 +709,7 @@ function yearly(){
 saveBirthday();
 let seed=+year.value*10000+ +month.value*100+ +day.value;
 yearResult.innerHTML="<h3>📈 2027會員版</h3>"+yearlySummary(seed,false)+
-"<p style='color:#7b2d8b'><b>👑 付費版 HK$18去到2027年12月31日無限次，包上面全部，再加：</b>健康、幸運數字顏色、相沖相害、每個月最詳細＋破財指數、今日破財偏財、電話車牌號碼、兩人配對、中文姓名五行、高級抽獎頭獎多一個電郵付費1個月。</p>";
+"<p style='color:#7b2d8b'><b>👑 付費版 HK$18去到2027年12月31日無限次，包上面全部，再加：</b>健康、幸運數字顏色、相沖相害、每個月最詳細＋破財指數、今日破財偏財、電話車牌號碼、兩人配對、中文姓名五行、高級抽獎包有獎頭獎多一個電郵付費1個月。</p>";
 yearResult.style.display="block";yearResult.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function toggleMonth(m){
@@ -669,7 +747,7 @@ let score=Math.min(98,68+match*12+((seed+name.length*7)%12));
 html+="<p>✍️ <b>你個名："+name+"</b><br>"+detail.join("　")+"</p>";
 html+="<p>⭐ <b>姓名五行分數："+score+"分</b><br>"+(match>0?"個名有補到你最弱嘅"+ELE[weak]+"，幾夾你，唔使改都得。":"個名未補到你最弱嘅"+ELE[weak]+"，可以考慮加個屬"+ELE[weak]+"嘅字，或者用下面建議名做花名／英文名以外嘅稱呼。")+"</p>";
 }else{
-html+="<p>✍️ <b>未入中文姓名</b>，喺上面格仔入你個名，再撳輸入掣。</p>";
+html+="<p>✍️ <b>未入中文姓名</b>，下面中文名建議照樣送俾你。</p>";
 }
 const SUGGEST={
 0:[["嘉銘","嘉獎＋銘記，屬金，利財運"],["錦鋒","錦繡＋鋒芒，屬金，有決斷力"],["鈺玲","鈺係寶玉，屬金，貴氣"]],
@@ -679,7 +757,7 @@ const SUGGEST={
 4:[["嘉城","嘉獎＋城，屬土，穩定"],["培安","培育＋平安，屬土，儲到錢"],["詠怡","詠＋怡，屬土，溫和安穩"]]
 };
 let list=SUGGEST[weak];
-html+="<p>🎁 <b>幫你改嘅中文名建議（補"+ELE[weak]+"）：</b></p>";
+html+="<p>🎁 <b>送你中文名建議（補"+ELE[weak]+"）：</b></p>";
 for(let i=0;i<list.length;i++){let pick=list[(seed+i)%list.length];html+="<p>✨ <b>"+pick[0]+"</b>："+pick[1]+"</p>";}
 html+="<p style='font-size:13px;color:#888'>五行以出生年月日簡化計算，只供娛樂參考</p></div>";
 return html;
@@ -699,7 +777,7 @@ let breakIdx=Math.max(5,Math.min(85,100-score+((sum*7)%11)-5));
 let breakLevel=breakIdx>=50?"高 🔴":(breakIdx>=30?"中 🟠":"低 🟢");
 let wealth=score>=85?"號碼好旺財，偏財同正財都唔錯，唔使換":(score>=72?"號碼財運中上，穩定儲到錢，唔使急住換":"號碼財運一般，容易使多咗錢，可以考慮加個8或者6做花名號碼");
 html+="<p>📱 <b>你個號碼："+raw+"</b></p><p>⭐ <b>號碼運程："+score+"分</b></p><p>💰 <b>財運：</b>"+wealth+"</p>"+
-"<p>🧨 <b>破財指數："+breakIdx+"%（"+breakLevel+"）</b></p>"+
+"<p>🧨 <b>破財指數："+breakIdx+"（"+breakLevel+"）</b></p>"+
 "<p>🍀 <b>旺數字：</b>"+good+"個（1、3、6、8、9）　<b>要留意：</b>"+bad+"個（0、4）</p>"+
 "<p>💡 <b>提示：</b>"+(digits.includes("8")?"有8，發財數字，好意頭":digits.includes("6")?"有6，順順利利":"加多啲6同8會更旺")+(digits.includes("4")?"，有4要小心使錢，唔好借錢俾人":"")+"</p></div>";
 return html;
@@ -733,7 +811,7 @@ html+="<div class='monthBody' id='monthBody"+m+"'>"+
 "<p>❤️ <b>感情人緣：</b>"+loveM[(seed+m*5)%loveM.length]+"</p>"+
 "<p>🏥 <b>健康：</b>"+healthM[(seed+m*7)%healthM.length]+"</p>"+
 "<p>🍀 <b>幸運數字：</b>"+(((seed+m*11)%49)+1)+"　<b>幸運顏色：</b>"+T.zh.colors[(seed+m)%T.zh.colors.length]+"</p>"+
-"<p>👑 <b>破財指數："+breakIdx+"%（"+breakLevel+"）</b><br>"+breakTip+"</p></div>";
+"<p>👑 <b>破財指數："+breakIdx+"（"+breakLevel+"）</b><br>"+breakTip+"</p></div>";
 }
 html+="</div>";
 let me=zodiacOf(+year.value),other=zodiacOf(+partnerYear.value);
@@ -796,7 +874,7 @@ let dirs=["東","南","西","北","東南","東北","西南","西北"];
 daily.innerHTML="<h3>"+t.dailyTitle+"（付費版）</h3>"+
 "<p>📅 <b>"+t.dailyDate+"：</b>"+now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate()+"</p>"+
 "<p>⭐ <b>"+t.r[10]+"："+score+" "+t.r[1]+"</b></p>"+
-"<p>🧨 <b>今日破財指數："+breakIdx+"%（"+breakLevel+"）</b><br>"+(breakIdx>=50?"今日小心破財，唔好大注、唔好借錢俾人":breakIdx>=30?"今日使錢留神，唔好衝動買嘢":"今日破財機會低，適合儲錢")+"</p>"+
+"<p>🧨 <b>今日破財指數："+breakIdx+"（"+breakLevel+"）</b><br>"+(breakIdx>=50?"今日小心破財，唔好大注、唔好借錢俾人":breakIdx>=30?"今日使錢留神，唔好衝動買嘢":"今日破財機會低，適合儲錢")+"</p>"+
 "<p>🎲 <b>"+t.r[14]+"：</b>"+pick(t.gamble,8)+"</p>"+
 "<p>🍀 <b>"+t.r[11]+"：</b>"+((seed%49)+1)+"　<b>"+t.r[12]+"：</b>"+pick(t.colors,6)+"</p>"+
 "<p>🧭 <b>今日財位：</b>"+dirs[seed%dirs.length]+"面　<b>貴人位：</b>"+dirs[(seed+3)%dirs.length]+"面</p>"+
@@ -851,11 +929,11 @@ result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
 let now=new Date();
-shareText="🧧2027全新免費運程\n📅 "+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日\n⭐ 我運程"+score+"分\n🍀 幸運數字："+luckyNum+"\n🎨 幸運顏色："+luckyColor+"\n"+todayQuote.textContent+"\n🕛 每晚24:00全部自動更新，過咗24:00又可以再玩\n🎁 會員連續登入7日抽獎，付費會員高級版頭獎多一個電郵付費1個月\n免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=57";
+shareText="🧧2027全新免費運程\n📅 "+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日\n⭐ 我運程"+score+"分\n🍀 幸運數字："+luckyNum+"\n🎨 幸運顏色："+luckyColor+"\n"+todayQuote.textContent+"\n🕛 每晚24:00全部自動更新，過咗24:00又可以再玩\n🎁 會員連續登入7日抽獎，包有獎，付費會員高級版頭獎多一個電郵付費1個月\n免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=59";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=57"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=59"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
@@ -934,6 +1012,7 @@ await setDoc(doc(db,"members",u.uid),{trialUntil:untilKey,updatedAt:serverTimest
 window.trialUntil=untilKey;
 window.isPaid=true;
 updateMemberUI();
+closeRedeem();
 alert("✅ 兌換成功，付費會員去到"+untilKey);
 }catch(e){alert("兌換唔到，檢查號碼或者稍後再試");}
 };
