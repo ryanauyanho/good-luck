@@ -2032,38 +2032,5 @@ updateMemberUI();
 }
 });
 </script>
-<style>
-#musicBtn{position:fixed;left:12px;bottom:16px;z-index:90;font-size:19px;font-weight:900;padding:14px 16px;border-radius:16px;border:3px solid #ffd700;background:linear-gradient(#e00000,#8b0000);color:#ffd700}
-#luckyBag{position:fixed;right:14px;bottom:90px;z-index:91;width:130px;text-align:center;cursor:pointer;animation:bagSwing .6s infinite alternate}
-@keyframes bagSwing{from{transform:translateX(-10px) rotate(-6deg)}to{transform:translateX(10px) rotate(6deg)}}
-#luckyBag .bag{font-size:92px;line-height:1;filter:drop-shadow(0 0 14px gold)}
-#luckyBag .bagText{font-size:20px;font-weight:900;color:#ffe680;text-shadow:0 0 7px red}
-#faiModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;align-items:center;justify-content:center}
-#faiInner{position:relative;overflow:hidden;width:275px;min-height:610px;box-sizing:border-box;padding:30px 48px;writing-mode:vertical-rl;font-family:"DFKai-SB","KaiTi","STKaiti","BiauKai",serif;font-size:108px;font-weight:900;letter-spacing:18px;line-height:1.15;color:#ffd700;text-shadow:0 0 10px #7a0000,2px 2px 0 #7a0000;border:6px solid #ffd700;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,182,193,.85) 0 5px,transparent 6px) 0 0/42px 42px,radial-gradient(circle,rgba(255,215,0,.85) 0 4px,transparent 5px) 21px 21px/42px 42px,linear-gradient(180deg,#d90000,#7a0000)}
-#faiInner::before,#faiInner::after{content:"🌸\A🏮\A🌸\A🧧\A🌸\A🏮\A🌸\A🧧\A🌸\A🏮";white-space:pre;position:absolute;top:10px;font-size:30px;line-height:1.45;letter-spacing:0;writing-mode:horizontal-tb}
-#faiInner::before{left:6px}
-#faiInner::after{right:6px}
-#faiClose{position:absolute;top:14px;right:16px;z-index:2;font-size:26px;font-weight:900;border:none;border-radius:50%;width:48px;height:48px;background:#ffd700;color:#8b0000}
-</style>
-<audio id="bgMusic" src="music.mp3" loop></audio>
-<button id="musicBtn">🎵 播放音樂</button>
-<div id="luckyBag" style="display:none"><div class="bag">🧧</div><div class="bagText">✨福袋大獎✨</div></div>
-<div id="faiModal"><button id="faiClose" onclick="document.getElementById('faiModal').style.display='none'">✕</button><div id="faiInner">龍馬精神</div></div>
-<script>
-(function(){
-var m=document.getElementById('bgMusic'),mb=document.getElementById('musicBtn');
-mb.onclick=function(){if(m.paused){m.play();mb.textContent='⏹ 停止音樂';}else{m.pause();mb.textContent='🎵 播放音樂';}};
-var bag=document.getElementById('luckyBag'),last=+localStorage.getItem('bagTime')||0;
-if(location.search.indexOf('testbag')>-1){localStorage.removeItem('bagTime');last=0;}
-function checkBag(){if(Date.now()-last>10800000)bag.style.display='block';}
-checkBag();setInterval(checkBag,60000);
-bag.onclick=function(){
-bag.style.display='none';last=Date.now();localStorage.setItem('bagTime',last);
-var w=['龍馬精神','心想事成','財源廣進','身體健康','大吉大利','笑口常開','福星高照','萬事如意'];
-document.getElementById('faiInner').textContent=w[Math.floor(Math.random()*w.length)];
-document.getElementById('faiModal').style.display='flex';
-};
-})();
-</script>
 </body>
 </html>
