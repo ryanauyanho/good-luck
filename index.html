@@ -23,7 +23,7 @@ button{cursor:pointer;transition:transform .08s,filter .08s,opacity .08s;-webkit
 button:active{transform:scale(.94);filter:brightness(1.35)}
 button.pressed{transform:scale(.94);filter:brightness(1.35);opacity:.85;box-shadow:inset 0 0 0 4px rgba(255,255,255,.9)}
 button:disabled{opacity:.55}
-h1{color:#ffd700;font-size:34px;margin:14px 0 6px;text-shadow:0 0 12px rgba(255,215,0,.95),0 3px 0 #7a0000}
+h1{color:#ffd700;font-size:30px;white-space:nowrap;margin:14px 0 6px;text-shadow:0 0 12px rgba(255,215,0,.95),0 3px 0 #7a0000}
 .sub{color:#ffd700;font-weight:bold;margin-bottom:10px;text-shadow:0 2px 6px rgba(0,0,0,.5)}
 .topPaid{max-width:480px;margin:0 auto 10px;background:linear-gradient(#ffe680,#ffd700,#d9a441);color:#8b0000;border:3px solid #fff2b3;border-radius:16px;padding:12px 10px;font-size:19px;font-weight:bold;line-height:1.5;box-sizing:border-box;box-shadow:0 0 18px rgba(255,215,0,.75)}
 .topPaid small{display:block;color:#7b2d8b;font-size:14px}
@@ -33,7 +33,7 @@ h1{color:#ffd700;font-size:34px;margin:14px 0 6px;text-shadow:0 0 12px rgba(255,
 .lang button{font-size:17px;font-weight:bold;padding:10px 26px;border-radius:10px;border:2px solid #ffd700;margin:0 4px;background:#fff;color:#c00000}
 .lang button.on{background:linear-gradient(#ffe680,#d9a441);color:#8b0000;box-shadow:0 0 12px rgba(255,215,0,.8)}
 .box{background:linear-gradient(#fffbe8,#fff6dd);border:4px solid #d9a441;border-radius:20px;padding:22px;max-width:480px;margin:16px auto;text-align:left;color:#222;box-shadow:0 0 22px rgba(255,215,0,.55),0 10px 24px rgba(0,0,0,.35)}
-.box h2{color:#c00000;text-align:center;margin-top:0;font-size:27px;text-shadow:0 2px 0 #ffe680}
+.box h2{color:#c00000;text-align:center;margin-top:0;font-size:25px;white-space:nowrap;text-shadow:0 2px 0 #ffe680}
 label{font-size:17px}
 select,input{width:100%;font-size:19px;padding:12px;margin:6px 0 16px;border:2px solid #d9a441;border-radius:9px;background:#fff;color:#1677c8;box-sizing:border-box}
 select:disabled,input:disabled{background:#ddd;color:#888}
@@ -135,7 +135,7 @@ small{color:#ffd9d9}
 <button id="btnZh" class="on" onclick="setLang('zh')">中文</button>
 <button id="btnEn" onclick="setLang('en')">English</button>
 </div>
-<h1 id="title">🧧 2027全新免費運程 🧧</h1>
+<h1 id="title">🧧 2027免費運程 🧧</h1>
 <p class="sub" id="sub">免費版一日3次・會員版一日5次・每晚24:00自動更新</p>
 <div class="topPaid" id="topPaid">🏮 👑 付費版 HK$18 🍊<br>去到2027年12月31日無限次<small>付費會員可以得到詳細分析</small></div>
 <div class="todayBar" id="todayBar">📅 今日</div>
@@ -345,7 +345,7 @@ installBtn.innerHTML=lang=="en"?"📲 Hide Guide ▲<span class='btnHint'>Tap to
 installHelp.scrollIntoView({behavior:"smooth",block:"center"});
 }
 }
-let shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=63";
+let shareText="🧧2027免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=64";
 let openSection="";
 function hint(){return lang=="en"?"<span class='btnHint'>Tap to open / tap again to close</span>":"<span class='btnHint'>撳下打開／再撳關閉</span>";}
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
@@ -626,7 +626,7 @@ if(getUsage()>=usageLimit()){checkLock();alert(lang=="en"?(window.fbUser?"No pla
 setUsage(getUsage()+1);return true;
 }
 const T={
-zh:{title:"🧧 2027全新免費運程 🧧",sub:"免費版一日3次・會員版一日5次・每晚24:00自動更新",label:"🧧 入你嘅出生年月日 🍊",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameOpen:"🔤 會員英文名建議（已解鎖）",yearLock:"🔒 2027會員版（免費登記會員）",yearOpen:"📈 2027會員版（已解鎖）",clear:"清除已記錄日期／重新整理",cleared:"已經清除已記錄日期",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",notLogin:"👤 未登入・會員功能未解鎖",loginBtn:"登入 / 免費登記",logoutBtn:"登出",loggedIn:"✅ 已登入：",
+zh:{title:"🧧 2027免費運程 🧧",sub:"免費版一日3次・會員版一日5次・每晚24:00自動更新",label:"🧧 入你嘅出生年月日 🍊",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameOpen:"🔤 會員英文名建議（已解鎖）",yearLock:"🔒 2027會員版（免費登記會員）",yearOpen:"📈 2027會員版（已解鎖）",clear:"清除已記錄日期／重新整理",cleared:"已經清除已記錄日期",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",notLogin:"👤 未登入・會員功能未解鎖",loginBtn:"登入 / 免費登記",logoutBtn:"登出",loggedIn:"✅ 已登入：",
 wealth:["偏財運好旺，有機會中獎同有意外之財","正財穩定，儲到錢，唔好亂投資","財運先慢後快，下半年明顯好轉","有貴人帶財，合作搵錢最有利"],
 career:["事業有新機會，夠膽試新嘢會成功","工作順利，上司賞識你","適合自己做生意同搞網上嘢","上半年辛苦啲，下半年收成"],
 love:["桃花運旺，單身有機會識到啱嘅人","感情穩定，多啲陪屋企人","人緣特別好，朋友幫到你","貴人運強，出門遇貴人"],
@@ -635,7 +635,7 @@ daily:["今日財運特別旺，買嘢有機會平啲","今日貴人運強，有
 gamble:["偏財運旺，可以小注怡情，贏咗就收手，唔好貪心","偏財運一般，玩下好喇，唔好大注，輸咗唔好追","偏財運弱，今日唔好賭，收工休息，聽日再嚟"],
 colors:["紅色","金色","綠色","紫色","黃色","藍色"],
 r:["2027總運程","分","財運","事業","感情人緣","健康","幸運數字","幸運顏色","最旺月份","月","今日運程","今日幸運數字","今日幸運顏色","今日提示","今日偏財運"]},
-en:{title:"🧧 Free Fortune 2027 🧧",sub:"Free 3/day・Member 5/day・Resets 24:00 nightly",label:"🧧 Enter Your Birth Date 🍊",y:"Birth Year",m:"Birth Month",d:"Birth Day",g:"English Name Type",boy:"Boy Name",girl:"Girl Name",neutral:"Neutral Name",go:"Get My Free Fortune",nameOpen:"🔤 Member English Name (Unlocked)",yearLock:"🔒 2027 Member Version (Free Membership)",yearOpen:"📈 2027 Member Version (Unlocked)",clear:"Clear Saved Date / Refresh",cleared:"Saved date cleared",saved:"Birthday saved, no need to enter again",share:"📤 Share With Others",visitors:"Visitors",members:"Registered Member Visitors",note:"For entertainment only. Wishing you health and prosperity in 2027!",copied:"Copied! Paste it in WhatsApp for friends",dailyTitle:"📅 Today's Daily Fortune",dailyDate:"Today",welcome:"You are now a free member",nameTitle:"🔤 Your English Name Suggestion",meaning:"Meaning",based:"Chosen from your birth date, this name suits your fortune",notLogin:"👤 Not logged in・Member features locked",loginBtn:"Log In / Free Sign Up",logoutBtn:"Log Out",loggedIn:"✅ Logged in: ",
+en:{title:"🧧 Fortune 2027 🧧",sub:"Free 3/day・Member 5/day・Resets 24:00 nightly",label:"🧧 Enter Your Birth Date 🍊",y:"Birth Year",m:"Birth Month",d:"Birth Day",g:"English Name Type",boy:"Boy Name",girl:"Girl Name",neutral:"Neutral Name",go:"Get My Free Fortune",nameOpen:"🔤 Member English Name (Unlocked)",yearLock:"🔒 2027 Member Version (Free Membership)",yearOpen:"📈 2027 Member Version (Unlocked)",clear:"Clear Saved Date / Refresh",cleared:"Saved date cleared",saved:"Birthday saved, no need to enter again",share:"📤 Share With Others",visitors:"Visitors",members:"Registered Member Visitors",note:"For entertainment only. Wishing you health and prosperity in 2027!",copied:"Copied! Paste it in WhatsApp for friends",dailyTitle:"📅 Today's Daily Fortune",dailyDate:"Today",welcome:"You are now a free member",nameTitle:"🔤 Your English Name Suggestion",meaning:"Meaning",based:"Chosen from your birth date, this name suits your fortune",notLogin:"👤 Not logged in・Member features locked",loginBtn:"Log In / Free Sign Up",logoutBtn:"Log Out",loggedIn:"✅ Logged in: ",
 wealth:["Great luck with windfalls, chance to win prizes","Stable income, good for saving, do not invest randomly","Money luck improves later in the year","Partnerships bring money, benefactors help"],
 career:["New career opportunities, be brave to try","Work goes smoothly, boss appreciates you","Good for your own business and online projects","Hard work early, rewards later"],
 love:["Strong romance luck, single may meet the right person","Stable relationships, spend time with family","Great popularity, friends help you","Strong benefactor luck"],
@@ -820,7 +820,7 @@ function englishName(){
 let t=T[lang];saveBirthday();
 let seed=year.value*10000+month.value*100+ +day.value;
 let list=NAMES[gender.value],pick=list[seed%list.length],pick2=list[(seed+5)%list.length];
-nameResult.innerHTML="<h3>🏮 "+t.nameTitle+" 🧧</h3><p>👋 <b>"+t.welcome+"</b></p><p class='bigName'>"+pick[0]+"</p><p>💡 <b>"+t.meaning+"：</b>"+pick[1]+"</p><p>"+t.based+"</p><p>✨ <b>2nd:</b> "+pick2[0]+"（"+pick2[1]+"）</p>";
+nameResult.innerHTML="<h3>🏮 "+t.nameTitle+" 🧧</h3><p>👋 <b>"+t.welcome+"</b></p><p class='bigName'>"+pick[0]+"</p><p>💡 <b>"+t.meaning+(lang=="en"?": ":"：")+"</b>"+pick[1]+"</p><p>"+t.based+"</p><p>✨ <b>2nd:</b> "+pick2[0]+"（"+pick2[1]+"）</p>";
 nameResult.style.display="block";nameResult.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function yearlySummary(seed,paid){
@@ -1021,16 +1021,16 @@ if(window.isPaid){
 let breakIdx=Math.max(5,Math.min(85,100-score+((seed*7)%11)-5));
 let breakLevel=lang=="en"?(breakIdx>=50?"High 🔴":(breakIdx>=30?"Medium 🟠":"Low 🟢")):(breakIdx>=50?"高 🔴":(breakIdx>=30?"中 🟠":"低 🟢"));
 let dirs=lang=="en"?["East","South","West","North","Southeast","Northeast","Southwest","Northwest"]:["東","南","西","北","東南","東北","西南","西北"];
-daily.innerHTML="<h3>🏮 "+t.dailyTitle+(lang=="en"?" (Paid)":"（付費版）")+" 🧧</h3>"+
+daily.innerHTML="<h3>🏮 "+t.dailyTitle+(lang=="en"?" (Paid Version)":"（付費版）")+" 🧧</h3>"+
 "<p>📅 <b>"+t.dailyDate+(lang=="en"?": ":"：")+"</b>"+now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate()+"</p>"+
 "<p>⭐ <b>"+t.r[10]+(lang=="en"?": ":"：")+score+" "+t.r[1]+"</b></p>"+
 (lang=="en"?"<p>🧨 <b>Money Loss Index Today: "+breakIdx+" ("+breakLevel+")</b><br>"+(breakIdx>=50?"Careful with money today, no big bets, do not lend money":breakIdx>=30?"Watch spending today, no impulse buying":"Low money loss chance today, good for saving")+"</p>":"<p>🧨 <b>今日破財指數："+breakIdx+"（"+breakLevel+"）</b><br>"+(breakIdx>=50?"今日小心破財，唔好大注、唔好借錢俾人":breakIdx>=30?"今日使錢留神，唔好衝動買嘢":"今日破財機會低，適合儲錢")+"</p>")+
 "<p>🎲 <b>"+t.r[14]+(lang=="en"?": ":"：")+"</b>"+pick(t.gamble,8)+"</p>"+
 "<p>🍀 <b>"+t.r[11]+(lang=="en"?": ":"：")+"</b>"+((seed%49)+1)+"　<b>"+t.r[12]+(lang=="en"?": ":"：")+"</b>"+pick(t.colors,6)+"</p>"+
-(lang=="en"?"<p>🧭 <b>Wealth Direction Today:</b> "+dirs[seed%dirs.length]+"　<b>Benefactor Direction:</b> "+dirs[(seed+3)%dirs.length]+"</p><p>✅ <b>Good Today:</b> "+pick(["Saving money","Meeting friends for cooperation","Important decisions","Learning new things","Going out for luck"],9)+"　<b>Avoid:</b> "+pick(["Lending money","Impulse buying","Arguing","Big investment","Staying up late"],10)+"</p>":"<p>🧭 <b>今日財位：</b>"+dirs[seed%dirs.length]+"面　<b>貴人位：</b>"+dirs[(seed+3)%dirs.length]+"面</p><p>✅ <b>今日宜：</b>"+pick(["儲錢","見朋友傾合作","做重要決定","學新嘢","出街行運"],9)+"　<b>忌：</b>"+pick(["借錢俾人","衝動買嘢","同人嗌交","大投資","熬夜"],10)+"</p>")+
+(lang=="en"?"<p>🧭 <b>Wealth Direction:</b> "+dirs[seed%dirs.length]+"　<b>Benefactor Direction:</b> "+dirs[(seed+3)%dirs.length]+"</p><p>✅ <b>Good Today:</b> "+pick(["Saving","Meeting friends","Important decisions","Learning new things","Going out for luck"],9)+"　<b>Avoid:</b> "+pick(["Lending money","Impulse buying","Arguing","Big investment","Staying up late"],10)+"</p>":"<p>🧭 <b>今日財位：</b>"+dirs[seed%dirs.length]+"面　<b>貴人位：</b>"+dirs[(seed+3)%dirs.length]+"面</p><p>✅ <b>今日宜：</b>"+pick(["儲錢","見朋友傾合作","做重要決定","學新嘢","出街行運"],9)+"　<b>忌：</b>"+pick(["借錢俾人","衝動買嘢","同人嗌交","大投資","熬夜"],10)+"</p>")+
 "<p>💡 <b>"+t.r[13]+(lang=="en"?": ":"：")+"</b>"+pick(t.daily,7)+"</p>"+tomorrowHtml(seed);
 }else if(window.fbUser){
-daily.innerHTML="<h3>🏮 "+t.dailyTitle+(lang=="en"?" (Member)":"（會員版）")+" 🧧</h3>"+
+daily.innerHTML="<h3>🏮 "+t.dailyTitle+(lang=="en"?" (Member Version)":"（會員版）")+" 🧧</h3>"+
 "<p>📅 <b>"+t.dailyDate+(lang=="en"?": ":"：")+"</b>"+now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate()+"</p>"+
 "<p>⭐ <b>"+t.r[10]+(lang=="en"?": ":"：")+score+" "+t.r[1]+"</b></p>"+
 "<p>🎲 <b>"+t.r[14]+(lang=="en"?": ":"：")+"</b>"+pick(t.gamble,8)+"</p>"+
@@ -1038,7 +1038,7 @@ daily.innerHTML="<h3>🏮 "+t.dailyTitle+(lang=="en"?" (Member)":"（會員版�
 "<p>💡 <b>"+t.r[13]+(lang=="en"?": ":"：")+"</b>"+pick(t.daily,7)+"</p>"+
 (lang=="en"?"<p style='color:#7b2d8b'><b>👑 Paid members get detailed analysis, unlimited until 31 Dec 2027, plus money loss index, wealth direction, good and avoid today.</b></p>":"<p style='color:#7b2d8b'><b>👑 付費會員可以得到詳細分析，去到2027年12月31日無限次，仲有今日破財指數、財位、宜忌。</b></p>")+tomorrowHtml(seed);
 }else{
-daily.innerHTML="<h3>🏮 "+t.dailyTitle+(lang=="en"?" (Free)":"（免費版）")+" 🧧</h3>"+
+daily.innerHTML="<h3>🏮 "+t.dailyTitle+(lang=="en"?" (Free Version)":"（免費版）")+" 🧧</h3>"+
 "<p>⭐ <b>"+t.r[10]+(lang=="en"?": ":"：")+score+" "+t.r[1]+"</b></p>"+
 "<p>💡 <b>"+t.r[13]+(lang=="en"?": ":"：")+"</b>"+pick(t.daily,7)+"</p>"+
 (lang=="en"?"<p style='color:#7b2d8b'><b>🔒 Register as member 5/day to see more, paid members get detailed analysis, unlimited until 31 Dec 2027.</b></p>":"<p style='color:#7b2d8b'><b>🔒 登記會員一日5次睇多啲，付費會員可以得到詳細分析，去到2027年12月31日無限次。</b></p>")+tomorrowHtml(seed);
@@ -1057,33 +1057,37 @@ function pick(a,n){return a[(seed+n*37)%a.length];}
 let score=75+(seed%25);
 let luckyNum=(seed%49)+1;
 let luckyColor=pick(t.colors,5);
-let colon=lang=="en"?": ":"：";
+let c=lang=="en"?": ":"：";
 if(window.isPaid){
-result.innerHTML="<p>⭐ <b>"+t.r[0]+(lang=="en"?" (Paid)":"（付費版）")+colon+score+" "+t.r[1]+"</b></p>"+
-"<p>💰 <b>"+t.r[2]+colon+"</b>"+pick(t.wealth,1)+"</p><p>💼 <b>"+t.r[3]+colon+"</b>"+pick(t.career,2)+"</p>"+
-"<p>❤️ <b>"+t.r[4]+colon+"</b>"+pick(t.love,3)+"</p><p>🏥 <b>"+t.r[5]+colon+"</b>"+pick(t.health,4)+"</p>"+
-"<p>🍀 <b>"+t.r[6]+colon+"</b>"+luckyNum+"　<b>"+t.r[7]+colon+"</b>"+luckyColor+"</p>"+
-"<p>📅 <b>"+t.r[8]+colon+"</b>"+(lang=="en"?["January","February","March","April","May","June","July","August","September","October","November","December"][seed%12]:((seed%12)+1)+t.r[9])+"</p>";
+result.innerHTML="<p>⭐ <b>"+t.r[0]+(lang=="en"?" (Paid Version)":"（付費版）")+c+score+" "+t.r[1]+"</b></p>"+
+"<p>💰 <b>"+t.r[2]+c+"</b>"+pick(t.wealth,1)+"</p><p>💼 <b>"+t.r[3]+c+"</b>"+pick(t.career,2)+"</p>"+
+"<p>❤️ <b>"+t.r[4]+c+"</b>"+pick(t.love,3)+"</p><p>🏥 <b>"+t.r[5]+c+"</b>"+pick(t.health,4)+"</p>"+
+"<p>🍀 <b>"+t.r[6]+c+"</b>"+luckyNum+"　<b>"+t.r[7]+c+"</b>"+luckyColor+"</p>"+
+"<p>📅 <b>"+t.r[8]+c+"</b>"+((seed%12)+1)+(lang=="en"?"":t.r[9])+"</p>";
 }else if(window.fbUser){
-result.innerHTML="<p>⭐ <b>"+t.r[0]+(lang=="en"?" (Member)":"（會員版）")+colon+score+" "+t.r[1]+"</b></p>"+
-"<p>💰 <b>"+t.r[2]+colon+"</b>"+pick(t.wealth,1)+"</p><p>💼 <b>"+t.r[3]+colon+"</b>"+pick(t.career,2)+"</p>"+
-"<p>❤️ <b>"+t.r[4]+colon+"</b>"+pick(t.love,3)+"</p>"+
+result.innerHTML="<p>⭐ <b>"+t.r[0]+(lang=="en"?" (Member Version)":"（會員版）")+c+score+" "+t.r[1]+"</b></p>"+
+"<p>💰 <b>"+t.r[2]+c+"</b>"+pick(t.wealth,1)+"</p><p>💼 <b>"+t.r[3]+c+"</b>"+pick(t.career,2)+"</p>"+
+"<p>❤️ <b>"+t.r[4]+c+"</b>"+pick(t.love,3)+"</p>"+
 (lang=="en"?"<p style='color:#7b2d8b'><b>👑 Paid members get detailed analysis, unlimited until 31 Dec 2027, plus health, lucky number and colour, luckiest month and monthly detailed fortune.</b></p>":"<p style='color:#7b2d8b'><b>👑 付費會員可以得到詳細分析，去到2027年12月31日無限次，仲有健康、幸運數字顏色、最旺月份同每個月最詳細。</b></p>");
 }else{
-result.innerHTML="<p>⭐ <b>"+t.r[0]+(lang=="en"?" (Free)":"（免費版）")+colon+score+" "+t.r[1]+"</b></p>"+
-"<p>💰 <b>"+t.r[2]+colon+"</b>"+pick(t.wealth,1)+"</p>"+
+result.innerHTML="<p>⭐ <b>"+t.r[0]+(lang=="en"?" (Free Version)":"（免費版）")+c+score+" "+t.r[1]+"</b></p>"+
+"<p>💰 <b>"+t.r[2]+c+"</b>"+pick(t.wealth,1)+"</p>"+
 (lang=="en"?"<p style='color:#7b2d8b'><b>🔒 Free member registration 5/day to see more, paid members get detailed analysis, unlimited until 31 Dec 2027.</b></p>":"<p style='color:#7b2d8b'><b>🔒 免費登記會員一日5次睇多啲，付費會員可以得到詳細分析，去到2027年12月31日無限次。</b></p>");
 }
-result.innerHTML+=lang=="en"?"<button class='shareCardBtn' onclick='share()'>📤 Share My Fortune Card<span class='btnHint'>Score, lucky number, lucky colour</span></button>":"<button class='shareCardBtn' onclick='share()'>📤 分享我嘅運程卡<span class='btnHint'>有分數、幸運數字、幸運顏色</span></button>";
+result.innerHTML+=lang=="en"?"<button class='shareCardBtn' onclick='share()'>📤 Share My Fortune Card<span class='btnHint'>With score, lucky number, lucky colour</span></button>":"<button class='shareCardBtn' onclick='share()'>📤 分享我嘅運程卡<span class='btnHint'>有分數、幸運數字、幸運顏色</span></button>";
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
 let now=new Date();
-shareText=lang=="en"?"🧧 Free Fortune 2027\n📅 "+now.getDate()+"/"+(now.getMonth()+1)+"/"+now.getFullYear()+"\n⭐ My fortune "+score+" points\n🍀 Lucky Number: "+luckyNum+"\n🎨 Lucky Colour: "+luckyColor+"\n"+todayQuote.textContent+"\n🕛 Resets at 24:00 nightly, play again after 24:00\n🎁 Members log in 7 days in a row for Lucky Draw, prize guaranteed, Paid Premium Grand Prize 1 extra email Paid for 1 month\nCheck your free fortune: https://ryanauyanho.github.io/good-luck/?v=63":"🧧2027全新免費運程\n📅 "+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日\n⭐ 我運程"+score+"分\n🍀 幸運數字："+luckyNum+"\n🎨 幸運顏色："+luckyColor+"\n"+todayQuote.textContent+"\n🕛 每晚24:00全部自動更新，過咗24:00又可以再玩\n🎁 會員連續登入7日抽獎，包有獎，付費會員高級版頭獎多一個電郵付費1個月\n免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=63";
+if(lang=="en"){
+shareText="🧧 Fortune 2027\n📅 "+now.getDate()+"/"+(now.getMonth()+1)+"/"+now.getFullYear()+"\n⭐ My fortune "+score+" points\n🍀 Lucky Number: "+luckyNum+"\n🎨 Lucky Colour: "+luckyColor+"\n"+todayQuote.textContent+"\n🕛 Resets at 24:00 nightly, play again after 24:00\n🎁 Members log in 7 days in a row for Lucky Draw, prize guaranteed\nFree fortune: https://ryanauyanho.github.io/good-luck/?v=64";
+}else{
+shareText="🧧 2027免費運程\n📅 "+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日\n⭐ 我運程"+score+"分\n🍀 幸運數字："+luckyNum+"\n🎨 幸運顏色："+luckyColor+"\n"+todayQuote.textContent+"\n🕛 每晚24:00全部自動更新，過咗24:00又可以再玩\n🎁 會員連續登入7日抽獎，包有獎，付費會員高級版頭獎多一個電郵付費1個月\n免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=64";
+}
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:lang=="en"?"Free Fortune 2027":"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=63"});}
+if(navigator.share){navigator.share({title:lang=="en"?"Fortune 2027":"2027免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=64"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 setLang("zh");
@@ -1149,7 +1153,7 @@ let u=auth.currentUser;
 if(!u)return;
 try{
 let snap=await getDoc(doc(db,"giftCodes",code));
-if(!snap.exists()){alert(lang=="en"?"Winning code incorrect, please check":"中獎號碼唔啱，檢查下");return;}
+if(!snap.exists()){alert(lang=="en"?"Winning code is wrong, please check":"中獎號碼唔啱，檢查下");return;}
 let data=snap.data();
 if(data.used){alert(lang=="en"?"This winning code has already been redeemed":"呢個中獎號碼已經兌換咗");return;}
 let until=new Date();
@@ -1169,12 +1173,12 @@ alert(lang=="en"?"✅ Prize redeemed, Paid Membership until "+untilKey:"✅ 獎�
 $("fbRegister").onclick=async()=>{
 busy(true);msg(lang=="en"?"⏳ Registering, please wait…":"⏳ 登記緊，請等一陣…");
 try{await createUserWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);msg(lang=="en"?"✅ Registration successful":"✅ 登記成功");}
-catch(e){msg(e.code=="auth/email-already-in-use"?(lang=="en"?"This email is registered, tap Registered, Log In":"呢個電郵登記咗，撳「已登記，登入」"):(lang=="en"?"Cannot register, password at least 6 characters":"登記唔到，密碼要最少6個字"));}
+catch(e){msg(e.code=="auth/email-already-in-use"?(lang=="en"?"This email is registered, tap Registered, Log In":"呢個電郵登記咗，撳「已登記，登入」"):(lang=="en"?"Cannot register, password must be at least 6 characters":"登記唔到，密碼要最少6個字"));}
 busy(false);
 };
 $("fbLogin").onclick=async()=>{
 busy(true);msg(lang=="en"?"⏳ Logging in, please wait…":"⏳ 登入緊，請等一陣…");
-try{await signInWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);msg(lang=="en"?"✅ Login successful":"✅ 登入成功");}
+try{await signInWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);msg(lang=="en"?"✅ Log in successful":"✅ 登入成功");}
 catch(e){msg(lang=="en"?"Cannot log in, check email and password, or tap Forgot Password":"登入唔到，檢查電郵同密碼，或者撳忘記密碼");}
 busy(false);
 };
@@ -1182,8 +1186,8 @@ $("fbForgot").onclick=async()=>{
 let email=$("fbEmail").value.trim();
 if(!email){msg(lang=="en"?"Enter your registered email first, then tap Forgot Password":"先入你登記嘅電郵，再撳忘記密碼");$("fbEmail").focus();return;}
 busy(true);msg(lang=="en"?"⏳ Sending password reset email, please wait…":"⏳ 寄緊重設密碼電郵，請等一陣…");
-try{await sendPasswordResetEmail(auth,email);msg(lang=="en"?"✅ Sent, check your email and spam folder to reset password":"✅ 已經寄出，去你電郵撳連結重設密碼，記得睇埋垃圾郵件");}
-catch(e){msg(e.code=="auth/invalid-email"?(lang=="en"?"Email format incorrect, please check":"電郵格式唔啱，檢查下"):(lang=="en"?"Cannot send, check if this is your registered email":"寄唔到，檢查電郵係咪登記嗰個"));}
+try{await sendPasswordResetEmail(auth,email);msg(lang=="en"?"✅ Sent, check your email and tap the link to reset password, check spam too":"✅ 已經寄出，去你電郵撳連結重設密碼，記得睇埋垃圾郵件");}
+catch(e){msg(e.code=="auth/invalid-email"?(lang=="en"?"Email format is wrong, please check":"電郵格式唔啱，檢查下"):(lang=="en"?"Cannot send, check if this is your registered email":"寄唔到，檢查電郵係咪登記嗰個"));}
 busy(false);
 };
 onAuthStateChanged(auth,async u=>{
