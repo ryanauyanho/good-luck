@@ -3,11 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2027全新免費運程</title>
-<link rel="icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f9e7.png">
-<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f9e7.png">
+<title>2027免費每日全新運程</title>
+<link rel="icon" href="51646393-03e3-f93e-e4c6-1be272fd7832.jpeg">
+<link rel="apple-touch-icon" href="51646393-03e3-f93e-e4c6-1be272fd7832.jpeg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="2027運程">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#8b0000">
 <meta property="og:title" content="2027全新免費運程 Free Fortune 2027">
 <meta property="og:description" content="入出生年月日，免費睇2027運程同每日運程">
+<meta property="og:image" content="https://ryanauyanho.github.io/good-luck/51646393-03e3-f93e-e4c6-1be272fd7832.jpeg">
 <style>
 body{margin:0;font-family:sans-serif;background:linear-gradient(#8b0000,#b00000);text-align:center;padding:18px;color:#fff}
 button{cursor:pointer;transition:transform .08s,filter .08s,opacity .08s;-webkit-tap-highlight-color:transparent}
@@ -46,6 +51,10 @@ small{color:#ffd9d9}
 #memberBar button.login{background:#7b2d8b}
 .whatsappBtn{display:block;max-width:480px;margin:0 auto 12px;background:#25D366;color:#fff;font-size:19px;font-weight:bold;text-decoration:none;border-radius:14px;padding:14px;box-sizing:border-box;transition:transform .08s,filter .08s;-webkit-tap-highlight-color:transparent}
 .whatsappBtn:active{transform:scale(.96);filter:brightness(1.15)}
+.installBtn{display:block;width:100%;max-width:480px;margin:0 auto 12px;background:linear-gradient(#ffd700,#d9a441);color:#8b0000;font-size:20px;font-weight:bold;border:3px solid #fff;border-radius:14px;padding:14px;box-sizing:border-box}
+#installHelp{display:none;max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border:3px solid #ffd700;border-radius:14px;padding:16px;text-align:left;font-size:17px;line-height:1.9;box-sizing:border-box}
+#installHelp b{color:#c00000}
+#installHelp img{width:96px;height:96px;border-radius:20px;display:block;margin:0 auto 10px}
 #intro{max-width:480px;margin:0 auto;background:#2b0a3d;border:2px solid #ffd700;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.8;color:#fff;box-sizing:border-box}
 #intro b{color:#ffd700}
 #fbBox{display:none;max-width:420px;margin:14px auto;background:#fff;color:#222;border-radius:16px;padding:16px;text-align:center}
@@ -86,6 +95,19 @@ small{color:#ffd9d9}
 <button id="memberBtn" class="login" onclick="memberBtnClick()">登入 / 免費登記</button>
 </div>
 <a class="whatsappBtn" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%95%8F2027%E9%81%8B%E7%A8%8B%EF%BC%8F%E4%BB%98%E6%AC%BE%E5%95%8F%E9%A1%8C" target="_blank">💬 WhatsApp問問題／付款問題<span class="btnHint">撳一下即刻訊息對話，唔使打電話</span></a>
+<button class="installBtn" id="installBtn" onclick="installApp()">📲 加到電話桌面<span class="btnHint">撳一下，以後桌面一撳就入嚟睇運程</span></button>
+<div id="installHelp">
+<img src="51646393-03e3-f93e-e4c6-1be272fd7832.jpeg" alt="2027免費每日全新運程">
+<b>📱 iPhone加到桌面：</b><br>
+1️⃣ 撳瀏覽器下面「分享」掣 ⬆️<br>
+2️⃣ 向下拉，撳「加入主畫面」<br>
+3️⃣ 撳右上角「加入」<br>
+✅ 桌面就會出現上面呢張2027圖示<br><br>
+<b>📱 Android加到桌面：</b><br>
+1️⃣ 撳瀏覽器右上角「⋮」<br>
+2️⃣ 撳「安裝應用程式」或者「加到主畫面」<br>
+3️⃣ 撳「安裝／加入」
+</div>
 <div id="intro">
 🆓 <b>免費版 一日3次：</b>總運程＋財運＋今日運程＋12生肖排行<br>
 📈 <b>會員版 一日5次：</b>免費登記，睇多事業感情＋英文名＋生肖<br>
@@ -168,7 +190,33 @@ b.classList.add("pressed");
 setTimeout(function(){b.classList.remove("pressed");},220);
 if(navigator.vibrate)navigator.vibrate(15);
 },true);
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=44";
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",function(e){
+e.preventDefault();
+deferredInstall=e;
+});
+window.addEventListener("appinstalled",function(){
+installBtn.style.display="none";
+installHelp.style.display="none";
+});
+if(window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone){
+document.addEventListener("DOMContentLoaded",function(){installBtn.style.display="none";});
+}
+async function installApp(){
+if(deferredInstall){
+deferredInstall.prompt();
+let choice=await deferredInstall.userChoice;
+if(choice.outcome=="accepted"){
+installBtn.style.display="none";
+installHelp.style.display="none";
+}
+deferredInstall=null;
+return;
+}
+installHelp.style.display=installHelp.style.display=="block"?"none":"block";
+if(installHelp.style.display=="block")installHelp.scrollIntoView({behavior:"smooth",block:"center"});
+}
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=45";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
@@ -585,11 +633,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=44";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=45";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=44"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=45"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
