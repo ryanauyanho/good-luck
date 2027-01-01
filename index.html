@@ -10,6 +10,10 @@
 <meta property="og:description" content="入出生年月日，免費睇2027運程同每日運程">
 <style>
 body{margin:0;font-family:sans-serif;background:linear-gradient(#8b0000,#b00000);text-align:center;padding:18px;color:#fff}
+button{cursor:pointer;transition:transform .08s,filter .08s,opacity .08s;-webkit-tap-highlight-color:transparent}
+button:active{transform:scale(.96);filter:brightness(1.25)}
+button.pressed{transform:scale(.96);filter:brightness(1.25);opacity:.85}
+button:disabled{opacity:.55}
 h1{color:#ffd700;font-size:32px;margin:14px 0 6px}
 .sub{color:#ffd700;font-weight:bold;margin-bottom:16px}
 .lang button{font-size:17px;font-weight:bold;padding:10px 26px;border-radius:10px;border:2px solid #ffd700;margin:0 4px;background:#fff;color:#c00000}
@@ -44,9 +48,11 @@ small{color:#ffd9d9}
 #fbBox{display:none;max-width:420px;margin:14px auto;background:#fff;color:#222;border-radius:16px;padding:16px;text-align:center}
 #fbBox button{font-size:16px;font-weight:bold;padding:11px 16px;border:none;border-radius:10px;background:#7b2d8b;color:#fff}
 #fbBox button.grey{background:#eee;color:#333}
+#fbBox button.forgot{background:#fff;color:#7b2d8b;border:2px solid #7b2d8b;width:100%;margin-top:10px}
 #payBox{display:none;max-width:460px;margin:14px auto;background:#2b0a3d;color:#fff;border:3px solid #ffd700;border-radius:16px;padding:18px;text-align:center;line-height:1.7}
 #payBox b{color:#ffd700;font-size:20px}
-#payBox a.payLink{display:block;background:#ffd700;color:#7b2d8b;font-size:20px;font-weight:bold;text-decoration:none;border-radius:11px;padding:14px;margin-top:12px}
+#payBox a.payLink{display:block;background:#ffd700;color:#7b2d8b;font-size:20px;font-weight:bold;text-decoration:none;border-radius:11px;padding:14px;margin-top:12px;transition:transform .08s,filter .08s}
+#payBox a.payLink:active{transform:scale(.96);filter:brightness(1.15)}
 .yearRow{border-top:1px solid #f0d9a0;padding:10px 0}
 .monthHead{width:100%;font-size:17px;font-weight:bold;background:#fff6dd;color:#c00000;border:2px solid #d9a441;border-radius:11px;padding:12px;margin-top:8px;text-align:left}
 .monthHead.open{background:#c00000;color:#ffd700}
@@ -112,11 +118,11 @@ small{color:#ffd9d9}
 <div id="yearResult"></div>
 <button class="paidBtn" id="paidBtn" onclick="memberFeature('paid')">👑 2027付費版 HK$18一年無限次<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="partnerArea" style="display:none">
-<label>你嘅中文姓名（付費版計五行用）</label>
+<label>你嘅中文姓名（付費版計五行用，填完自動顯示）</label>
 <input id="chineseName" type="text" placeholder="例如：陳大文">
-<label>電話／車牌號碼（付費版計號碼運程用）</label>
+<label>電話／車牌號碼（付費版計號碼運程用，填完自動顯示）</label>
 <input id="luckyNumber" type="text" placeholder="例如：91234567 或 AB1234">
-<label>另一半／想配對嘅人出生年份（付費版用）</label><select id="partnerYear"></select>
+<label>另一半／想配對嘅人出生年份（填完自動顯示）</label><select id="partnerYear"></select>
 <label>對方出生月份</label><select id="partnerMonth"></select>
 <label>對方出生日子</label><select id="partnerDay"></select>
 </div>
@@ -140,6 +146,7 @@ small{color:#ffd9d9}
 <button id="fbRegister">免費登記</button>
 <button id="fbLogin" class="grey">已登記，登入</button>
 </div>
+<button id="fbForgot" class="forgot">🔑 忘記密碼？撳呢度寄重設電郵</button>
 <div id="fbMsg" style="font-size:14px;margin-top:10px;color:#c00000;font-weight:bold"></div>
 </div>
 <small id="note">只供娛樂參考，祝你2027年身體健康，財源廣進！</small>
@@ -148,7 +155,14 @@ small{color:#ffd9d9}
 <p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
 <img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=40";
+document.addEventListener("click",function(e){
+let b=e.target.closest("button");
+if(!b)return;
+b.classList.add("pressed");
+setTimeout(function(){b.classList.remove("pressed");},220);
+if(navigator.vibrate)navigator.vibrate(15);
+},true);
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=42";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
@@ -231,10 +245,18 @@ let oldPartner=localStorage.getItem("partnerBirthday");
 if(oldPartner){let p=oldPartner.split("-");partnerYear.value=p[0];partnerMonth.value=p[1];partnerDay.value=p[2];}
 chineseName.value=localStorage.getItem("chineseName")||"";
 luckyNumber.value=localStorage.getItem("luckyNumber")||"";
-function savePartner(){localStorage.setItem("partnerBirthday",partnerYear.value+"-"+partnerMonth.value+"-"+partnerDay.value);}
+let autoPaidTimer=null;
+function autoOpenPaid(){
+if(!window.isPaid)return;
+clearTimeout(autoPaidTimer);
+autoPaidTimer=setTimeout(function(){
+closeAll();openSection="paid";premium();
+},800);
+}
+function savePartner(){localStorage.setItem("partnerBirthday",partnerYear.value+"-"+partnerMonth.value+"-"+partnerDay.value);autoOpenPaid();}
 partnerYear.onchange=savePartner;partnerMonth.onchange=savePartner;partnerDay.onchange=savePartner;
-chineseName.onchange=function(){localStorage.setItem("chineseName",chineseName.value.trim());if(openSection=="paid")premium();};
-luckyNumber.onchange=function(){localStorage.setItem("luckyNumber",luckyNumber.value.trim());if(openSection=="paid")premium();};
+chineseName.onchange=function(){localStorage.setItem("chineseName",chineseName.value.trim());autoOpenPaid();};
+luckyNumber.onchange=function(){localStorage.setItem("luckyNumber",luckyNumber.value.trim());autoOpenPaid();};
 function runTimeline(done){
 timeline.style.display="block";timeline.scrollIntoView({behavior:"smooth",block:"center"});
 let p=0;step1.className="on";step2.className="";step3.className="";
@@ -430,7 +452,8 @@ html+="<p>📱 <b>你個號碼："+raw+"</b></p>"+
 return html;
 }
 function premium(){
-saveBirthday();savePartner();
+saveBirthday();
+localStorage.setItem("partnerBirthday",partnerYear.value+"-"+partnerMonth.value+"-"+partnerDay.value);
 let seed=+year.value*10000+ +month.value*100+ +day.value;
 const tips=["財運旺，適合儲錢同小投資","事業有機會，夠膽表現自己","人緣好，適合見朋友傾合作","小心使錢，唔好衝動買嘢","貴人運強，有事開口問人幫","感情升溫，多陪屋企人同另一半","工作忙啲，注意休息","偏財有驚喜，小注怡情","適合學新嘢同搞網上嘢","小心口舌是非，講嘢留三分","健康要留意，瞓多啲做運動","收成月，之前努力有回報"];
 const wealthM=["正財穩定，人工同生意收入唔錯，適合儲錢，唔好借錢俾人","偏財運旺，有意外之財，小注怡情，贏咗收手","使錢多嘅月份，買嘢前諗清楚，唔好衝動消費","貴人帶財，合作同介紹生意最有利","財運先慢後快，月底明顯好轉","適合小投資同買平嘢，唔好貪心大注"];
@@ -556,18 +579,18 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=40";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=42";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=40"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=42"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 const app=initializeApp({
 apiKey:"AIzaSyBavXssqqq4P4mFZ6S25SNAea5YXg_gII0",
@@ -580,14 +603,33 @@ appId:"1:666767167290:web:a40146822a498240424a03"
 const auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
 const msg=t=>$("fbMsg").innerText=t;
+function busy(on){
+$("fbRegister").disabled=on;$("fbLogin").disabled=on;$("fbForgot").disabled=on;
+}
 window.fbLogout=()=>signOut(auth);
 $("fbRegister").onclick=async()=>{
-try{await createUserWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);}
+busy(true);msg("⏳ 登記緊，請等一陣…");
+try{await createUserWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);msg("✅ 登記成功");}
 catch(e){msg(e.code=="auth/email-already-in-use"?"呢個電郵登記咗，撳「已登記，登入」":"登記唔到，密碼要最少6個字");}
+busy(false);
 };
 $("fbLogin").onclick=async()=>{
-try{await signInWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);}
-catch(e){msg("登入唔到，檢查電郵同密碼");}
+busy(true);msg("⏳ 登入緊，請等一陣…");
+try{await signInWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);msg("✅ 登入成功");}
+catch(e){msg("登入唔到，檢查電郵同密碼，或者撳忘記密碼");}
+busy(false);
+};
+$("fbForgot").onclick=async()=>{
+let email=$("fbEmail").value.trim();
+if(!email){msg("先入你登記嘅電郵，再撳忘記密碼");$("fbEmail").focus();return;}
+busy(true);msg("⏳ 寄緊重設密碼電郵，請等一陣…");
+try{
+await sendPasswordResetEmail(auth,email);
+msg("✅ 已經寄出，去你電郵撳連結重設密碼，記得睇埋垃圾郵件");
+}catch(e){
+msg(e.code=="auth/invalid-email"?"電郵格式唔啱，檢查下":"寄唔到，檢查電郵係咪登記嗰個");
+}
+busy(false);
 };
 onAuthStateChanged(auth,async u=>{
 window.fbUser=u;window.isPaid=false;window.paidUntil="";
