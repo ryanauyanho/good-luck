@@ -2063,7 +2063,7 @@ function toggleMusic(){
 @keyframes wiggle{from{transform:rotate(-4deg);}to{transform:rotate(4deg);}}
 </style>
 <script>
-(function(){
+(function(){ l
   var b=document.getElementById('musicBtn');
   var msgs=['🎵 我係音樂<br>撳我啦！','👆 撳我啦<br>撳我啦','😎 有歌聽㗎<br>試下啦','🎤 唔撳<br>走㗎啦'];
   var i=0, playing=false;
@@ -2075,6 +2075,40 @@ function toggleMusic(){
     playing=!playing;
     b.innerHTML=playing?'⏸️ 播緊啦<br>正！':'🎵 我係音樂<br>撳我啦！';
   });
+})();
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<div id="luckyBag" style="position:fixed;z-index:9998;font-size:54px;cursor:pointer;filter:drop-shadow(0 0 8px gold);">🧧</div>
+<div id="faiChun" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65);">
+  <div id="faiInner" style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:160px;min-height:460px;background:linear-gradient(180deg,#e60000,#8b0000);color:#ffd700;border:6px double #ffd700;border-top:none;outline:3px solid #b8860b;box-shadow:0 0 40px gold,inset 0 0 30px rgba(255,215,0,.5);writing-mode:vertical-rl;font-family:'Ma Shan Zheng',serif;font-size:58px;letter-spacing:14px;display:flex;align-items:center;justify-content:center;padding:35px 10px;text-shadow:2px 2px 4px #000;"></div>
+</div>
+<style>
+@keyframes dropDown{from{margin-top:-550px;}to{margin-top:0;}}
+#faiInner{animation:dropDown .7s ease-out;}
+</style>
+<script>
+(function(){
+  var bag=document.getElementById('luckyBag');
+  var box=document.getElementById('faiChun');
+  var inner=document.getElementById('faiInner');
+  var words=['心想事成','身體健康','好運常來','財源廣進','笑口常開','萬事如意','福星高照','平安喜樂'];
+  var last=+localStorage.getItem('bagTime')||0;
+  if(Date.now()-last<3*60*60*1000){ bag.style.display='none'; return; }
+  var x=50,y=200,dx=1.6,dy=1.2;
+  setInterval(function(){
+    x+=dx; y+=dy;
+    if(x<5||x>window.innerWidth-70) dx=-dx;
+    if(y<5||y>window.innerHeight-80) dy=-dy;
+    bag.style.left=x+'px'; bag.style.top=y+'px';
+  },30);
+  bag.onclick=function(){
+    localStorage.setItem('bagTime',Date.now());
+    bag.style.display='none';
+    inner.textContent=words[Math.floor(Math.random()*words.length)];
+    box.style.display='block';
+    setTimeout(function(){ box.style.display='none'; },9000);
+  };
+  box.onclick=function(){ box.style.display='none'; };
 })();
 </script>
 </body>
