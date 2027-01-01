@@ -28,6 +28,7 @@ select:disabled,input:disabled{background:#ddd;color:#888}
 .nameBtn{width:100%;font-size:19px;font-weight:bold;background:#7b2d8b;color:#fff;border:none;border-radius:11px;padding:14px;margin-top:10px}
 .yearBtn{width:100%;font-size:19px;font-weight:bold;background:#d9a441;color:#fff;border:none;border-radius:11px;padding:14px;margin-top:10px}
 .paidBtn{width:100%;font-size:19px;font-weight:bold;background:#2b0a3d;color:#ffd700;border:2px solid #ffd700;border-radius:11px;padding:14px;margin-top:10px}
+.paidInputBtn{width:100%;font-size:21px;font-weight:bold;background:#c00000;color:#ffd700;border:3px solid #d9a441;border-radius:11px;padding:15px;margin-top:6px}
 .btnHint{display:block;font-size:13px;font-weight:normal;opacity:.85;margin-top:3px}
 .clear{width:100%;font-size:17px;background:#7a7a7a;color:#fff;border:none;border-radius:11px;padding:13px;margin-top:10px}
 .shareBlue{width:100%;font-size:19px;font-weight:bold;background:#1677c8;color:#fff;border:none;border-radius:11px;padding:14px;margin-top:10px}
@@ -118,13 +119,14 @@ small{color:#ffd9d9}
 <div id="yearResult"></div>
 <button class="paidBtn" id="paidBtn" onclick="memberFeature('paid')">👑 2027付費版 HK$18一年無限次<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="partnerArea" style="display:none">
-<label>你嘅中文姓名（付費版計五行用，填完自動顯示）</label>
+<label>你嘅中文姓名（付費版計五行用）</label>
 <input id="chineseName" type="text" placeholder="例如：陳大文">
-<label>電話／車牌號碼（付費版計號碼運程用，填完自動顯示）</label>
+<label>電話／車牌號碼（付費版計號碼運程用）</label>
 <input id="luckyNumber" type="text" placeholder="例如：91234567 或 AB1234">
-<label>另一半／想配對嘅人出生年份（填完自動顯示）</label><select id="partnerYear"></select>
+<label>另一半／想配對嘅人出生年份（付費版用）</label><select id="partnerYear"></select>
 <label>對方出生月份</label><select id="partnerMonth"></select>
 <label>對方出生日子</label><select id="partnerDay"></select>
+<button class="paidInputBtn" id="paidInputBtn" onclick="submitPaid()">✅ 輸入<span class="btnHint">填晒上面，撳呢度先顯示付費版結果</span></button>
 </div>
 <div id="paidResult"></div>
 <button class="clear" id="clearBtn" onclick="clearSaved()">清除記住嘅生日</button>
@@ -162,7 +164,7 @@ b.classList.add("pressed");
 setTimeout(function(){b.classList.remove("pressed");},220);
 if(navigator.vibrate)navigator.vibrate(15);
 },true);
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=42";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=43";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
@@ -245,18 +247,18 @@ let oldPartner=localStorage.getItem("partnerBirthday");
 if(oldPartner){let p=oldPartner.split("-");partnerYear.value=p[0];partnerMonth.value=p[1];partnerDay.value=p[2];}
 chineseName.value=localStorage.getItem("chineseName")||"";
 luckyNumber.value=localStorage.getItem("luckyNumber")||"";
-let autoPaidTimer=null;
-function autoOpenPaid(){
-if(!window.isPaid)return;
-clearTimeout(autoPaidTimer);
-autoPaidTimer=setTimeout(function(){
-closeAll();openSection="paid";premium();
-},800);
-}
-function savePartner(){localStorage.setItem("partnerBirthday",partnerYear.value+"-"+partnerMonth.value+"-"+partnerDay.value);autoOpenPaid();}
+function savePartner(){localStorage.setItem("partnerBirthday",partnerYear.value+"-"+partnerMonth.value+"-"+partnerDay.value);}
 partnerYear.onchange=savePartner;partnerMonth.onchange=savePartner;partnerDay.onchange=savePartner;
-chineseName.onchange=function(){localStorage.setItem("chineseName",chineseName.value.trim());autoOpenPaid();};
-luckyNumber.onchange=function(){localStorage.setItem("luckyNumber",luckyNumber.value.trim());autoOpenPaid();};
+chineseName.onchange=function(){localStorage.setItem("chineseName",chineseName.value.trim());};
+luckyNumber.onchange=function(){localStorage.setItem("luckyNumber",luckyNumber.value.trim());};
+function submitPaid(){
+if(!window.isPaid)return;
+localStorage.setItem("chineseName",chineseName.value.trim());
+localStorage.setItem("luckyNumber",luckyNumber.value.trim());
+savePartner();
+closeAll();openSection="paid";
+runTimeline(function(){premium();});
+}
 function runTimeline(done){
 timeline.style.display="block";timeline.scrollIntoView({behavior:"smooth",block:"center"});
 let p=0;step1.className="on";step2.className="";step3.className="";
@@ -409,7 +411,7 @@ let score=Math.min(98,68+match*12+((seed+name.length*7)%12));
 html+="<p>✍️ <b>你個名："+name+"</b><br>"+detail.join("　")+"</p>";
 html+="<p>⭐ <b>姓名五行分數："+score+"分</b><br>"+(match>0?"個名有補到你最弱嘅"+ELE[weak]+"，幾夾你，唔使改都得。":"個名未補到你最弱嘅"+ELE[weak]+"，可以考慮加個屬"+ELE[weak]+"嘅字，或者用下面建議名做花名／英文名以外嘅稱呼。")+"</p>";
 }else{
-html+="<p>✍️ <b>未入中文姓名</b>，喺上面格仔入你個名，就會即刻計俾你睇。</p>";
+html+="<p>✍️ <b>未入中文姓名</b>，喺上面格仔入你個名，再撳輸入掣。</p>";
 }
 const SUGGEST={
 0:[["嘉銘","嘉獎＋銘記，屬金，利財運"],["錦鋒","錦繡＋鋒芒，屬金，有決斷力"],["鈺玲","鈺係寶玉，屬金，貴氣"]],
@@ -431,7 +433,7 @@ function numberHtml(seed){
 let raw=luckyNumber.value.trim().toUpperCase();
 let html="<div class='yearRow'><h3>📱 電話／車牌號碼運程</h3>";
 if(!raw){
-return html+"<p>📱 <b>未入號碼</b>，喺上面格仔入電話或者車牌號碼，就會即刻計俾你睇。</p></div>";
+return html+"<p>📱 <b>未入號碼</b>，喺上面格仔入電話或者車牌號碼，再撳輸入掣。</p></div>";
 }
 let digits=raw.replace(/[^0-9]/g,""),sum=0,good=0,bad=0;
 for(let i=0;i<raw.length;i++){
@@ -579,11 +581,11 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b>
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=42";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=43";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=42"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=43"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
