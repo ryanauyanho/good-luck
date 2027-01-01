@@ -2168,5 +2168,41 @@ setTimeout(function(){b.style.display='none';},100);
 });}
 })();
 </script>
+  <style>
+#luckyBag{
+width:135px !important;height:auto !important;background:transparent !important;
+border:none !important;box-shadow:none !important;border-radius:0 !important;
+right:15px !important;animation:bagSwing .6s infinite alternate !important;
+}
+@keyframes bagSwing{from{transform:translateX(-12px) rotate(-6deg);}to{transform:translateX(12px) rotate(6deg);}}
+#faiInner{
+width:275px !important;font-size:108px !important;min-height:610px !important;
+letter-spacing:18px !important;line-height:1.15 !important;padding:30px 48px !important;
+font-family:"DFKai-SB","KaiTi","STKaiti","BiauKai",serif !important;font-weight:900 !important;
+background:
+radial-gradient(circle,rgba(255,182,193,.9) 0 5px,transparent 6px) 0 0/42px 42px,
+radial-gradient(circle,rgba(255,215,0,.9) 0 4px,transparent 5px) 21px 21px/42px 42px,
+repeating-linear-gradient(45deg,rgba(255,215,0,.18) 0 5px,transparent 5px 18px),
+linear-gradient(180deg,#d90000,#7a0000) !important;
+}
+#faiInner::before,#faiInner::after{font-size:30px !important;line-height:1.45 !important;}
+</style>
+<script>
+(function(){
+var b=document.getElementById('luckyBag');
+if(!b)return;
+b.innerHTML='<div style="font-size:92px;line-height:1;filter:drop-shadow(0 0 12px gold)">🧧</div><div style="font-size:20px;font-weight:900;color:#ffe680;text-shadow:0 0 6px red">✨福袋大獎✨</div>';
+document.addEventListener('click',function(e){
+if(e.target.closest('#luckyBag')){
+localStorage.setItem('bagTime',Date.now());
+b.dataset.gone='1';
+b.style.setProperty('display','none','important');
+}
+},true);
+setInterval(function(){
+if(b.dataset.gone) b.style.setProperty('display','none','important');
+},300);
+})();
+</script>
 </body>
 </html>
