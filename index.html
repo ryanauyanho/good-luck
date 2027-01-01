@@ -338,14 +338,14 @@ deferredInstall=null;return;
 }
 if(installHelp.style.display=="block"){
 installHelp.style.display="none";
-installBtn.innerHTML=lang=="en"?"📲 Add to Home Screen ▼<span class='btnHint'>Tap to open / tap again to close</span>":"📲 加到電話桌面 ▼<span class='btnHint'>撳下打開／再撳關閉</span>";
+installBtn.innerHTML=lang=="en"?"📲 Add to Home ▼<span class='btnHint'>Tap open / close</span>":"📲 加到電話桌面 ▼<span class='btnHint'>撳下打開／再撳關閉</span>";
 }else{
 installHelp.style.display="block";
-installBtn.innerHTML=lang=="en"?"📲 Hide Guide ▲<span class='btnHint'>Tap to open / tap again to close</span>":"📲 收起教學 ▲<span class='btnHint'>撳下打開／再撳關閉</span>";
+installBtn.innerHTML=lang=="en"?"📲 Hide Guide ▲<span class='btnHint'>Tap open / close</span>":"📲 收起教學 ▲<span class='btnHint'>撳下打開／再撳關閉</span>";
 installHelp.scrollIntoView({behavior:"smooth",block:"center"});
 }
 }
-let shareText="🧧2027免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=66";
+let shareText="🧧2027免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=67";
 let openSection="";
 function hint(){return lang=="en"?"<span class='btnHint'>Tap to open / tap again to close</span>":"<span class='btnHint'>撳下打開／再撳關閉</span>";}
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
@@ -1063,7 +1063,7 @@ let c=lang=="en"?": ":"：";
 if(window.isPaid){
 result.innerHTML="<p>⭐ <b>"+t.r[0]+(lang=="en"?" (Paid)":"（付費版）")+c+score+" "+t.r[1]+"</b></p>"+
 "<p>💰 <b>"+t.r[2]+c+"</b>"+pick(t.wealth,1)+"</p><p>💼 <b>"+t.r[3]+c+"</b>"+pick(t.career,2)+"</p>"+
-"<p>❤️ <b>"+t.r[4]+c+"</b>"+pick(t.love,3)+"</p><p>pick(t.health,4)+"</p>"+
+"<p>❤️ <b>"+t.r[4]+c+"</b>"+pick(t.love,3)+"</p><p>🏥 <b"+t.r[5]+c+"</b>"+pick(t.health,4)+"</p>"+
 "<p>🍀 <b>"+t.r[6]+c+"</b>"+luckyNum+"　<b>"+t.r[7]+c+"</b>"+luckyColor+"</p>"+
 "<p>📅 <b>"+t.r[8]+c+"</b>"+((seed%12)+1)+(lang=="en"?"":t.r[9])+"</p>";
 }else if(window.fbUser){
@@ -1082,14 +1082,14 @@ moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
 let now=new Date();
 if(lang=="en"){
-shareText="🧧 Free Fortune 2027\n📅 "+now.getDate()+"/"+(now.getMonth()+1)+"/"+now.getFullYear()+"\n⭐ My fortune "+score+" points\n🍀 Lucky Number: "+luckyNum+"\n🎨 Lucky Colour: "+luckyColor+"\n"+todayQuote.textContent+"\n🕛 Reset 24:00 nightly\n🎁 7-day Draw, prize guaranteed\nFree: https://ryanauyanho.github.io/good-luck/?v=66";
+shareText="🧧 Free Fortune 2027\n📅 "+now.getDate()+"/"+(now.getMonth()+1)+"/"+now.getFullYear()+"\n⭐ My fortune "+score+" points\n🍀 Lucky Number: "+luckyNum+"\n🎨 Lucky Colour: "+luckyColor+"\n"+todayQuote.textContent+"\n🕛 Reset 24:00 nightly\n🎁 7-day Draw, prize guaranteed\nFree: https://ryanauyanho.github.io/good-luck/?v=67";
 }else{
-shareText="🧧 2027免費運程\n📅 "+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日\n⭐ 我運程"+score+"分\n🍀 幸運數字："+luckyNum+"\n🎨 幸運顏色："+luckyColor+"\n"+todayQuote.textContent+"\n🕛 每晚24:00全部自動更新，過咗24:00又可以再玩\n🎁 會員連續登入7日抽獎，包有獎，付費會員高級版頭獎多一個電郵付費1個月\n免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=66";
+shareText="🧧 2027免費運程\n📅 "+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日\n⭐ 我運程"+score+"分\n🍀 幸運數字："+luckyNum+"\n🎨 幸運顏色："+luckyColor+"\n"+todayQuote.textContent+"\n🕛 每晚24:00全部自動更新，過咗24:00又可以再玩\n🎁 會員連續登入7日抽獎，包有獎，付費會員高級版頭獎多一個電郵付費1個月\n免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=67";
 }
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:lang=="en"?"Free Fortune 2027":"2027免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=66"});}
+if(navigator.share){navigator.share({title:lang=="en"?"Free Fortune 2027":"2027免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=67"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 setLang("zh");
