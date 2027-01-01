@@ -2032,5 +2032,15 @@ updateMemberUI();
 }
 });
 </script>
+  <audio id="bgm" src="music.mp3" loop></audio>
+<button id="musicBtn" onclick="toggleMusic()" style="position:fixed;top:12px;right:12px;z-index:9999;padding:10px 14px;border-radius:999px;border:none;background:#c0392b;color:#fff;font-size:16px;">🎵 音樂</button>
+<script>
+function toggleMusic(){
+  var a=document.getElementById('bgm');
+  var b=document.getElementById('musicBtn');
+  if(a.paused){a.play();b.textContent='🔇 停音樂';}
+  else{a.pause();b.textContent='🎵 音樂';}
+}
+</script>
 </body>
 </html>
