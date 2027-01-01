@@ -15,20 +15,19 @@
 <style>
 body{margin:0;font-family:sans-serif;background:linear-gradient(#6b0000,#a80000 45%,#7a0000);text-align:center;padding:18px;color:#fff}
 .lantern{position:fixed;top:0;font-size:52px;z-index:5;pointer-events:none;animation:sway 3s ease-in-out infinite alternate;transform-origin:top center}
-.lantern.left{left:2px}
-.lantern.right{right:2px;animation-delay:1s}
+.lantern.left{left:2px}.lantern.right{right:2px;animation-delay:1s}
 @keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 button{cursor:pointer;transition:transform .08s,filter .08s;-webkit-tap-highlight-color:transparent}
-button:active{transform:scale(.94);filter:brightness(1.35)}
-button.pressed{transform:scale(.94);filter:brightness(1.35);opacity:.85}
+button:active,button.pressed{transform:scale(.94);filter:brightness(1.35)}
 button:disabled{opacity:.55}
 h1{color:#ffd700;font-size:26px;white-space:nowrap;margin:14px 0 6px;text-shadow:0 0 12px rgba(255,215,0,.95),0 3px 0 #7a0000}
 .sub{color:#ffd700;font-weight:bold;margin-bottom:10px}
-.topPaid{max-width:480px;margin:0 auto 10px;background:linear-gradient(#ffe680,#ffd700,#d9a441);color:#8b0000;border:3px solid #fff2b3;border-radius:16px;padding:12px 10px;font-size:19px;font-weight:bold;line-height:1.5;box-sizing:border-box}
+.topPaid,.todayBar,.midnightBar,#memberBar,#streakBox,#intro{max-width:480px;margin:0 auto 12px;box-sizing:border-box}
+.topPaid{background:linear-gradient(#ffe680,#ffd700,#d9a441);color:#8b0000;border:3px solid #fff2b3;border-radius:16px;padding:12px 10px;font-size:19px;font-weight:bold;line-height:1.5}
 .topPaid small{display:block;color:#7b2d8b;font-size:14px}
-.todayBar{max-width:480px;margin:0 auto 6px;background:#fff;color:#c00000;border:3px solid #ffd700;border-radius:14px;padding:10px;font-size:17px;font-weight:bold;box-sizing:border-box}
+.todayBar{background:#fff;color:#c00000;border:3px solid #ffd700;border-radius:14px;padding:10px;font-size:17px;font-weight:bold}
 .todayQuote{max-width:480px;margin:0 auto 8px;color:#ffd700;font-size:16px;font-weight:bold;line-height:1.6}
-.midnightBar{max-width:480px;margin:0 auto 14px;background:linear-gradient(#3d0a5c,#2b0a3d);color:#ffd700;border:3px solid #ffd700;border-radius:14px;padding:11px 10px;font-size:17px;font-weight:bold;line-height:1.6;box-sizing:border-box}
+.midnightBar{background:linear-gradient(#3d0a5c,#2b0a3d);color:#ffd700;border:3px solid #ffd700;border-radius:14px;padding:11px 10px;font-size:17px;font-weight:bold;line-height:1.6}
 .lang button{font-size:17px;font-weight:bold;padding:10px 26px;border-radius:10px;border:2px solid #ffd700;margin:0 4px;background:#fff;color:#c00000}
 .lang button.on{background:linear-gradient(#ffe680,#d9a441);color:#8b0000}
 .box{background:linear-gradient(#fffbe8,#fff6dd);border:4px solid #d9a441;border-radius:20px;padding:22px;max-width:480px;margin:16px auto;text-align:left;color:#222;box-sizing:border-box}
@@ -36,28 +35,27 @@ h1{color:#ffd700;font-size:26px;white-space:nowrap;margin:14px 0 6px;text-shadow
 label{font-size:17px}
 select,input{width:100%;font-size:19px;padding:12px;margin:6px 0 16px;border:2px solid #d9a441;border-radius:9px;background:#fff;color:#1677c8;box-sizing:border-box}
 select:disabled,input:disabled{background:#ddd;color:#888}
-.go{width:100%;font-size:21px;font-weight:bold;background:linear-gradient(#e00000,#8b0000);color:#ffd700;border:2px solid #ffd700;border-radius:11px;padding:15px}
-.rankBtn{width:100%;font-size:19px;font-weight:bold;background:linear-gradient(#ff9a3d,#e67e22);color:#fff;border:2px solid #ffe680;border-radius:11px;padding:14px;margin-top:10px}
-.nameBtn{width:100%;font-size:19px;font-weight:bold;background:linear-gradient(#9b3db3,#7b2d8b);color:#fff;border:2px solid #ffd700;border-radius:11px;padding:14px;margin-top:10px}
-.yearBtn{width:100%;font-size:19px;font-weight:bold;background:linear-gradient(#e8b84b,#c98f1f);color:#fff;border:2px solid #fff2b3;border-radius:11px;padding:14px;margin-top:10px}
-.paidBtn{width:100%;font-size:19px;font-weight:bold;background:linear-gradient(#3d0a5c,#2b0a3d);color:#ffd700;border:2px solid #ffd700;border-radius:11px;padding:14px;margin-top:10px}
-.paidInputBtn{width:100%;font-size:21px;font-weight:bold;background:linear-gradient(#e00000,#8b0000);color:#ffd700;border:3px solid #d9a441;border-radius:11px;padding:15px;margin-top:6px}
-.shareCardBtn{width:100%;font-size:19px;font-weight:bold;background:linear-gradient(#2b8fd9,#1677c8);color:#fff;border:3px solid #ffd700;border-radius:11px;padding:14px;margin-top:12px}
+.go,.rankBtn,.nameBtn,.yearBtn,.paidBtn,.paidInputBtn,.shareCardBtn,.clear,.shareBlue{width:100%;font-size:19px;font-weight:bold;border-radius:11px;padding:14px;margin-top:10px}
+.go{background:linear-gradient(#e00000,#8b0000);color:#ffd700;border:2px solid #ffd700;font-size:21px}
+.rankBtn{background:linear-gradient(#ff9a3d,#e67e22);color:#fff;border:2px solid #ffe680}
+.nameBtn{background:linear-gradient(#9b3db3,#7b2d8b);color:#fff;border:2px solid #ffd700}
+.yearBtn{background:linear-gradient(#e8b84b,#c98f1f);color:#fff;border:2px solid #fff2b3}
+.paidBtn{background:linear-gradient(#3d0a5c,#2b0a3d);color:#ffd700;border:2px solid #ffd700}
+.paidInputBtn{background:linear-gradient(#e00000,#8b0000);color:#ffd700;border:3px solid #d9a441}
+.shareCardBtn,.shareBlue{background:linear-gradient(#2b8fd9,#1677c8);color:#fff;border:2px solid #ffd700}
+.clear{background:#7a7a7a;color:#fff;border:none;font-size:17px}
 .btnHint{display:block;font-size:13px;font-weight:normal;opacity:.85;margin-top:3px}
-.clear{width:100%;font-size:17px;background:#7a7a7a;color:#fff;border:none;border-radius:11px;padding:13px;margin-top:10px}
-.shareBlue{width:100%;font-size:19px;font-weight:bold;background:linear-gradient(#2b8fd9,#1677c8);color:#fff;border:2px solid #ffd700;border-radius:11px;padding:14px;margin-top:10px}
 #saved{color:#c00000;text-align:center;font-weight:bold;display:none}
 #quotaMsg{display:none;background:#c00000;color:#fff;border-radius:11px;padding:12px;text-align:center;font-weight:bold;margin-bottom:14px;line-height:1.6}
 #result,#daily,#rankResult,#nameResult,#yearResult,#paidResult{font-size:17px;line-height:1.7;display:none;margin-top:12px;background:#fff;border:2px dashed #d9a441;border-radius:12px;padding:14px}
 #result b,#daily b,#rankResult b,#nameResult b,#yearResult b,#paidResult b{color:#c00000}
 #daily h3,#rankResult h3,#nameResult h3,#yearResult h3,#paidResult h3{color:#c00000;text-align:center;margin:0 0 8px}
 .bigName{font-size:34px;font-weight:bold;color:#7b2d8b;text-align:center}
-small{color:#ffd9d9}
-.visitors{margin-top:22px;font-size:17px}
-#memberBar{max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border:2px solid #ffd700;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;box-sizing:border-box}
+small{color:#ffd9d9}.visitors{margin-top:22px;font-size:17px}
+#memberBar{background:#fff;color:#222;border:2px solid #ffd700;border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
 #memberBar button{font-size:15px;font-weight:bold;padding:9px 16px;border:none;border-radius:10px;background:linear-gradient(#e00000,#8b0000);color:#fff;white-space:nowrap}
 #memberBar button.login{background:linear-gradient(#9b3db3,#7b2d8b)}
-#streakBox{max-width:480px;margin:0 auto 12px;background:linear-gradient(#3d0a5c,#2b0a3d);color:#fff;border:3px solid #ffd700;border-radius:16px;padding:14px;box-sizing:border-box}
+#streakBox{background:linear-gradient(#3d0a5c,#2b0a3d);color:#fff;border:3px solid #ffd700;border-radius:16px;padding:14px}
 #streakBox b{color:#ffd700;font-size:18px}
 #streakText{font-size:15px;line-height:1.7;margin:6px 0}
 .dayBoxes{display:flex;gap:6px;justify-content:center;margin:10px 0}
@@ -70,17 +68,16 @@ small{color:#ffd9d9}
 #drawCard h2,#redeemCard h2{color:#c00000;margin:0 0 6px}
 #wheelWrap{position:relative;width:260px;height:260px;margin:14px auto}
 #wheelPointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:34px;z-index:2}
-#wheel{width:260px;height:260px;border-radius:50%;border:8px solid #ffd700;box-sizing:border-box;background:conic-gradient(#ffd700 0deg 45deg,#7b2d8b 45deg 90deg,#25D366 90deg 135deg,#1677c8 135deg 180deg,#e67e22 180deg 225deg,#c00000 225deg 270deg,#d9a441 270deg 315deg,#2b0a3d 315deg 360deg);transition:transform 4.2s cubic-bezier(.12,.8,.08,1);display:flex;align-items:center;justify-content:center}
-#wheelCenter{background:#fff;color:#c00000;border:3px solid #ffd700;border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:17px;line-height:1.4}
+#wheel{width:260px;height:260px;border-radius:50%;border:8px solid #ffd700;box-sizing:border-box;background:conic-gradient(#ffd700 0 45deg,#7b2d8b 45deg 90deg,#25D366 90deg 135deg,#1677c8 135deg 180deg,#e67e22 180deg 225deg,#c00000 225deg 270deg,#d9a441 270deg 315deg,#2b0a3d 315deg 360deg);transition:transform 4.2s cubic-bezier(.12,.8,.08,1);display:flex;align-items:center;justify-content:center}
+#wheelCenter{background:#fff;color:#c00000;border:3px solid #ffd700;border-radius:50%;width:92px;height:92px;display:flex;align-items:center;justify-content:center;font-weight:bold}
 #drawResult{font-size:17px;font-weight:bold;color:#7b2d8b;line-height:1.7;min-height:28px}
 #drawSpinBtn{width:100%;font-size:21px;font-weight:bold;background:linear-gradient(#e00000,#8b0000);color:#ffd700;border:2px solid #ffd700;border-radius:11px;padding:15px;margin-top:10px}
 #drawCloseBtn,#redeemCloseBtn{width:100%;font-size:17px;font-weight:bold;background:#7a7a7a;color:#fff;border:none;border-radius:11px;padding:12px;margin-top:8px}
-#prizeBox{display:none;background:linear-gradient(#3d0a5c,#2b0a3d);color:#fff;border:3px solid #ffd700;border-radius:16px;padding:16px;margin-top:12px;text-align:center}
+#prizeBox{display:none;background:linear-gradient(#3d0a5c,#2b0a3d);color:#fff;border:3px solid #ffd700;border-radius:16px;padding:16px;margin-top:12px}
 #prizeBoxTitle{font-size:20px;font-weight:bold;color:#ffd700;line-height:1.6}
 #prizeClaimBtn{width:100%;font-size:19px;font-weight:bold;background:linear-gradient(#ffe680,#d9a441);color:#7b2d8b;border:2px solid #fff2b3;border-radius:11px;padding:14px;margin-top:10px}
 #prizeDetail{display:none;background:#fff;color:#222;border:2px dashed #d9a441;border-radius:12px;padding:14px;margin-top:12px;text-align:left;font-size:16px;line-height:1.8}
-#prizeDetail b{color:#c00000}
-#prizeDetail h3{color:#c00000;text-align:center;margin:0 0 8px}
+#prizeDetail b{color:#c00000}#prizeDetail h3{color:#c00000;text-align:center}
 #giftCodeBox{display:none;background:#fff;color:#c00000;border:3px dashed #c00000;border-radius:12px;padding:14px;margin-top:12px;font-size:20px;font-weight:bold;line-height:1.8;word-break:break-all}
 #giftCode{margin:10px 0 6px;text-align:center;text-transform:uppercase}
 #giftBtn{width:100%;font-size:17px;font-weight:bold;background:linear-gradient(#2fe07a,#25D366);color:#fff;border:2px solid #ffd700;border-radius:11px;padding:12px}
@@ -90,14 +87,12 @@ small{color:#ffd9d9}
 .whatsappBtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#2fe07a,#25D366);color:#fff;font-size:16px;font-weight:bold;text-decoration:none;border:3px solid #fff;border-radius:14px;padding:13px 6px;box-sizing:border-box}
 .installBtn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#ffe680,#ffd700,#d9a441);color:#8b0000;font-size:16px;font-weight:bold;border:3px solid #fff;border-radius:14px;padding:13px 6px;box-sizing:border-box}
 #topTimeline{display:none;max-width:480px;margin:0 auto 12px;background:#fff;color:#c00000;border:3px solid #ffd700;border-radius:14px;padding:10px 14px;box-sizing:border-box}
-#topTimelineText{font-size:15px;font-weight:bold;margin-bottom:8px}
 #topTimelineBarBg{height:16px;background:#f3d9a4;border-radius:20px;overflow:hidden}
-#topTimelineBar{height:100%;width:0%;background:linear-gradient(90deg,#25D366,#ffd700,#c00000);border-radius:20px}
+#topTimelineBar{height:100%;width:0%;background:linear-gradient(90deg,#25D366,#ffd700,#c00000)}
 .payWhatsapp{display:block;max-width:480px;margin:12px auto 0;background:linear-gradient(#2fe07a,#25D366);color:#fff;font-size:19px;font-weight:bold;text-decoration:none;border:3px solid #fff;border-radius:14px;padding:14px;box-sizing:border-box}
 #installHelp{display:none;max-width:480px;margin:0 auto 12px;background:#fff;color:#222;border:3px solid #ffd700;border-radius:14px;padding:16px;text-align:left;font-size:17px;line-height:1.9;box-sizing:border-box}
-#installHelp b{color:#c00000}
-#installHelp img{width:96px;height:96px;border-radius:20px;display:block;margin:0 auto 10px}
-#intro{max-width:480px;margin:0 auto;background:linear-gradient(#3d0a5c,#2b0a3d);border:2px solid #ffd700;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.8;color:#fff;box-sizing:border-box}
+#installHelp b{color:#c00000}#installHelp img{width:96px;height:96px;border-radius:20px;display:block;margin:0 auto 10px}
+#intro{background:linear-gradient(#3d0a5c,#2b0a3d);border:2px solid #ffd700;border-radius:14px;padding:12px 14px;text-align:left;font-size:15px;line-height:1.8;color:#fff}
 #intro b{color:#ffd700}
 #fbBox{display:none;max-width:420px;margin:14px auto;background:#fff;color:#222;border:3px solid #ffd700;border-radius:16px;padding:16px;text-align:center}
 #fbBox button{font-size:16px;font-weight:bold;padding:11px 16px;border:none;border-radius:10px;background:linear-gradient(#9b3db3,#7b2d8b);color:#fff}
@@ -110,12 +105,11 @@ small{color:#ffd9d9}
 .monthHead{width:100%;font-size:17px;font-weight:bold;background:#fff6dd;color:#c00000;border:2px solid #d9a441;border-radius:11px;padding:12px;margin-top:8px;text-align:left}
 .monthHead.open{background:linear-gradient(#e00000,#8b0000);color:#ffd700}
 .monthBody{display:none;border:2px solid #d9a441;border-top:none;border-radius:0 0 11px 11px;padding:6px 14px;background:#fff}
-#nameArea{display:none}
-#partnerArea{margin-top:12px}
+#nameArea{display:none}#partnerArea{margin-top:12px}
 #timeline{display:none;margin:12px 0 4px;text-align:center}
 #timelineText{font-size:15px;font-weight:bold;color:#c00000;margin-bottom:8px}
 #timelineBarBg{height:16px;background:#f3d9a4;border-radius:20px;overflow:hidden}
-#timelineBar{height:100%;width:0%;background:linear-gradient(90deg,#d9a441,#c00000,#7b2d8b);border-radius:20px}
+#timelineBar{height:100%;width:0%;background:linear-gradient(90deg,#d9a441,#c00000,#7b2d8b)}
 #timelineSteps{display:flex;justify-content:space-between;font-size:12px;color:#999;margin-top:6px;font-weight:bold}
 #timelineSteps .on{color:#c00000}
 #moreTeaser{display:none;margin-top:12px;background:linear-gradient(#3d0a5c,#2b0a3d);color:#fff;border:2px solid #ffd700;border-radius:14px;padding:16px;text-align:center}
@@ -125,34 +119,19 @@ small{color:#ffd9d9}
 </style>
 </head>
 <body>
-<div class="lantern left">🏮</div>
-<div class="lantern right">🏮</div>
-<div class="lang">
-<button id="btnZh" class="on" onclick="setLang('zh')">中文</button>
-<button id="btnEn" onclick="setLang('en')">English</button>
-</div>
+<div class="lantern left">🏮</div><div class="lantern right">🏮</div>
+<div class="lang"><button id="btnZh" class="on" onclick="setLang('zh')">中文</button><button id="btnEn" onclick="setLang('en')">English</button></div>
 <h1 id="title">🧧 2027免費運程 🧧</h1>
 <p class="sub" id="sub">免費版每日3次・會員版每日5次・每晚24:00更新</p>
 <div class="topPaid" id="topPaid">🏮 👑 付費版 HK$18 🍊<br>有效至2027年12月31日，無限次使用<small>付費會員可獲得詳細分析</small></div>
 <div class="todayBar" id="todayBar">📅 今日</div>
 <div class="todayQuote" id="todayQuote">🍀 今日金句</div>
 <div class="midnightBar" id="midnightBar">🕛 每晚24:00自動更新<br>24:00後可再次使用</div>
-<div id="memberBar">
-<span id="memberStatus">👤 尚未登入</span>
-<button id="memberBtn" class="login" onclick="memberBtnClick()">登入 / 免費登記</button>
-</div>
+<div id="memberBar"><span id="memberStatus">👤 尚未登入</span><button id="memberBtn" class="login" onclick="memberBtnClick()">登入 / 免費登記</button></div>
 <div id="streakBox">
 <b id="streakTitle">🏮 🎁 會員連續登入7日抽獎 🧧</b>
 <div id="streakText">只供會員參與，未登記者請先免費登記<br>每日登入填一格，連續7日開啟抽獎箱</div>
-<div class="dayBoxes">
-<div class="dayBox" id="dayBox1">1</div>
-<div class="dayBox" id="dayBox2">2</div>
-<div class="dayBox" id="dayBox3">3</div>
-<div class="dayBox" id="dayBox4">4</div>
-<div class="dayBox" id="dayBox5">5</div>
-<div class="dayBox" id="dayBox6">6</div>
-<div class="dayBox" id="dayBox7">7</div>
-</div>
+<div class="dayBoxes"><div class="dayBox" id="dayBox1">1</div><div class="dayBox" id="dayBox2">2</div><div class="dayBox" id="dayBox3">3</div><div class="dayBox" id="dayBox4">4</div><div class="dayBox" id="dayBox5">5</div><div class="dayBox" id="dayBox6">6</div><div class="dayBox" id="dayBox7">7</div></div>
 <div class="prizeList" id="prizeListBox"></div>
 <button id="drawOpenBtn" onclick="openDraw()">🎁 抽獎箱</button>
 <button id="redeemOpenBtn" onclick="openRedeem()">🎁 輸入中獎編號，兌換獎品</button>
@@ -161,31 +140,20 @@ small{color:#ffd9d9}
 <a class="whatsappBtn" id="whatsappBtn" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%9F%A5%E8%A9%A22027%E9%81%8B%E7%A8%8B%E6%88%96%E4%BB%98%E6%AC%BE%E4%BA%8B%E5%AE%9C" target="_blank" onclick="topPress('wa')">💬 WhatsApp查詢<span class="btnHint">點擊開啟對話</span></a>
 <button class="installBtn" id="installBtn" onclick="topPress('install')">📲 加入主畫面 ▼<span class="btnHint">點擊開啟／再次點擊關閉</span></button>
 </div>
-<div id="topTimeline">
-<div id="topTimelineText">⏳ 處理中… 0%</div>
-<div id="topTimelineBarBg"><div id="topTimelineBar"></div></div>
-</div>
-<div id="installHelp"></div>
-<div id="intro"></div>
+<div id="topTimeline"><div id="topTimelineText">⏳ 處理中… 0%</div><div id="topTimelineBarBg"><div id="topTimelineBar"></div></div></div>
+<div id="installHelp"></div><div id="intro"></div>
 <div class="box">
 <h2 id="label">🧧 請輸入出生年月日 🍊</h2>
 <div id="quotaMsg"></div>
 <label id="yLabel">出生年份</label><select id="year"></select>
 <label id="mLabel">出生月份</label><select id="month"></select>
 <label id="dLabel">出生日期</label><select id="day"></select>
-<div id="nameArea">
-<label id="gLabel">英文名類別</label>
-<select id="gender"><option value="boy">男名</option><option value="girl">女名</option><option value="neutral">中性名</option></select>
-</div>
+<div id="nameArea"><label id="gLabel">英文名類別</label>
+<select id="gender"><option value="boy">男名</option><option value="girl">女名</option><option value="neutral">中性名</option></select></div>
 <button class="go" id="goBtn" onclick="fortune()">免費查看運程</button>
-<div id="timeline">
-<div id="timelineText">🧧 正在分析運程… 0%</div>
-<div id="timelineBarBg"><div id="timelineBar"></div></div>
-<div id="timelineSteps"><span id="step1">① 輸入生日</span><span id="step2">② 分析運程</span><span id="step3">③ 查看結果</span></div>
-</div>
-<div id="result"></div>
-<div id="daily"></div>
-<div id="moreTeaser"></div>
+<div id="timeline"><div id="timelineText">🧧 正在分析運程… 0%</div><div id="timelineBarBg"><div id="timelineBar"></div></div>
+<div id="timelineSteps"><span id="step1">① 輸入生日</span><span id="step2">② 分析運程</span><span id="step3">③ 查看結果</span></div></div>
+<div id="result"></div><div id="daily"></div><div id="moreTeaser"></div>
 <button class="rankBtn" id="rankBtn" onclick="toggleRank()">🐾 十二生肖2027運程排行（免費）</button>
 <div id="rankResult"></div>
 <div id="nameBtnArea" style="display:none"><button class="nameBtn" id="nameBtn" onclick="memberFeature('name')">🔤 會員英文名建議</button></div>
@@ -194,10 +162,8 @@ small{color:#ffd9d9}
 <div id="yearResult"></div>
 <button class="paidBtn" id="paidBtn" onclick="memberFeature('paid')">👑 2027付費版 HK$18</button>
 <div id="partnerArea" style="display:none">
-<label id="cnLabel">中文姓名（付費版五行分析）</label>
-<input id="chineseName" type="text" placeholder="例如：陳大文">
-<label id="numLabel">電話／車牌號碼（付費版號碼分析）</label>
-<input id="luckyNumber" type="text" placeholder="例如：91234567 或 AB1234">
+<label id="cnLabel">中文姓名（付費版五行分析）</label><input id="chineseName" type="text" placeholder="例如：陳大文">
+<label id="numLabel">電話／車牌號碼（付費版號碼分析）</label><input id="luckyNumber" type="text" placeholder="例如：91234567 或 AB1234">
 <label id="pyLabel">對方出生年份（付費版配對分析）</label><select id="partnerYear"></select>
 <label id="pmLabel">對方出生月份</label><select id="partnerMonth"></select>
 <label id="pdLabel">對方出生日期</label><select id="partnerDay"></select>
@@ -214,87 +180,46 @@ small{color:#ffd9d9}
 <p id="fbSub" style="font-size:14px;color:#666">登記後可使用英文名建議及2027會員版，每日5次，費用全免</p>
 <input id="fbEmail" type="email" placeholder="電郵">
 <input id="fbPass" type="password" placeholder="密碼（最少6個字元）">
-<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-<button id="fbRegister">免費登記</button>
-<button id="fbLogin" class="grey">已登記，登入</button>
-</div>
+<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button id="fbRegister">免費登記</button><button id="fbLogin" class="grey">已登記，登入</button></div>
 <button id="fbForgot" class="forgot">🔑 忘記密碼？寄送重設電郵</button>
 <div id="fbMsg" style="font-size:14px;margin-top:10px;color:#c00000;font-weight:bold"></div>
 </div>
-<div id="redeemModal">
-<div id="redeemCard">
+<div id="redeemModal"><div id="redeemCard">
 <h2 id="redeemTitle">🏮 🎁 獎品兌換 🧧</h2>
 <p id="redeemText" style="text-align:left;line-height:1.8">如獲朋友贈予中獎編號，請按以下步驟兌換：<br>1️⃣ 先以個人電郵登記／登入<br>2️⃣ 輸入中獎編號<br>3️⃣ 點擊兌換，即可啟用付費會員<br>有效期至2027年12月31日</p>
 <input id="giftCode" type="text" placeholder="輸入中獎編號，例如 ABCD1234">
 <button id="giftBtn" onclick="redeemGift()">✅ 兌換獎品，啟用付費會員</button>
 <button id="redeemCloseBtn" onclick="closeRedeem()">關閉</button>
-</div>
-</div>
-<div id="drawModal">
-<div id="drawCard">
+</div></div>
+<div id="drawModal"><div id="drawCard">
 <h2 id="drawTitle">🏮 🎁 連續登入7日抽獎箱 🧧</h2>
 <p style="margin:0" id="drawSub">恭喜連續登入7日，請點擊下方開啟抽獎，保證有獎</p>
-<div id="wheelWrap">
-<div id="wheelPointer">▼</div>
-<div id="wheel"><div id="wheelCenter">🎁<br>抽獎箱</div></div>
-</div>
+<div id="wheelWrap"><div id="wheelPointer">▼</div><div id="wheel"><div id="wheelCenter">🎁<br>抽獎箱</div></div></div>
 <div id="drawResult">保證有獎</div>
 <button id="drawSpinBtn" onclick="spinDraw()">🎁 點擊開啟抽獎</button>
-<div id="prizeBox">
-<div id="prizeBoxTitle">🎉 恭喜中獎</div>
+<div id="prizeBox"><div id="prizeBoxTitle">🎉 恭喜中獎</div>
 <button id="prizeClaimBtn" onclick="claimPrize()">🎁 點擊領取獎品</button>
-<div id="prizeDetail"></div>
-<div id="giftCodeBox"></div>
-</div>
+<div id="prizeDetail"></div><div id="giftCodeBox"></div></div>
 <div class="prizeList" id="drawPrizeList"></div>
 <button id="drawCloseBtn" onclick="closeDraw()">關閉抽獎箱</button>
-</div>
-</div>
+</div></div>
 <small id="note">內容只供娛樂參考，祝2027年身體健康，財源廣進。</small>
-<p class="visitors"><span id="visitors">參觀人數</span><br>
-<img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck&label=Visitors&labelColor=%23555555&countColor=%23FFD700&style=flat"></p>
-<p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br>
-<img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
+<p class="visitors"><span id="visitors">參觀人數</span><br><img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck&label=Visitors&labelColor=%23555555&countColor=%23FFD700&style=flat"></p>
+<p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br><img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
 <script>
-document.addEventListener("click",function(e){
-let b=e.target.closest("button,a.whatsappBtn");
-if(!b)return;
-b.classList.add("pressed");
-setTimeout(function(){b.classList.remove("pressed");},450);
-if(navigator.vibrate)navigator.vibrate(25);
-},true);
+document.addEventListener("click",function(e){let b=e.target.closest("button,a.whatsappBtn");if(!b)return;b.classList.add("pressed");setTimeout(function(){b.classList.remove("pressed");},450);if(navigator.vibrate)navigator.vibrate(25);},true);
 let lang="zh";
-const QUOTES=[
-"🍀 今日金句：心想事成，財源廣進",
-"🧧 今日金句：笑口常開，好運自來",
-"💰 今日金句：和氣生財，貴人相助",
-"🌟 今日金句：身體健康，萬事如意",
-"🍊 今日金句：大吉大利，步步高陞",
-"❤️ 今日金句：家人平安，便是福氣",
-"🌈 今日金句：雨後天晴，好事將近"
-];
-const QUOTES_EN=[
-"🍀 Quote: May your wishes come true",
-"🧧 Quote: Smile more, luck follows",
-"💰 Quote: Harmony brings wealth",
-"🌟 Quote: Good health, all goes well",
-"🍊 Quote: Great luck, rising step by step",
-"❤️ Quote: Family well is true fortune",
-"🌈 Quote: After rain, sunshine comes"
-];
+const QUOTES=["🍀 今日金句：心想事成，財源廣進","🧧 今日金句：笑口常開，好運自來","💰 今日金句：和氣生財，貴人相助","🌟 今日金句：身體健康，萬事如意","🍊 今日金句：大吉大利，步步高陞","❤️ 今日金句：家人平安，便是福氣","🌈 今日金句：雨後天晴，好事將近"];
+const QUOTES_EN=["🍀 Quote: May your wishes come true","🧧 Quote: Smile more, luck follows","💰 Quote: Harmony brings wealth","🌟 Quote: Good health, all goes well","🍊 Quote: Great luck, rising step by step","❤️ Quote: Family well is true fortune","🌈 Quote: After rain, sunshine comes"];
 function showToday(){
-let now=new Date();
-let seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
-let hour24=now.getHours();
-let hour12=hour24%12;
-if(hour12==0)hour12=12;
+let now=new Date(),seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+let hour24=now.getHours(),hour12=hour24%12;if(hour12==0)hour12=12;
 let minute=String(now.getMinutes()).padStart(2,"0");
 if(lang=="en"){
 let week=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][now.getDay()];
 let months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 todayBar.textContent="📅 "+week+" "+now.getDate()+" "+months[now.getMonth()]+" "+now.getFullYear()+", "+hour12+":"+minute+" "+(hour24<12?"AM":"PM");
-todayQuote.textContent=QUOTES_EN[seed%7];
-return;
+todayQuote.textContent=QUOTES_EN[seed%7];return;
 }
 let week=["日","一","二","三","四","五","六"][now.getDay()];
 todayBar.textContent="📅 今日："+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日 星期"+week+" "+(hour24<12?"上午":"下午")+hour12+":"+minute;
@@ -302,325 +227,104 @@ todayQuote.textContent=QUOTES[seed%7];
 }
 showToday();
 let startDay=new Date().toDateString();
-setInterval(function(){
-showToday();
-if(new Date().toDateString()!=startDay)location.reload();
-},30000);
+setInterval(function(){showToday();if(new Date().toDateString()!=startDay)location.reload();},30000);
 let topTimer=null;
 function topPress(kind){
 let label=lang=="en"?"💬 Opening WhatsApp… ":"💬 正在開啟WhatsApp… ";
-if(kind=="install"){
-label=lang=="en"?(installHelp.style.display=="block"?"📲 Closing guide… ":"📲 Opening guide… "):(installHelp.style.display=="block"?"📲 正在關閉教學… ":"📲 正在開啟教學… ");
-}
-topTimeline.style.display="block";
-let p=0;
-clearInterval(topTimer);
-topTimer=setInterval(function(){
-p+=10;
-if(p>100)p=100;
-topTimelineBar.style.width=p+"%";
-topTimelineText.textContent=label+p+"%";
-if(p>=100){
-clearInterval(topTimer);
-topTimelineText.textContent=lang=="en"?"✅ Done!":"✅ 已完成";
-setTimeout(function(){
-topTimeline.style.display="none";
-topTimelineBar.style.width="0%";
-},700);
-if(kind=="install")installApp();
-}
-},55);
+if(kind=="install")label=lang=="en"?(installHelp.style.display=="block"?"📲 Closing guide… ":"📲 Opening guide… "):(installHelp.style.display=="block"?"📲 正在關閉教學… ":"📲 正在開啟教學… ");
+topTimeline.style.display="block";let p=0;clearInterval(topTimer);
+topTimer=setInterval(function(){p+=10;if(p>100)p=100;topTimelineBar.style.width=p+"%";topTimelineText.textContent=label+p+"%";
+if(p>=100){clearInterval(topTimer);topTimelineText.textContent=lang=="en"?"✅ Done!":"✅ 已完成";setTimeout(function(){topTimeline.style.display="none";topTimelineBar.style.width="0%";},700);if(kind=="install")installApp();}},55);
 }
 let deferredInstall=null;
-window.addEventListener("beforeinstallprompt",function(e){
-e.preventDefault();
-deferredInstall=e;
-});
-window.addEventListener("appinstalled",function(){
-installBtn.style.display="none";
-installHelp.style.display="none";
-});
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();deferredInstall=e;});
+window.addEventListener("appinstalled",function(){installBtn.style.display="none";installHelp.style.display="none";});
 async function installApp(){
-if(deferredInstall&&installHelp.style.display!="block"){
-deferredInstall.prompt();
-let choice=await deferredInstall.userChoice;
-if(choice.outcome=="accepted"){
-installBtn.style.display="none";
-installHelp.style.display="none";
+if(deferredInstall&&installHelp.style.display!="block"){deferredInstall.prompt();let c=await deferredInstall.userChoice;if(c.outcome=="accepted"){installBtn.style.display="none";installHelp.style.display="none";}deferredInstall=null;return;}
+if(installHelp.style.display=="block"){installHelp.style.display="none";installBtn.innerHTML=lang=="en"?"📲 Add to Home ▼":"📲 加入主畫面 ▼<span class='btnHint'>點擊開啟／再次點擊關閉</span>";}
+else{installHelp.style.display="block";installBtn.innerHTML=lang=="en"?"📲 Hide Guide ▲":"📲 收起教學 ▲<span class='btnHint'>點擊開啟／再次點擊關閉</span>";installHelp.scrollIntoView({behavior:"smooth",block:"center"});}
 }
-deferredInstall=null;
-return;
-}
-if(installHelp.style.display=="block"){
-installHelp.style.display="none";
-installBtn.innerHTML=lang=="en"?"📲 Add to Home ▼<span class='btnHint'>Tap open / close</span>":"📲 加入主畫面 ▼<span class='btnHint'>點擊開啟／再次點擊關閉</span>";
-}else{
-installHelp.style.display="block";
-installBtn.innerHTML=lang=="en"?"📲 Hide Guide ▲<span class='btnHint'>Tap open / close</span>":"📲 收起教學 ▲<span class='btnHint'>點擊開啟／再次點擊關閉</span>";
-installHelp.scrollIntoView({behavior:"smooth",block:"center"});
-}
-}
-let shareText="🧧2027免費運程，歡迎免費查看：https://ryanauyanho.github.io/good-luck/?v=71";
+let shareText="🧧2027免費運程，歡迎免費查看：https://ryanauyanho.github.io/good-luck/?v=72";
 let openSection="";
-function hint(){
-return lang=="en"?"<span class='btnHint'>Tap to open / tap again to close</span>":"<span class='btnHint'>點擊查看／再次點擊關閉</span>";
-}
-window.fbUser=null;
-window.wantAction="";
-window.isPaid=false;
-window.paidUntil="";
-window.streakCount=0;
-window.drawReady=false;
-window.bonusPlays=0;
-window.unlimitedToday=false;
-window.tomorrowUnlock=false;
-window.dayAfterUnlock=false;
-window.trialUntil="";
-let drawSpinning=false;
-let drawAutoOpened=false;
-let pendingPrize=0;
-let pendingPaid=false;
-let pendingSeed=0;
-let prizeClaimed=false;
-const FREE_PRIZES="<b>🏮 🎁 會員抽獎獎品，連續登入7日可抽獎一次，保證有獎 🧧</b><br>🏆 頭獎：免費付費會員1日<br>🥈 二獎：今日無限次<br>🥉 三獎：今日增加3次<br>🎁 四獎：即時查看明日運程<br>🎁 五獎：今日增加2次<br>🎁 六獎：今日增加1次<br>🀄 七獎：中文名及五行分析<br>🍀 安慰獎：每日金句幸運卡<br><span style='color:#7b2d8b;font-weight:bold'>只供會員參與，未登記者請先免費登記<br>每晚24:00後登入填下一格，缺席一日重新計算</span>";
-const PAID_PRIZES="<b>🏮 👑 付費會員高級抽獎，連續登入7日可抽獎一次，保證有獎 🧧</b><br>🏆 頭獎：額外電郵付費會員1個月<br>🥈 二獎：額外電郵付費會員7日<br>🥉 三獎：額外電郵付費會員3日<br>🎁 四獎：兩個額外電郵，各付費會員1日<br>🎁 五獎：額外電郵付費會員1日<br>🎁 六獎：即時查看明日及後日運程<br>🀄 七獎：中文名及五行分析<br>🍀 安慰獎：高級每日金句幸運卡<br><span style='color:#7b2d8b;font-weight:bold'>中獎編號可供另一電郵兌換，有效期至2027年12月31日</span>";
-const FREE_PRIZES_EN="<b>🏮 🎁 Member Lucky Draw, prize guaranteed 🧧</b><br>🏆 Grand: Free 1-day Paid<br>🥈 2nd: Unlimited today<br>🥉 3rd: 3 extra today<br>🎁 4th: Tomorrow fortune now<br>🎁 5th: 2 extra today<br>🎁 6th: 1 extra today<br>🀄 7th: Chinese Name + Five Elements<br>🍀 Consolation: Quote Lucky Card";
-const PAID_PRIZES_EN="<b>🏮 👑 Paid Premium Draw, prize guaranteed 🧧</b><br>🏆 Grand: 1 extra email Paid 1 month<br>🥈 2nd: 1 extra email Paid 7 days<br>🥉 3rd: 1 extra email Paid 3 days<br>🎁 4th: 2 extra emails, Paid 1 day each<br>🎁 5th: 1 extra email Paid 1 day<br>🎁 6th: Tomorrow + day after now<br>🀄 7th: Chinese Name + Five Elements<br>🍀 Consolation: Premium Quote Lucky Card";
+function hint(){return lang=="en"?"<span class='btnHint'>Tap to open / tap again to close</span>":"<span class='btnHint'>點擊查看／再次點擊關閉</span>";}
+window.fbUser=null;window.wantAction="";window.isPaid=false;window.paidUntil="";window.streakCount=0;window.drawReady=false;window.bonusPlays=0;window.unlimitedToday=false;window.tomorrowUnlock=false;window.dayAfterUnlock=false;window.trialUntil="";
+let drawSpinning=false,drawAutoOpened=false,pendingPrize=0,pendingPaid=false,pendingSeed=0,prizeClaimed=false;
+const FREE_PRIZES="<b>🏮 🎁 會員抽獎獎品，保證有獎 🧧</b><br>🏆 頭獎：免費付費會員1日<br>🥈 二獎：今日無限次<br>🥉 三獎：今日增加3次<br>🎁 四獎：即時查看明日運程<br>🎁 五獎：今日增加2次<br>🎁 六獎：今日增加1次<br>🀄 七獎：中文名及五行分析<br>🍀 安慰獎：每日金句幸運卡";
+const PAID_PRIZES="<b>🏮 👑 付費會員高級抽獎，保證有獎 🧧</b><br>🏆 頭獎：額外電郵付費會員1個月<br>🥈 二獎：額外電郵付費會員7日<br>🥉 三獎：額外電郵付費會員3日<br>🎁 四獎：兩個額外電郵，各1日<br>🎁 五獎：額外電郵付費會員1日<br>🎁 六獎：即時查看明日及後日運程<br>🀄 七獎：中文名及五行分析<br>🍀 安慰獎：高級每日金句幸運卡";
+const FREE_PRIZES_EN="<b>🏮 🎁 Member Lucky Draw 🧧</b><br>🏆 Grand: Free 1-day Paid<br>🥈 2nd: Unlimited today<br>🥉 3rd: 3 extra today<br>🎁 4th: Tomorrow fortune now<br>🎁 5th: 2 extra today<br>🎁 6th: 1 extra today<br>🀄 7th: Chinese Name + Five Elements<br>🍀 Consolation: Quote Lucky Card";
+const PAID_PRIZES_EN="<b>🏮 👑 Paid Premium Draw 🧧</b><br>🏆 Grand: 1 extra email Paid 1 month<br>🥈 2nd: 1 extra email Paid 7 days<br>🥉 3rd: 1 extra email Paid 3 days<br>🎁 4th: 2 extra emails, 1 day each<br>🎁 5th: 1 extra email Paid 1 day<br>🎁 6th: Tomorrow + day after now<br>🀄 7th: Chinese Name + Five Elements<br>🍀 Consolation: Premium Quote Lucky Card";
 function paidUntilText(){
-if(lang=="en"){
-if(window.trialUntil&&!window.paidUntil)return "・Free until: "+window.trialUntil;
-if(!window.paidUntil)return "・Until: 31 Dec 2027";
-return "・Until: "+window.paidUntil;
-}
+if(lang=="en"){if(window.trialUntil&&!window.paidUntil)return "・Free until: "+window.trialUntil;if(!window.paidUntil)return "・Until: 31 Dec 2027";return "・Until: "+window.paidUntil;}
 if(window.trialUntil&&!window.paidUntil)return "・免費有效期至："+window.trialUntil;
 if(!window.paidUntil)return "・有效期至：2027年12月31日";
-let p=String(window.paidUntil).split("-");
-return p.length==3?"・有效期至："+p[0]+"年"+(+p[1])+"月"+(+p[2])+"日":"・有效期至："+window.paidUntil;
+let p=String(window.paidUntil).split("-");return p.length==3?"・有效期至："+p[0]+"年"+(+p[1])+"月"+(+p[2])+"日":"・有效期至："+window.paidUntil;
 }
 function updateStreakUI(){
-for(let i=1;i<=7;i++){
-document.getElementById("dayBox"+i).className="dayBox"+(i<=window.streakCount?" on":"");
-}
+for(let i=1;i<=7;i++)document.getElementById("dayBox"+i).className="dayBox"+(i<=window.streakCount?" on":"");
+prizeListBox.innerHTML=lang=="en"?(window.isPaid?PAID_PRIZES_EN:FREE_PRIZES_EN):(window.isPaid?PAID_PRIZES:FREE_PRIZES);
+drawPrizeList.innerHTML=prizeListBox.innerHTML;
 if(lang=="en"){
-prizeListBox.innerHTML=window.isPaid?PAID_PRIZES_EN:FREE_PRIZES_EN;
-drawPrizeList.innerHTML=prizeListBox.innerHTML;
-streakTitle.textContent=window.isPaid?"🏮 👑 Paid Premium 7-Day Draw 🧧":"🏮 🎁 Member 7-Day Lucky Draw 🧧";
-drawTitle.textContent="🏮 🎁 7-Day Lucky Draw Box 🧧";
-drawSub.textContent="Prize guaranteed";
-wheelCenter.innerHTML="🎁<br>Draw Box";
-if(!pendingPrize)drawResult.textContent="Prize guaranteed";
-drawSpinBtn.innerHTML="🎁 Tap to Spin";
-drawCloseBtn.innerHTML="Close Draw Box";
-redeemOpenBtn.innerHTML="🎁 I Have a Winning Code";
-if(!window.fbUser){
-streakText.innerHTML="Members only, register free first";
-drawOpenBtn.innerHTML="🔒 Log In to Play";
-}else if(window.drawReady){
-streakText.innerHTML="🎉 7 days in a row! Draw Box ready";
-drawOpenBtn.innerHTML="🎁 Open Draw Box";
-if(!drawAutoOpened){drawAutoOpened=true;setTimeout(openDraw,600);}
+streakTitle.textContent="🏮 🎁 Member 7-Day Lucky Draw 🧧";drawTitle.textContent="🏮 🎁 7-Day Lucky Draw Box 🧧";drawSub.textContent="Prize guaranteed";
+wheelCenter.innerHTML="🎁<br>Draw Box";if(!pendingPrize)drawResult.textContent="Prize guaranteed";
+drawSpinBtn.innerHTML="🎁 Tap to Spin";drawCloseBtn.innerHTML="Close";redeemOpenBtn.innerHTML="🎁 I Have a Winning Code";
+streakText.innerHTML=window.fbUser?"✅ Day "+window.streakCount+" in a row":"Members only, register free first";
+drawOpenBtn.innerHTML=window.drawReady?"🎁 Open Draw Box":"🎁 Draw Box Locked";
 }else{
-streakText.innerHTML="✅ Day "+window.streakCount+" in a row";
-drawOpenBtn.innerHTML="🎁 Draw Box Locked";
-}
-return;
-}
-prizeListBox.innerHTML=window.isPaid?PAID_PRIZES:FREE_PRIZES;
-drawPrizeList.innerHTML=prizeListBox.innerHTML;
 streakTitle.textContent=window.isPaid?"🏮 👑 付費會員高級連續登入7日抽獎 🧧":"🏮 🎁 會員連續登入7日抽獎 🧧";
-drawTitle.textContent="🏮 🎁 連續登入7日抽獎箱 🧧";
-drawSub.textContent="恭喜連續登入7日，請點擊下方開啟抽獎，保證有獎";
-wheelCenter.innerHTML="🎁<br>抽獎箱";
-if(!pendingPrize)drawResult.textContent="保證有獎";
-drawSpinBtn.innerHTML="🎁 點擊開啟抽獎<span class='btnHint'>完成後顯示獎品</span>";
-drawCloseBtn.innerHTML="關閉抽獎箱<span class='btnHint'>點擊關閉</span>";
-redeemOpenBtn.innerHTML="🎁 輸入中獎編號，兌換獎品<span class='btnHint'>點擊輸入編號兌換付費會員</span>";
-if(!window.fbUser){
-streakText.innerHTML="只供會員參與，未登記者請先免費登記<br>每日登入填一格，連續7日開啟抽獎箱";
-drawOpenBtn.innerHTML="🔒 登入後參與抽獎<span class='btnHint'>點擊免費登記／登入</span>";
-}else if(window.drawReady){
-streakText.innerHTML="🎉 連續登入7日，抽獎箱已開啟，保證有獎";
-drawOpenBtn.innerHTML="🎁 開啟抽獎箱<span class='btnHint'>點擊開啟</span>";
-if(!drawAutoOpened){drawAutoOpened=true;setTimeout(openDraw,600);}
-}else{
-streakText.innerHTML="✅ 連續登入第"+window.streakCount+"日<br>每晚24:00後登入填下一格，缺席一日重新計算";
-drawOpenBtn.innerHTML="🎁 抽獎箱尚未開啟<span class='btnHint'>連續登入7日後開啟，現為第"+window.streakCount+"日</span>";
+drawTitle.textContent="🏮 🎁 連續登入7日抽獎箱 🧧";drawSub.textContent="恭喜連續登入7日，請點擊下方開啟抽獎，保證有獎";
+wheelCenter.innerHTML="🎁<br>抽獎箱";if(!pendingPrize)drawResult.textContent="保證有獎";
+drawSpinBtn.innerHTML="🎁 點擊開啟抽獎";drawCloseBtn.innerHTML="關閉抽獎箱";redeemOpenBtn.innerHTML="🎁 輸入中獎編號，兌換獎品";
+streakText.innerHTML=window.fbUser?"✅ 連續登入第"+window.streakCount+"日<br>每晚24:00後登入填下一格":"只供會員參與，未登記者請先免費登記";
+drawOpenBtn.innerHTML=window.drawReady?"🎁 開啟抽獎箱":"🎁 抽獎箱尚未開啟<span class='btnHint'>連續登入7日後開啟</span>";
 }
+if(window.drawReady&&window.fbUser&&!drawAutoOpened){drawAutoOpened=true;setTimeout(openDraw,600);}
 }
-function openRedeem(){
-if(!window.fbUser){showLogin("");return;}
-redeemModal.style.display="flex";
-}
-function closeRedeem(){
-redeemModal.style.display="none";
-}
-async function redeemGift(){
-if(!window.fbUser){closeRedeem();showLogin("");return;}
-let code=giftCode.value.trim().toUpperCase();
-if(!code){alert(lang=="en"?"Enter the winning code first":"請先輸入中獎編號");return;}
-if(window.redeemGiftCode)await window.redeemGiftCode(code);
-}
-function openDraw(){
-if(!window.fbUser){showLogin("");return;}
-if(!window.drawReady){
-alert(lang=="en"?"Not yet 7 days":"尚未連續登入7日，現為第"+window.streakCount+"日");
-return;
-}
-drawModal.style.display="flex";
-}
-function closeDraw(){
-if(!drawSpinning)drawModal.style.display="none";
-}
+function openRedeem(){if(!window.fbUser){showLogin("");return;}redeemModal.style.display="flex";}
+function closeRedeem(){redeemModal.style.display="none";}
+async function redeemGift(){if(!window.fbUser){closeRedeem();showLogin("");return;}let code=giftCode.value.trim().toUpperCase();if(!code){alert(lang=="en"?"Enter code first":"請先輸入中獎編號");return;}if(window.redeemGiftCode)await window.redeemGiftCode(code);}
+function openDraw(){if(!window.fbUser){showLogin("");return;}if(!window.drawReady){alert(lang=="en"?"Not yet 7 days":"尚未連續登入7日，現為第"+window.streakCount+"日");return;}drawModal.style.display="flex";}
+function closeDraw(){if(!drawSpinning)drawModal.style.display="none";}
 function prizeTitle(prize,wasPaid){
-if(lang=="en"){
-if(wasPaid)return ["","🏆 Grand: 1 extra email Paid 1 month","🥈 2nd: 1 extra email Paid 7 days","🥉 3rd: 1 extra email Paid 3 days","🎁 4th: 2 extra emails, Paid 1 day each","🎁 5th: 1 extra email Paid 1 day","🎁 6th: Tomorrow + day after now","🀄 7th: Chinese Name + Five Elements","🍀 Consolation: Premium Quote Lucky Card"][prize];
-return ["","🏆 Grand: Free 1-day Paid","🥈 2nd: Unlimited today","🥉 3rd: 3 extra today","🎁 4th: Tomorrow fortune now","🎁 5th: 2 extra today","🎁 6th: 1 extra today","🀄 7th: Chinese Name + Five Elements","🍀 Consolation: Quote Lucky Card"][prize];
-}
-if(wasPaid)return ["","🏆 頭獎：額外電郵付費會員1個月","🥈 二獎：額外電郵付費會員7日","🥉 三獎：額外電郵付費會員3日","🎁 四獎：兩個額外電郵，各付費會員1日","🎁 五獎：額外電郵付費會員1日","🎁 六獎：即時查看明日及後日運程","🀄 七獎：中文名及五行分析","🍀 安慰獎：高級每日金句幸運卡"][prize];
-return ["","🏆 頭獎：免費付費會員1日","🥈 二獎：今日無限次","🥉 三獎：今日增加3次","🎁 四獎：即時查看明日運程","🎁 五獎：今日增加2次","🎁 六獎：今日增加1次","🀄 七獎：中文名及五行分析","🍀 安慰獎：每日金句幸運卡"][prize];
+if(lang=="en")return wasPaid?["","🏆 Grand: 1 extra email Paid 1 month","🥈 2nd: 1 extra email Paid 7 days","🥉 3rd: 1 extra email Paid 3 days","🎁 4th: 2 extra emails, 1 day each","🎁 5th: 1 extra email Paid 1 day","🎁 6th: Tomorrow + day after now","🀄 7th: Chinese Name + Five Elements","🍀 Consolation: Premium Quote Lucky Card"][prize]:["","🏆 Grand: Free 1-day Paid","🥈 2nd: Unlimited today","🥉 3rd: 3 extra today","🎁 4th: Tomorrow fortune now","🎁 5th: 2 extra today","🎁 6th: 1 extra today","🀄 7th: Chinese Name + Five Elements","🍀 Consolation: Quote Lucky Card"][prize];
+return wasPaid?["","🏆 頭獎：額外電郵付費會員1個月","🥈 二獎：額外電郵付費會員7日","🥉 三獎：額外電郵付費會員3日","🎁 四獎：兩個額外電郵，各1日","🎁 五獎：額外電郵付費會員1日","🎁 六獎：即時查看明日及後日運程","🀄 七獎：中文名及五行分析","🍀 安慰獎：高級每日金句幸運卡"][prize]:["","🏆 頭獎：免費付費會員1日","🥈 二獎：今日無限次","🥉 三獎：今日增加3次","🎁 四獎：即時查看明日運程","🎁 五獎：今日增加2次","🎁 六獎：今日增加1次","🀄 七獎：中文名及五行分析","🍀 安慰獎：每日金句幸運卡"][prize];
 }
 function spinDraw(){
 if(drawSpinning||!window.drawReady||pendingPrize)return;
-drawSpinning=true;
-drawSpinBtn.disabled=true;
-prizeBox.style.display="none";
-prizeDetail.style.display="none";
-giftCodeBox.style.display="none";
-drawResult.textContent=lang=="en"?"🎁 Drawing…":"🎁 正在抽獎…";
-pendingPaid=window.isPaid;
-let r=Math.floor(Math.random()*100)+1;
-let prize=r<=1?1:r<=3?2:r<=6?3:r<=10?4:r<=15?5:r<=20?6:r<=30?7:8;
+drawSpinning=true;drawSpinBtn.disabled=true;prizeBox.style.display="none";prizeDetail.style.display="none";giftCodeBox.style.display="none";
+drawResult.textContent=lang=="en"?"🎁 Drawing…":"🎁 正在抽獎…";pendingPaid=window.isPaid;
+let r=Math.floor(Math.random()*100)+1,prize=r<=1?1:r<=3?2:r<=6?3:r<=10?4:r<=15?5:r<=20?6:r<=30?7:8;
 wheel.style.transform="rotate("+(1800+(360-(prize-1)*45-22))+"deg)";
-setTimeout(function(){
-pendingPrize=prize;
-pendingSeed=+year.value*10000+ +month.value*100+ +day.value+Date.now()%1000;
-prizeClaimed=false;
-drawResult.textContent=lang=="en"?"🎉 You won!":"🎉 恭喜中獎";
-prizeBoxTitle.textContent=prizeTitle(prize,pendingPaid);
-prizeClaimBtn.innerHTML=lang=="en"?"🎁 Tap to Claim Prize":"🎁 點擊領取獎品";
-prizeClaimBtn.disabled=false;
-prizeBox.style.display="block";
-prizeBox.scrollIntoView({behavior:"smooth",block:"center"});
-drawSpinning=false;
-},4400);
+setTimeout(function(){pendingPrize=prize;pendingSeed=+year.value*10000+ +month.value*100+ +day.value+Date.now()%1000;prizeClaimed=false;
+drawResult.textContent=lang=="en"?"🎉 You won!":"🎉 恭喜中獎";prizeBoxTitle.textContent=prizeTitle(prize,pendingPaid);
+prizeClaimBtn.innerHTML=lang=="en"?"🎁 Tap to Claim Prize":"🎁 點擊領取獎品";prizeClaimBtn.disabled=false;prizeBox.style.display="block";drawSpinning=false;},4400);
 }
 async function claimPrize(){
-if(!pendingPrize||prizeClaimed)return;
-prizeClaimed=true;
-prizeClaimBtn.disabled=true;
-let prize=pendingPrize;
-let wasPaid=pendingPaid;
-let seed=pendingSeed;
-let codes=[];
+if(!pendingPrize||prizeClaimed)return;prizeClaimed=true;prizeClaimBtn.disabled=true;
+let prize=pendingPrize,wasPaid=pendingPaid,seed=pendingSeed,codes=[];
 if(window.saveDrawPrize)codes=await window.saveDrawPrize(prize,wasPaid)||[];
-let html="";
-if(prize==7){
-html=fiveElementsHtml(seed);
-}else if(prize==8){
-html="<h3>🏮 🍀 "+(lang=="en"?"Quote Lucky Card":"每日金句幸運卡")+" 🧧</h3>";
-html+="<p>"+(lang=="en"?QUOTES_EN[seed%7]:QUOTES[seed%7])+"</p>";
-html+="<p>🍀 <b>"+(lang=="en"?"Lucky Numbers: ":"幸運數字：")+"</b>"+((seed%49)+1)+"、"+(((seed+17)%49)+1)+"、"+(((seed+31)%49)+1)+"</p>";
-html+="<p>🎨 <b>"+(lang=="en"?"Lucky Colour: ":"幸運顏色：")+"</b>"+T[lang].colors[seed%6]+"</p>";
-}else{
-html="<h3>"+prizeTitle(prize,wasPaid)+"</h3><p>"+(lang=="en"?"Prize activated.":"獎品已啟用。")+"</p>";
-}
-prizeDetail.innerHTML=html;
-prizeDetail.style.display="block";
-if(codes.length){
-giftCodeBox.innerHTML=(lang=="en"?"🏮 🎁 Winning Code 🧧<br>":"🏮 🎁 中獎編號 🧧<br>")+codes.join("<br>");
-giftCodeBox.style.display="block";
-}
-pendingPrize=0;
-drawSpinBtn.disabled=false;
-updateStreakUI();
-updateMemberUI();
+let html=prize==7?fiveElementsHtml(seed):prize==8?"<h3>🏮 🍀 "+(lang=="en"?"Quote Lucky Card":"每日金句幸運卡")+" 🧧</h3><p>"+(lang=="en"?QUOTES_EN[seed%7]:QUOTES[seed%7])+"</p><p>🍀 <b>"+(lang=="en"?"Lucky Numbers: ":"幸運數字：")+"</b>"+((seed%49)+1)+"、"+(((seed+17)%49)+1)+"、"+(((seed+31)%49)+1)+"</p>":"<h3>"+prizeTitle(prize,wasPaid)+"</h3><p>"+(lang=="en"?"Prize activated.":"獎品已啟用。")+"</p>";
+prizeDetail.innerHTML=html;prizeDetail.style.display="block";
+if(codes.length){giftCodeBox.innerHTML=(lang=="en"?"🏮 🎁 Winning Code 🧧<br>":"🏮 🎁 中獎編號 🧧<br>")+codes.join("<br>");giftCodeBox.style.display="block";}
+pendingPrize=0;drawSpinBtn.disabled=false;updateStreakUI();updateMemberUI();
 }
 const ZODIAC=["鼠","牛","虎","兔","龍","蛇","馬","羊","猴","雞","狗","豬"];
 const ZODIAC_EN=["Rat","Ox","Tiger","Rabbit","Dragon","Snake","Horse","Goat","Monkey","Rooster","Dog","Pig"];
-function zodiacOf(y){
-return ((y-4)%12+12)%12;
-}
-function closeAll(){
-result.style.display="none";
-daily.style.display="none";
-moreTeaser.style.display="none";
-rankResult.style.display="none";
-nameResult.style.display="none";
-yearResult.style.display="none";
-paidResult.style.display="none";
-openSection="";
-}
-function todayKey(){
-let n=new Date();
-return n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();
-}
-function getUsage(){
-let raw=localStorage.getItem("usage");
-if(!raw)return 0;
-let p=raw.split(":");
-return p[0]==todayKey()?+p[1]:0;
-}
-function setUsage(n){
-localStorage.setItem("usage",todayKey()+":"+n);
-}
-function usageLimit(){
-return window.isPaid||window.unlimitedToday?999999:(window.fbUser?5:3)+window.bonusPlays;
-}
+function zodiacOf(y){return ((y-4)%12+12)%12;}
+function closeAll(){result.style.display="none";daily.style.display="none";moreTeaser.style.display="none";rankResult.style.display="none";nameResult.style.display="none";yearResult.style.display="none";paidResult.style.display="none";openSection="";}
+function todayKey(){let n=new Date();return n.getFullYear()+"-"+(n.getMonth()+1)+"-"+n.getDate();}
+function getUsage(){let raw=localStorage.getItem("usage");if(!raw)return 0;let p=raw.split(":");return p[0]==todayKey()?+p[1]:0;}
+function setUsage(n){localStorage.setItem("usage",todayKey()+":"+n);}
+function usageLimit(){return window.isPaid||window.unlimitedToday?999999:(window.fbUser?5:3)+window.bonusPlays;}
 function checkLock(){
-let used=getUsage();
-let limit=usageLimit();
-let locked=used>=limit;
+let used=getUsage(),limit=usageLimit(),locked=used>=limit;
 [year,month,day,gender,partnerYear,partnerMonth,partnerDay,chineseName,luckyNumber].forEach(function(el){el.disabled=locked;});
-quotaMsg.style.display="block";
-quotaMsg.style.background=locked?"#c00000":"#7b2d8b";
-if(lang=="en"){
-quotaMsg.innerHTML=locked?"🔒 No plays left today<br>🕛 Reset 24:00":"Plays left: "+(limit-used);
-}else if(window.isPaid){
-quotaMsg.innerHTML="👑 付費會員可獲得詳細分析，無限次使用"+paidUntilText();
-}else{
-quotaMsg.innerHTML=locked?"🔒 今日使用次數已用完<br>🕛 每晚24:00更新":"今日尚餘 "+(limit-used)+" 次・每晚24:00更新";
-}
+quotaMsg.style.display="block";quotaMsg.style.background=locked?"#c00000":"#7b2d8b";
+quotaMsg.innerHTML=lang=="en"?(locked?"🔒 No plays left today":"Plays left: "+(limit-used)):window.isPaid?"👑 付費會員可獲得詳細分析，無限次使用"+paidUntilText():locked?"🔒 今日使用次數已用完<br>🕛 每晚24:00更新":"今日尚餘 "+(limit-used)+" 次・每晚24:00更新";
 return locked;
 }
-function useOnce(){
-if(window.isPaid||window.unlimitedToday)return true;
-if(getUsage()>=usageLimit()){
-checkLock();
-alert(lang=="en"?"No plays left, reset 24:00":"今日使用次數已用完，每晚24:00更新");
-return false;
-}
-setUsage(getUsage()+1);
-return true;
-}
+function useOnce(){if(window.isPaid||window.unlimitedToday)return true;if(getUsage()>=usageLimit()){checkLock();alert(lang=="en"?"No plays left":"今日使用次數已用完，每晚24:00更新");return false;}setUsage(getUsage()+1);return true;}
 const T={
-zh:{
-title:"🧧 2027免費運程 🧧",
-sub:"免費版每日3次・會員版每日5次・每晚24:00更新",
-label:"🧧 請輸入出生年月日 🍊",
-y:"出生年份",m:"出生月份",d:"出生日期",g:"英文名類別",
-boy:"男名",girl:"女名",neutral:"中性名",
-go:"免費查看運程",
-nameOpen:"🔤 會員英文名建議",
-yearLock:"🔒 2027會員版（免費登記）",
-yearOpen:"📈 2027會員版",
-clear:"清除已記錄日期／重新整理",
-cleared:"已清除記錄日期",
-saved:"已記錄出生日期，下次無須再次輸入",
-share:"📤 分享給朋友",
-visitors:"參觀人數",
-members:"已登記會員參觀人數",
-note:"內容只供娛樂參考，祝2027年身體健康，財源廣進。",
-copied:"已複製，可貼上WhatsApp分享給朋友",
-dailyTitle:"📅 每日運程",
-dailyDate:"今日日期",
-welcome:"已成功登記為免費會員",
-nameTitle:"🔤 英文名建議",
-meaning:"寓意",
-based:"按出生日期挑選，與個人運程相配",
-notLogin:"👤 尚未登入",
-loginBtn:"登入 / 免費登記",
-logoutBtn:"登出",
-loggedIn:"✅ 已登入：",
+zh:{title:"🧧 2027免費運程 🧧",sub:"免費版每日3次・會員版每日5次・每晚24:00更新",label:"🧧 請輸入出生年月日 🍊",y:"出生年份",m:"出生月份",d:"出生日期",g:"英文名類別",boy:"男名",girl:"女名",neutral:"中性名",go:"免費查看運程",nameOpen:"🔤 會員英文名建議",yearLock:"🔒 2027會員版（免費登記）",yearOpen:"📈 2027會員版",clear:"清除已記錄日期／重新整理",cleared:"已清除記錄日期",saved:"已記錄出生日期，下次無須再次輸入",share:"📤 分享給朋友",visitors:"參觀人數",members:"已登記會員參觀人數",note:"內容只供娛樂參考，祝2027年身體健康，財源廣進。",copied:"已複製，可貼上WhatsApp分享",dailyTitle:"📅 每日運程",welcome:"已成功登記為免費會員",nameTitle:"🔤 英文名建議",meaning:"寓意",based:"按出生日期挑選，與個人運程相配",notLogin:"👤 尚未登入",loginBtn:"登入 / 免費登記",logoutBtn:"登出",loggedIn:"✅ 已登入：",
 wealth:["偏財運較旺，有機會獲得意外之財","正財穩定，宜儲蓄，不宜胡亂投資","財運先慢後快，下半年明顯改善","貴人帶財，合作發展較為有利"],
 career:["事業有新機會，勇於嘗試可望成功","工作順利，較易獲得上司賞識","適合創業及發展網上業務","上半年較為忙碌，下半年可望收成"],
 love:["桃花運較旺，單身者有機會遇上合適對象","感情穩定，宜多陪伴家人","人緣較佳，朋友可提供協助","貴人運較強，外出易遇貴人"],
@@ -628,673 +332,234 @@ health:["健康大致良好，宜充足休息","注意腸胃，少食生冷食�
 daily:["今日財運較旺，購物或有優惠","今日貴人運較強，有需要可請人協助","今日適合處理重要事務，不宜拖延","今日人緣較佳，適合會友及商談合作","今日宜謹慎消費，避免衝動購物","今日精神較佳，適合運動及外出","今日或有小驚喜，留意身邊好消息"],
 gamble:["偏財運較旺，宜小注怡情，適可而止","偏財運一般，宜小注，不宜追注","偏財運較弱，今日不宜投注"],
 colors:["紅色","金色","綠色","紫色","黃色","藍色"],
-r:["2027總運程","分","財運","事業","感情人緣","健康","幸運數字","幸運顏色","最旺月份","月","今日運程","幸運數字","幸運顏色","今日提示","偏財運"]
-},
-en:{
-title:"🧧 Free Fortune 2027 🧧",
-sub:"Free 3/day • Member 5/day • Reset 24:00",
-label:"🧧 Enter Your Birth Date 🍊",
-y:"Birth Year",m:"Birth Month",d:"Birth Day",g:"English Name Type",
-boy:"Boy Name",girl:"Girl Name",neutral:"Neutral Name",
-go:"Get My Free Fortune",
-nameOpen:"🔤 Member English Name",
-yearLock:"🔒 2027 Member Version (Free)",
-yearOpen:"📈 2027 Member Version",
-clear:"Clear Saved Date / Refresh",
-cleared:"Saved date cleared",
-saved:"Birthday saved",
-share:"📤 Share With Others",
-visitors:"Visitors",
-members:"Member Visitors",
-note:"For entertainment only.",
-copied:"Copied! Paste in WhatsApp",
-dailyTitle:"📅 Daily Fortune",
-dailyDate:"Today",
-welcome:"You are now a free member",
-nameTitle:"🔤 Your English Name",
-meaning:"Meaning",
-based:"Chosen from your birth date",
-notLogin:"👤 Not logged in",
-loginBtn:"Log In / Free",
-logoutBtn:"Log Out",
-loggedIn:"✅ Logged in: ",
-wealth:["Great windfall luck","Stable income, save wisely","Money luck improves later","Partnerships bring money"],
-career:["New career chances","Work smooth, boss appreciates you","Good for business and online projects","Hard work early, rewards later"],
-love:["Strong romance luck","Stable love, family time","Great popularity","Strong benefactor luck"],
-health:["Good health, sleep more","Watch stomach","Exercise more","Care for back"],
+r:["2027總運程","分","財運","事業","感情人緣","健康","幸運數字","幸運顏色","最旺月份","月","今日運程","幸運數字","幸運顏色","今日提示","偏財運"]},
+en:{title:"🧧 Free Fortune 2027 🧧",sub:"Free 3/day • Member 5/day • Reset 24:00",label:"🧧 Enter Your Birth Date 🍊",y:"Birth Year",m:"Birth Month",d:"Birth Day",g:"English Name Type",boy:"Boy Name",girl:"Girl Name",neutral:"Neutral Name",go:"Get My Free Fortune",nameOpen:"🔤 Member English Name",yearLock:"🔒 2027 Member Version (Free)",yearOpen:"📈 2027 Member Version",clear:"Clear Saved Date",cleared:"Saved date cleared",saved:"Birthday saved",share:"📤 Share",visitors:"Visitors",members:"Member Visitors",note:"For entertainment only.",copied:"Copied!",dailyTitle:"📅 Daily Fortune",welcome:"You are now a free member",nameTitle:"🔤 Your English Name",meaning:"Meaning",based:"Chosen from your birth date",notLogin:"👤 Not logged in",loginBtn:"Log In / Free",logoutBtn:"Log Out",loggedIn:"✅ Logged in: ",
+wealth:["Great windfall luck","Stable income","Money luck improves later","Partnerships bring money"],
+career:["New career chances","Work smooth","Good for business","Rewards later"],
+love:["Strong romance luck","Stable love","Great popularity","Strong benefactor luck"],
+health:["Good health","Watch stomach","Exercise more","Care for back"],
 daily:["Great money luck","Benefactor luck","Good for decisions","Great popularity","Avoid impulse buying","Full of energy","Small surprise"],
-gamble:["Strong windfall, small bets only","Average windfall, small bets only","Weak windfall, do not gamble today"],
+gamble:["Strong windfall, small bets only","Average windfall, small bets only","Weak windfall, do not gamble"],
 colors:["Red","Gold","Green","Purple","Yellow","Blue"],
-r:["2027 Fortune","points","Wealth","Career","Love","Health","Lucky Number","Lucky Colour","Luckiest Month","month","Today Fortune","Lucky Number","Lucky Colour","Tip","Windfall"]
-}
+r:["2027 Fortune","points","Wealth","Career","Love","Health","Lucky Number","Lucky Colour","Luckiest Month","month","Today Fortune","Lucky Number","Lucky Colour","Tip","Windfall"]}
 };
 const NAMES={
-boy:[["Ryan","聰明，具領導才能","Smart leader"],["Ethan","堅強可靠","Strong and reliable"],["Lucas","帶來光明","Brings light"],["Noah","平靜安穩","Calm and steady"],["Liam","意志堅定","Strong-willed"],["Mason","勤奮踏實","Hardworking"],["Logan","具智慧","Wise"],["James","穩重可信","Trustworthy"],["Benjamin","幸運","Lucky"],["Henry","具責任感","Responsible"],["Alexander","守護者","Protector"],["Daniel","公正聰明","Fair and smart"]],
-girl:[["Emma","完整美好","Beautiful"],["Olivia","和平幸福","Peace and happiness"],["Sophia","智慧","Wisdom"],["Ava","充滿生命力","Full of life"],["Mia","備受珍愛","Beloved"],["Isabella","優雅高貴","Elegant"],["Charlotte","自由獨立","Independent"],["Amelia","勤奮上進","Ambitious"],["Harper","具藝術天賦","Artistic"],["Evelyn","充滿希望","Hopeful"],["Grace","優雅善良","Kind"],["Chloe","青春有活力","Lively"]],
+boy:[["Ryan","聰明，具領導才能","Smart leader"],["Ethan","堅強可靠","Reliable"],["Lucas","帶來光明","Brings light"],["Noah","平靜安穩","Steady"],["Liam","意志堅定","Strong-willed"],["Mason","勤奮踏實","Hardworking"],["Logan","具智慧","Wise"],["James","穩重可信","Trustworthy"],["Benjamin","幸運","Lucky"],["Henry","具責任感","Responsible"],["Alexander","守護者","Protector"],["Daniel","公正聰明","Smart"]],
+girl:[["Emma","完整美好","Beautiful"],["Olivia","和平幸福","Peaceful"],["Sophia","智慧","Wisdom"],["Ava","充滿生命力","Lively"],["Mia","備受珍愛","Beloved"],["Isabella","優雅高貴","Elegant"],["Charlotte","自由獨立","Independent"],["Amelia","勤奮上進","Ambitious"],["Harper","具藝術天賦","Artistic"],["Evelyn","充滿希望","Hopeful"],["Grace","優雅善良","Kind"],["Chloe","青春有活力","Lively"]],
 neutral:[["Alex","守護者","Protector"],["Jordan","充滿活力","Lively"],["Taylor","勤奮靈巧","Skilful"],["Casey","勇敢","Brave"],["Riley","勇敢樂觀","Optimistic"],["Jamie","穩重親切","Friendly"],["Morgan","具智慧","Wise"],["Skyler","自由自在","Free"],["Robin","明亮出眾","Outstanding"],["Sam","善於聆聽","Listener"],["Charlie","自由獨立","Independent"],["Avery","具智慧","Wise"]]
 };
-for(let y=2026;y>=1920;y--){
-year.innerHTML+="<option>"+y+"</option>";
-partnerYear.innerHTML+="<option>"+y+"</option>";
-}
-for(let m=1;m<=12;m++){
-month.innerHTML+="<option>"+m+"</option>";
-partnerMonth.innerHTML+="<option>"+m+"</option>";
-}
-for(let d=1;d<=31;d++){
-day.innerHTML+="<option>"+d+"</option>";
-partnerDay.innerHTML+="<option>"+d+"</option>";
-}
-year.value=2026;month.value=1;day.value=1;
-partnerYear.value=2026;partnerMonth.value=1;partnerDay.value=1;
-let old=localStorage.getItem("birthday");
-if(old){
-let p=old.split("-");
-year.value=p[0];month.value=p[1];day.value=p[2];
-saved.style.display="block";
-}
-let oldPartner=localStorage.getItem("partnerBirthday");
-if(oldPartner){
-let p=oldPartner.split("-");
-partnerYear.value=p[0];partnerMonth.value=p[1];partnerDay.value=p[2];
-}
-chineseName.value=localStorage.getItem("chineseName")||"";
-luckyNumber.value=localStorage.getItem("luckyNumber")||"";
-function savePartner(){
-localStorage.setItem("partnerBirthday",partnerYear.value+"-"+partnerMonth.value+"-"+partnerDay.value);
-}
-partnerYear.onchange=savePartner;
-partnerMonth.onchange=savePartner;
-partnerDay.onchange=savePartner;
-chineseName.onchange=function(){localStorage.setItem("chineseName",chineseName.value.trim());};
-luckyNumber.onchange=function(){localStorage.setItem("luckyNumber",luckyNumber.value.trim());};
-function submitPaid(){
-if(!window.isPaid)return;
-localStorage.setItem("chineseName",chineseName.value.trim());
-localStorage.setItem("luckyNumber",luckyNumber.value.trim());
-savePartner();
-closeAll();
-openSection="paid";
-runTimeline(premium);
-}
+for(let y=2026;y>=1920;y--){year.innerHTML+="<option>"+y+"</option>";partnerYear.innerHTML+="<option>"+y+"</option>";}
+for(let m=1;m<=12;m++){month.innerHTML+="<option>"+m+"</option>";partnerMonth.innerHTML+="<option>"+m+"</option>";}
+for(let d=1;d<=31;d++){day.innerHTML+="<option>"+d+"</option>";partnerDay.innerHTML+="<option>"+d+"</option>";}
+year.value=2026;month.value=1;day.value=1;partnerYear.value=2026;partnerMonth.value=1;partnerDay.value=1;
+let old=localStorage.getItem("birthday");if(old){let p=old.split("-");year.value=p[0];month.value=p[1];day.value=p[2];saved.style.display="block";}
+let oldPartner=localStorage.getItem("partnerBirthday");if(oldPartner){let p=oldPartner.split("-");partnerYear.value=p[0];partnerMonth.value=p[1];partnerDay.value=p[2];}
+chineseName.value=localStorage.getItem("chineseName")||"";luckyNumber.value=localStorage.getItem("luckyNumber")||"";
+function savePartner(){localStorage.setItem("partnerBirthday",partnerYear.value+"-"+partnerMonth.value+"-"+partnerDay.value);}
+partnerYear.onchange=savePartner;partnerMonth.onchange=savePartner;partnerDay.onchange=savePartner;
+function submitPaid(){if(!window.isPaid)return;localStorage.setItem("chineseName",chineseName.value.trim());localStorage.setItem("luckyNumber",luckyNumber.value.trim());savePartner();closeAll();openSection="paid";runTimeline(premium);}
 function runTimeline(done){
-timeline.style.display="block";
-timeline.scrollIntoView({behavior:"smooth",block:"center"});
-let p=0;
-step1.className="on";step2.className="";step3.className="";
-let iv=setInterval(()=>{
-p+=4;
-if(p>100)p=100;
-timelineBar.style.width=p+"%";
-timelineText.textContent=(lang=="en"?"🧧 Reading your fortune… ":"🧧 正在分析運程… ")+p+"%";
-if(p>=35)step2.className="on";
-if(p>=85)step3.className="on";
-if(p>=100){
-clearInterval(iv);
-timelineText.textContent=lang=="en"?"✅ Done!":"✅ 分析完成，請查看下方";
-setTimeout(()=>{
-timeline.style.display="none";
-done();
-checkLock();
-},350);
-}
-},45);
+timeline.style.display="block";timeline.scrollIntoView({behavior:"smooth",block:"center"});
+let p=0;step1.className="on";step2.className="";step3.className="";
+let iv=setInterval(()=>{p+=4;if(p>100)p=100;timelineBar.style.width=p+"%";timelineText.textContent=(lang=="en"?"🧧 Reading… ":"🧧 正在分析運程… ")+p+"%";
+if(p>=35)step2.className="on";if(p>=85)step3.className="on";
+if(p>=100){clearInterval(iv);setTimeout(()=>{timeline.style.display="none";done();checkLock();},350);}},45);
 }
 function updateMemberUI(){
 let t=T[lang];
-paidBtn.innerHTML=(lang=="en"?(window.isPaid?"👑 Paid Version (Activated)":"👑 Paid HK$18, Unlimited to 31 Dec 2027"):(window.isPaid?"👑 2027付費版（已啟用）"+paidUntilText():"👑 2027付費版 HK$18，有效至2027年12月31日"))+hint();
-partnerArea.style.display=window.isPaid?"block":"none";
-payBox.style.display=window.fbUser&&!window.isPaid?"block":"none";
-if(window.fbUser){
-memberStatus.textContent=t.loggedIn+window.fbUser.email+(window.isPaid?"・👑":"");
-memberBtn.textContent=t.logoutBtn;
-memberBtn.className="";
-nameBtn.innerHTML=t.nameOpen+hint();
-yearBtn.innerHTML=t.yearOpen+hint();
-nameArea.style.display="block";
-nameBtnArea.style.display="block";
-moreTeaser.style.display="none";
-}else{
-memberStatus.textContent=t.notLogin;
-memberBtn.textContent=t.loginBtn;
-memberBtn.className="login";
-yearBtn.innerHTML=t.yearLock+hint();
-nameArea.style.display="none";
-nameBtnArea.style.display="none";
-closeAll();
+paidBtn.innerHTML=(lang=="en"?(window.isPaid?"👑 Paid Version (Activated)":"👑 Paid HK$18"):(window.isPaid?"👑 2027付費版（已啟用）"+paidUntilText():"👑 2027付費版 HK$18，有效至2027年12月31日"))+hint();
+partnerArea.style.display=window.isPaid?"block":"none";payBox.style.display=window.fbUser&&!window.isPaid?"block":"none";
+if(window.fbUser){memberStatus.textContent=t.loggedIn+window.fbUser.email;memberBtn.textContent=t.logoutBtn;memberBtn.className="";nameBtn.innerHTML=t.nameOpen+hint();yearBtn.innerHTML=t.yearOpen+hint();nameArea.style.display="block";nameBtnArea.style.display="block";moreTeaser.style.display="none";}
+else{memberStatus.textContent=t.notLogin;memberBtn.textContent=t.loginBtn;memberBtn.className="login";yearBtn.innerHTML=t.yearLock+hint();nameArea.style.display="none";nameBtnArea.style.display="none";closeAll();}
+updateStreakUI();checkLock();
 }
-updateStreakUI();
-checkLock();
-}
-function showLogin(action){
-window.wantAction=action||"";
-fbBox.style.display="block";
-fbBox.scrollIntoView({behavior:"smooth"});
-setTimeout(()=>fbEmail.focus(),500);
-}
-function memberBtnClick(){
-if(window.fbUser){
-if(window.fbLogout)window.fbLogout();
-}else showLogin("");
-}
+function showLogin(action){window.wantAction=action||"";fbBox.style.display="block";fbBox.scrollIntoView({behavior:"smooth"});}
+function memberBtnClick(){if(window.fbUser){if(window.fbLogout)window.fbLogout();}else showLogin("");}
 function memberFeature(action){
 if(openSection==action){closeAll();return;}
 if(!window.fbUser){showLogin(action);return;}
-if(action=="paid"&&!window.isPaid){
-payBox.style.display="block";
-payBox.scrollIntoView({behavior:"smooth"});
-return;
-}
-if(!useOnce())return;
-closeAll();
-openSection=action;
-runTimeline(()=>{
-if(action=="name")englishName();
-else if(action=="paid")premium();
-else yearly();
-});
+if(action=="paid"&&!window.isPaid){payBox.style.display="block";payBox.scrollIntoView({behavior:"smooth"});return;}
+if(!useOnce())return;closeAll();openSection=action;
+runTimeline(()=>{if(action=="name")englishName();else if(action=="paid")premium();else yearly();});
 }
 function toggleRank(){
-if(openSection=="rank"){closeAll();return;}
-closeAll();
-openSection="rank";
-let goat=zodiacOf(2027);
-let sanhe=[[0,4,8],[1,5,9],[2,6,10],[3,7,11]];
-let liuhe={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6};
-let list=[];
-for(let i=0;i<12;i++){
-let score=65+((2027*31+i*137)%34);
-let tag="";
-if(i==goat){score=68;tag=lang=="en"?"Your year, keep low profile":"本命年，宜低調穩重";}
+if(openSection=="rank"){closeAll();return;}closeAll();openSection="rank";
+let goat=zodiacOf(2027),sanhe=[[0,4,8],[1,5,9],[2,6,10],[3,7,11]],liuhe={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6},list=[];
+for(let i=0;i<12;i++){let score=65+((2027*31+i*137)%34),tag="";
+if(i==goat){score=68;tag=lang=="en"?"Your year":"本命年，宜低調穩重";}
 else if((i+6)%12==goat){score=62;tag=lang=="en"?"Clashes Tai Sui":"沖太歲，變動較多";}
 else if(liuhe[i]==goat){score=96;tag=lang=="en"?"Six Harmony":"六合太歲，貴人運較旺";}
 else if(sanhe.find(g=>g.includes(i)).includes(goat)){score=92;tag=lang=="en"?"Three Harmony":"三合太歲，人緣較佳";}
-else tag=score>=85?(lang=="en"?"Strong wealth and career":"財運與事業俱佳"):score>=75?(lang=="en"?"Stable with gains":"平穩並有收穫"):(lang=="en"?"Be careful":"宜穩重，不宜胡亂投資");
-list.push({i:i,score:score,tag:tag});
-}
-list.sort((a,b)=>b.score-a.score);
-let me=zodiacOf(+year.value);
-let names=lang=="en"?ZODIAC_EN:ZODIAC;
-let html="<h3>🏮 🐾 "+(lang=="en"?"Zodiac 2027 Ranking":"十二生肖2027運程排行")+" 🧧</h3>";
-html+="<p>"+(lang=="en"?"2027 Year of Goat, you are ":"2027年為羊年，你屬")+"<b>"+names[me]+"</b></p>";
-list.forEach(function(x,idx){
-html+="<p>"+(idx==0?"🥇":idx==1?"🥈":idx==2?"🥉":(idx+1)+".")+" <b>"+names[x.i]+"："+x.score+(lang=="en"?" points":"分")+"</b>"+(x.i==me?" 👈":"")+"<br><span style='font-size:14px;color:#666'>"+x.tag+"</span></p>";
-});
-rankResult.innerHTML=html;
-rankResult.style.display="block";
-rankResult.scrollIntoView({behavior:"smooth",block:"center"});
+else tag=score>=85?"財運與事業俱佳":score>=75?"平穩並有收穫":"宜穩重，不宜胡亂投資";
+list.push({i:i,score:score,tag:tag});}
+list.sort((a,b)=>b.score-a.score);let me=zodiacOf(+year.value),names=lang=="en"?ZODIAC_EN:ZODIAC;
+let html="<h3>🏮 🐾 "+(lang=="en"?"Zodiac 2027 Ranking":"十二生肖2027運程排行")+" 🧧</h3><p>"+(lang=="en"?"You are ":"你屬")+"<b>"+names[me]+"</b></p>";
+list.forEach(function(x,idx){html+="<p>"+(idx+1)+". <b>"+names[x.i]+"："+x.score+(lang=="en"?" points":"分")+"</b>"+(x.i==me?" 👈":"")+"<br><span style='font-size:14px;color:#666'>"+x.tag+"</span></p>";});
+rankResult.innerHTML=html;rankResult.style.display="block";rankResult.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function setLang(l){
-lang=l;
-btnZh.className=l=="zh"?"on":"";
-btnEn.className=l=="en"?"on":"";
-let t=T[l];
-title.textContent=t.title;
-sub.textContent=t.sub;
-label.textContent=t.label;
-yLabel.textContent=t.y;
-mLabel.textContent=t.m;
-dLabel.textContent=t.d;
-gLabel.textContent=t.g;
-gender.options[0].text=t.boy;
-gender.options[1].text=t.girl;
-gender.options[2].text=t.neutral;
-goBtn.innerHTML=t.go+hint();
-clearBtn.textContent=t.clear;
-saved.textContent=t.saved;
-shareBtn.textContent=t.share;
-visitors.textContent=t.visitors;
-membersLabel.textContent=t.members;
-note.textContent=t.note;
+lang=l;btnZh.className=l=="zh"?"on":"";btnEn.className=l=="en"?"on":"";let t=T[l];
+title.textContent=t.title;sub.textContent=t.sub;label.textContent=t.label;yLabel.textContent=t.y;mLabel.textContent=t.m;dLabel.textContent=t.d;gLabel.textContent=t.g;
+gender.options[0].text=t.boy;gender.options[1].text=t.girl;gender.options[2].text=t.neutral;
+goBtn.innerHTML=t.go+hint();clearBtn.textContent=t.clear;saved.textContent=t.saved;shareBtn.textContent=t.share;visitors.textContent=t.visitors;membersLabel.textContent=t.members;note.textContent=t.note;
 if(l=="en"){
-topPaid.innerHTML="🏮 👑 Paid HK$18 🍊<br>Unlimited to 31 Dec 2027<small>Paid members get detailed analysis</small>";
-midnightBar.innerHTML="🕛 Resets 24:00 nightly<br>Play again after 24:00";
-whatsappBtn.innerHTML="💬 WhatsApp Us<span class='btnHint'>Tap to message</span>";
-installBtn.innerHTML="📲 Add to Home ▼<span class='btnHint'>Tap open / close</span>";
-installHelp.innerHTML="<img src='51646393-03e3-f93e-e4c6-1be272fd7832.jpeg'><b>📱 iPhone:</b><br>1️⃣ Tap Share ⬆️<br>2️⃣ Add to Home Screen<br>3️⃣ Tap Add<br><b>📱 Android:</b><br>1️⃣ Tap ⋮<br>2️⃣ Install / Add to Home<br>3️⃣ Tap Install";
-intro.innerHTML="🆓 <b>Free 3/day</b><br>📈 <b>Member 5/day:</b> Career, Love, Name, Avoid Tips<br>👑 <b>Paid HK$18 unlimited:</b> Detailed monthly analysis and Detailed Avoid Guide<br>🎁 <b>7-day Draw, prize guaranteed</b>";
-moreTeaser.innerHTML="<b>🔒 Log in to see more!</b><p>Member 5/day<br>Avoid Tips<br>Paid detailed guide</p><button onclick=\"showLogin('yearly')\">Free Register 👉</button>";
+topPaid.innerHTML="🏮 👑 Paid HK$18 🍊<br>Unlimited to 31 Dec 2027<small>Detailed analysis</small>";midnightBar.innerHTML="🕛 Resets 24:00 nightly";
+whatsappBtn.innerHTML="💬 WhatsApp Us";installBtn.innerHTML="📲 Add to Home ▼";
+installHelp.innerHTML="<b>📱 iPhone:</b> Share, Add to Home Screen<br><b>📱 Android:</b> Menu, Install";
+intro.innerHTML="🆓 <b>Free 3/day</b><br>📈 <b>Member 5/day</b><br>👑 <b>Paid HK$18 unlimited</b><br>🎁 <b>7-day Draw</b>";
+moreTeaser.innerHTML="<b>🔒 Log in to see more!</b><button onclick=\"showLogin('yearly')\">Free Register 👉</button>";
 rankBtn.innerHTML="🐾 Zodiac 2027 Ranking (Free)"+hint();
-cnLabel.textContent="Chinese Name (Paid)";
-numLabel.textContent="Phone / Car Plate (Paid)";
-pyLabel.textContent="Partner Birth Year (Paid)";
-pmLabel.textContent="Partner Birth Month";
-pdLabel.textContent="Partner Birth Day";
-paidInputBtn.innerHTML="✅ Submit<span class='btnHint'>Tap to show Paid result</span>";
-payBox.innerHTML="<b>🏮 👑 Paid HK$18 🍊</b><p>Detailed analysis and Detailed Avoid Guide</p><a class='payLink' href='https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294' target='_blank'>Pay HK$18 PayMe 👉</a><a class='payWhatsapp' href='https://wa.me/85266252256?text=Hello%2C%20I%20paid%20HK%2418' target='_blank'>💬 I Paid, WhatsApp</a>";
-fbTitle.textContent="🍀 Free Registration";
-fbSub.textContent="Unlock Member Version, 5/day, free";
-fbEmail.placeholder="Email";
-fbPass.placeholder="Password (6+ characters)";
-fbRegister.textContent="Free Register";
-fbLogin.textContent="Registered, Log In";
-fbForgot.textContent="🔑 Forgot Password? Email reset";
-redeemTitle.textContent="🏮 🎁 Redeem Prize 🧧";
-redeemText.innerHTML="1️⃣ Register / log in<br>2️⃣ Enter code<br>3️⃣ Tap Redeem";
-giftCode.placeholder="Winning code";
-giftBtn.innerHTML="✅ Redeem";
-redeemCloseBtn.innerHTML="Close";
-step1.textContent="① Birth Date";
-step2.textContent="② Reading";
-step3.textContent="③ Result";
+payBox.innerHTML="<b>🏮 👑 Paid HK$18 🍊</b><p>Detailed analysis</p><a class='payLink' href='https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294' target='_blank'>Pay HK$18 PayMe 👉</a>";
+fbTitle.textContent="🍀 Free Registration";fbRegister.textContent="Free Register";fbLogin.textContent="Log In";fbForgot.textContent="🔑 Forgot Password?";
 }else{
-topPaid.innerHTML="🏮 👑 付費版 HK$18 🍊<br>有效至2027年12月31日，無限次使用<small>付費會員可獲得詳細分析</small>";
-midnightBar.innerHTML="🕛 每晚24:00自動更新<br>24:00後可再次使用";
-whatsappBtn.innerHTML="💬 WhatsApp查詢<span class='btnHint'>點擊開啟對話</span>";
-installBtn.innerHTML="📲 加入主畫面 ▼<span class='btnHint'>點擊開啟／再次點擊關閉</span>";
-installHelp.innerHTML="<img src='51646393-03e3-f93e-e4c6-1be272fd7832.jpeg'><b>📱 iPhone加入主畫面：</b><br>1️⃣ 點擊瀏覽器下方「分享」⬆️<br>2️⃣ 向下捲動，點擊「加入主畫面」<br>3️⃣ 點擊右上角「加入」<br><b>📱 Android加入主畫面：</b><br>1️⃣ 點擊瀏覽器右上角「⋮」<br>2️⃣ 點擊「安裝應用程式」或「加入主畫面」<br>3️⃣ 點擊「安裝／加入」";
-intro.innerHTML="🆓 <b>免費版每日3次：</b>總運程、財運、每日運程、生肖排行<br>📈 <b>會員版每日5次：</b>免費登記，另有事業、感情、英文名及避開方法<br>👑 <b>付費版 HK$18：</b>有效至2027年12月31日，無限次使用，另有每月詳細分析及詳細避開分析<br>🎁 <b>會員連續登入7日抽獎，保證有獎</b>";
-moreTeaser.innerHTML="<b>🔒 登入後可查看更多內容</b><p>會員版每日5次<br>英文名建議<br>避開方法<br>付費版詳細分析</p><button onclick=\"showLogin('yearly')\">免費登記，立即啟用 👉</button>";
+topPaid.innerHTML="🏮 👑 付費版 HK$18 🍊<br>有效至2027年12月31日，無限次使用<small>付費會員可獲得詳細分析</small>";midnightBar.innerHTML="🕛 每晚24:00自動更新<br>24:00後可再次使用";
+whatsappBtn.innerHTML="💬 WhatsApp查詢<span class='btnHint'>點擊開啟對話</span>";installBtn.innerHTML="📲 加入主畫面 ▼<span class='btnHint'>點擊開啟／再次點擊關閉</span>";
+installHelp.innerHTML="<img src='51646393-03e3-f93e-e4c6-1be272fd7832.jpeg'><b>📱 iPhone：</b>分享，加入主畫面<br><b>📱 Android：</b>選單，安裝應用程式";
+intro.innerHTML="🆓 <b>免費版每日3次</b><br>📈 <b>會員版每日5次</b>，另有避開方法<br>👑 <b>付費版 HK$18</b>，另有詳細避開分析<br>🎁 <b>連續登入7日抽獎，保證有獎</b>";
+moreTeaser.innerHTML="<b>🔒 登入後可查看更多內容</b><button onclick=\"showLogin('yearly')\">免費登記，立即啟用 👉</button>";
 rankBtn.innerHTML="🐾 十二生肖2027運程排行（免費）"+hint();
-cnLabel.textContent="中文姓名（付費版五行分析）";
-numLabel.textContent="電話／車牌號碼（付費版號碼分析）";
-pyLabel.textContent="對方出生年份（付費版配對分析）";
-pmLabel.textContent="對方出生月份";
-pdLabel.textContent="對方出生日期";
-paidInputBtn.innerHTML="✅ 確認輸入<span class='btnHint'>填妥後點擊查看付費版結果</span>";
-payBox.innerHTML="<b>🏮 👑 2027付費版 HK$18 🍊</b><p>有效至2027年12月31日，無限次使用<br>每月詳細分析、破財指數、號碼分析、配對分析、五行分析及詳細避開分析</p><p>付款時請於PayMe訊息填寫登記電郵，8小時內啟用。</p><a class='payLink' href='https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294' target='_blank'>使用PayMe付款 HK$18 👉</a><a class='payWhatsapp' href='https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%B7%B2%E4%BB%98%E6%AC%BEHK%2418' target='_blank'>💬 已付款，WhatsApp通知</a>";
-fbTitle.textContent="🍀 免費登記會員";
-fbSub.textContent="登記後可使用英文名建議及2027會員版，每日5次，費用全免";
-fbEmail.placeholder="電郵";
-fbPass.placeholder="密碼（最少6個字元）";
-fbRegister.textContent="免費登記";
-fbLogin.textContent="已登記，登入";
-fbForgot.textContent="🔑 忘記密碼？寄送重設電郵";
-redeemTitle.textContent="🏮 🎁 獎品兌換 🧧";
-redeemText.innerHTML="1️⃣ 先以個人電郵登記／登入<br>2️⃣ 輸入中獎編號<br>3️⃣ 點擊兌換，即可啟用付費會員";
-giftCode.placeholder="輸入中獎編號";
-giftBtn.innerHTML="✅ 兌換獎品，啟用付費會員";
-redeemCloseBtn.innerHTML="關閉";
-step1.textContent="① 輸入生日";
-step2.textContent="② 分析運程";
-step3.textContent="③ 查看結果";
+payBox.innerHTML="<b>🏮 👑 2027付費版 HK$18 🍊</b><p>每月詳細分析及詳細避開分析</p><p>付款時請填寫登記電郵，8小時內啟用。</p><a class='payLink' href='https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294' target='_blank'>使用PayMe付款 HK$18 👉</a><a class='payWhatsapp' href='https://wa.me/85266252256' target='_blank'>💬 已付款，WhatsApp通知</a>";
+fbTitle.textContent="🍀 免費登記會員";fbRegister.textContent="免費登記";fbLogin.textContent="已登記，登入";fbForgot.textContent="🔑 忘記密碼？寄送重設電郵";
 }
-showToday();
-updateMemberUI();
+showToday();updateMemberUI();
 }
-function clearSaved(){
-localStorage.removeItem("birthday");
-localStorage.removeItem("partnerBirthday");
-localStorage.removeItem("chineseName");
-localStorage.removeItem("luckyNumber");
-chineseName.value="";
-luckyNumber.value="";
-saved.style.display="none";
-closeAll();
-year.value=2026;month.value=1;day.value=1;
-partnerYear.value=2026;partnerMonth.value=1;partnerDay.value=1;
-alert(T[lang].cleared);
-checkLock();
-}
-function saveBirthday(){
-localStorage.setItem("birthday",year.value+"-"+month.value+"-"+day.value);
-saved.style.display="block";
-}
+function clearSaved(){localStorage.removeItem("birthday");saved.style.display="none";closeAll();alert(T[lang].cleared);checkLock();}
+function saveBirthday(){localStorage.setItem("birthday",year.value+"-"+month.value+"-"+day.value);saved.style.display="block";}
 function englishName(){
-let t=T[lang];
-saveBirthday();
-let seed=year.value*10000+month.value*100+ +day.value;
-let list=NAMES[gender.value];
-let pick=list[seed%list.length];
-let pick2=list[(seed+5)%list.length];
-nameResult.innerHTML="<h3>🏮 "+t.nameTitle+" 🧧</h3><p>👋 <b>"+t.welcome+"</b></p><p class='bigName'>"+pick[0]+"</p><p>💡 <b>"+t.meaning+"：</b>"+(lang=="en"?pick[2]:pick[1])+"</p><p>"+t.based+"</p><p>✨ <b>第二選擇：</b>"+pick2[0]+"（"+(lang=="en"?pick2[2]:pick2[1])+"）</p>";
-nameResult.style.display="block";
-nameResult.scrollIntoView({behavior:"smooth",block:"center"});
+let t=T[lang];saveBirthday();let seed=year.value*10000+month.value*100+ +day.value;
+let list=NAMES[gender.value],pick=list[seed%list.length],pick2=list[(seed+5)%list.length];
+nameResult.innerHTML="<h3>🏮 "+t.nameTitle+" 🧧</h3><p class='bigName'>"+pick[0]+"</p><p>💡 <b>"+t.meaning+"：</b>"+(lang=="en"?pick[2]:pick[1])+"</p><p>✨ <b>第二選擇：</b>"+pick2[0]+"</p>";
+nameResult.style.display="block";nameResult.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function avoidHtml(seed,paid){
 let weak=seed%4;
 if(lang=="en"){
-let wear=["Red","Gold","Green","Purple","Yellow","Blue"][seed%6];
-let avoid=["Black","Grey","White","Dark Blue","Brown","Pink"][(seed+2)%6];
-let dir=["East","South","West","North","Southeast","Northeast","Southwest","Northwest"][seed%8];
-let badDir=["West","North","East","South","Northwest","Southwest","Northeast","Southeast"][seed%8];
+let wear=["Red","Gold","Green","Purple","Yellow","Blue"][seed%6],avoid=["Black","Grey","White","Dark Blue","Brown","Pink"][(seed+2)%6];
+let dir=["East","South","West","North","Southeast","Northeast","Southwest","Northwest"][seed%8],badDir=["West","North","East","South","Northwest","Southwest","Northeast","Southeast"][seed%8];
 let weakName=["Wealth","Career","Love","Health"][weak];
-let weakTip=["Do not lend money, no big bets","Check work twice","Listen first","Sleep early, less cold spicy food"][weak];
-if(!paid)return "<div class='yearRow'><h3>🛡️ Avoid Tips (Member)</h3><p>⚠️ <b>Weakest: "+weakName+"</b><br>"+weakTip+"</p><p>👕 <b>Wear:</b> "+wear+"<br>🚫 <b>Avoid:</b> All "+avoid+"</p><p>🧭 <b>Go:</b> "+dir+"　<b>Avoid:</b> "+badDir+"</p></div>";
-return "<div class='yearRow'><h3>🛡️ Detailed Avoid Guide (Paid)</h3><p>⚠️ <b>Weakest: "+weakName+"</b><br>"+weakTip+"</p><p>👕 <b>Clothes:</b> "+wear+" top, light trousers, clean shoes<br>🚫 <b>Avoid:</b> All "+avoid+"</p><p>🧭 <b>Direction:</b> Face "+dir+" for business and contracts, avoid "+badDir+" for signing</p><p>🍀 <b>Remedy:</b> Wear "+wear+" for 3 days, walk "+dir+" for 10 minutes</p></div>";
+if(!paid)return "<div class='yearRow'><h3>🛡️ Avoid Tips (Member)</h3><p>⚠️ <b>Weakest: "+weakName+"</b></p><p>👕 <b>Wear:</b> "+wear+"<br>🚫 <b>Avoid:</b> All "+avoid+"</p><p>🧭 <b>Go:</b> "+dir+"</p></div>";
+return "<div class='yearRow'><h3>🛡️ Detailed Avoid Guide (Paid)</h3><p>⚠️ <b>Weakest: "+weakName+"</b></p><p>👕 <b>Clothes:</b> "+wear+" top<br>🚫 <b>Avoid:</b> All "+avoid+"</p><p>🧭 <b>Direction:</b> Face "+dir+" for business and contracts, avoid "+badDir+" for signing</p></div>";
 }
-let wear=["紅色","金色","綠色","紫色","黃色","藍色"][seed%6];
-let avoid=["黑色","灰色","白色","深藍色","啡色","粉紅色"][(seed+2)%6];
-let dir=["東","南","西","北","東南","東北","西南","西北"][seed%8];
-let badDir=["西","北","東","南","西北","西南","東北","東南"][seed%8];
+let wear=["紅色","金色","綠色","紫色","黃色","藍色"][seed%6],avoid=["黑色","灰色","白色","深藍色","啡色","粉紅色"][(seed+2)%6];
+let dir=["東","南","西","北","東南","東北","西南","西北"][seed%8],badDir=["西","北","東","南","西北","西南","東北","東南"][seed%8];
 let weakName=["財運","事業","感情人緣","健康"][weak];
-let weakTip=[
-"不宜借貸予人，不宜大額投注，購物前宜三思",
-"不宜與上司爭辯，提交工作前宜覆核，行事宜低調",
-"不宜言辭傷人，宜先聆聽，避免重提舊事",
-"宜早休息，少食生冷辛辣，多飲水及步行"
-][weak];
-if(!paid){
-return "<div class='yearRow'><h3>🛡️ 避開方法（會員版）</h3>"+
-"<p>⚠️ <b>較弱範疇："+weakName+"</b><br>"+weakTip+"</p>"+
-"<p>👕 <b>衣著：</b>宜穿"+wear+"上衣，鮮明顏色有助提升運勢<br>🚫 <b>避免：</b>全套"+avoid+"，顏色過於暗沉</p>"+
-"<p>🧭 <b>宜往：</b>"+dir+"面　<b>避免：</b>在"+badDir+"面處理重大決定</p>"+
-"<p style='color:#7b2d8b'><b>👑 付費版另有詳細避開分析。</b></p></div>";
-}
-return "<div class='yearRow'><h3>🛡️ 詳細避開分析（付費版）</h3>"+
-"<p>⚠️ <b>較弱範疇："+weakName+"</b><br>"+weakTip+"</p>"+
+let weakTip=["不宜借貸予人，不宜大額投注，購物前宜三思","不宜與上司爭辯，提交工作前宜覆核","不宜言辭傷人，宜先聆聽","宜早休息，少食生冷辛辣"][weak];
+if(!paid)return "<div class='yearRow'><h3>🛡️ 避開方法（會員版）</h3><p>⚠️ <b>較弱範疇："+weakName+"</b><br>"+weakTip+"</p><p>👕 <b>衣著：</b>宜穿"+wear+"上衣<br>🚫 <b>避免：</b>全套"+avoid+"</p><p>🧭 <b>宜往：</b>"+dir+"面　<b>避免：</b>"+badDir+"面處理重大決定</p></div>";
+return "<div class='yearRow'><h3>🛡️ 詳細避開分析（付費版）</h3><p>⚠️ <b>較弱範疇："+weakName+"</b><br>"+weakTip+"</p>"+
 "<p>👕 <b>衣著：</b>"+wear+"上衣，配淺色下裝，鞋履宜保持整潔<br>🚫 <b>避免顏色：</b>全套"+avoid+"，破舊暗沉衣物不宜穿著</p>"+
 "<p>📿 <b>飾物：</b>"+["金色手鏈","紅繩","玉吊墜","銀戒指","木珠手串","水晶手鏈"][seed%6]+"，宜佩戴於左手<br>🧭 <b>方向：</b>談生意、談合同宜面向"+dir+"面，簽約避免面向"+badDir+"面</p>"+
-"<p>⏰ <b>較佳時間：</b>"+["上午9至11時","上午11時至下午1時","下午1至3時","下午3至5時","下午5至7時","晚上7至9時"][seed%6]+"處理重要事務<br>🍲 <b>飲食：</b>"+["暖湯、薑茶","綠色蔬菜、生果","少辣，多飲水","暖飯，少飲凍飲","番薯、果仁","魚、豆腐等清淡食物"][seed%6]+"</p>"+
+"<p>⏰ <b>較佳時間：</b>"+["上午9至11時","上午11時至下午1時","下午1至3時","下午3至5時","下午5至7時","晚上7至9時"][seed%6]+"處理重要事務<br>🍲 <b>飲食：</b>"+["暖湯、薑茶","綠色蔬菜、生果","少辣，多飲水","暖飯，少飲凍飲","番薯、果仁","清淡食物"][seed%6]+"</p>"+
 "<p>🪑 <b>家居／辦公桌：</b>"+dir+"面可放置綠色植物或金色擺設，並清理雜物<br>🗣️ <b>言談：</b>回覆前稍作停頓，避免情緒激動時發送訊息</p>"+
 "<p>🍀 <b>化解方法：</b>連續3日穿著"+wear+"，向"+dir+"面步行10分鐘，待人以禮，主動問候</p></div>";
 }
 function yearlySummary(seed,paid){
-let t=T.zh;
-let by=+year.value;
-let me=zodiacOf(by);
-let goat=zodiacOf(2027);
-let score=68+((seed+2027*37)%32);
-let sanhe=[[0,4,8],[1,5,9],[2,6,10],[3,7,11]];
-let liuhe={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6};
-let hai={0:7,7:0,1:6,6:1,2:5,5:2,3:4,4:3,8:11,11:8,9:10,10:9};
+let t=T.zh,by=+year.value,me=zodiacOf(by),score=68+((seed+2027*37)%32);
+let sanhe=[[0,4,8],[1,5,9],[2,6,10],[3,7,11]],liuhe={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6};
 let mySanhe=sanhe.find(g=>g.includes(me)).filter(i=>i!=me);
-let chong=(me+6)%12;
-let relation="";
-let relText="";
-if(me==goat){relation="本命年";relText="2027年為本命年，宜低調穩重，可穿紅色提升運勢。";}
-else if(chong==goat){relation="沖太歲";relText="生肖與羊年相沖，變動較多，宜審慎考慮，並注意言談。";}
-else if(liuhe[me]==goat){relation="六合太歲";relText="生肖與羊年六合，貴人運較旺，整體屬佳年。";}
-else if(mySanhe.includes(goat)){relation="三合太歲";relText="生肖與羊年三合，人緣及合作運較佳。";}
-else{relation="平穩";relText="運程平穩，努力可望有所收穫。";}
-let html="<p>🐾 <b>出生年份："+by+"年，屬"+ZODIAC[me]+"</b>，2027年為羊年</p>";
-html+="<p>⭐ <b>2027年"+(paid?"付費版":"會員版")+"："+score+"分・"+relation+"</b></p>";
-html+="<p>💡 "+relText+"</p>";
-html+="<p>💰 <b>財運：</b>"+t.wealth[seed%4]+"</p>";
-html+="<p>💼 <b>事業：</b>"+t.career[(seed+1)%4]+"</p>";
-html+="<p>❤️ <b>感情人緣：</b>"+t.love[(seed+2)%4]+"</p>";
-if(paid){
-html+="<p>🏥 <b>健康：</b>"+t.health[(seed+3)%4]+"</p>";
-html+="<p>🍀 <b>幸運數字：</b>"+((seed%49)+1)+"　<b>幸運顏色：</b>"+t.colors[seed%6]+"</p>";
-html+="<p>💚 <b>三合貴人：</b>"+ZODIAC[mySanhe[0]]+"、"+ZODIAC[mySanhe[1]]+"　<b>六合貴人：</b>"+ZODIAC[liuhe[me]]+"<br>🔴 <b>相沖：</b>"+ZODIAC[chong]+"　🟠 <b>相害：</b>"+ZODIAC[hai[me]]+"</p>";
-}else{
+let html="<p>🐾 <b>出生年份："+by+"年，屬"+ZODIAC[me]+"</b></p><p>⭐ <b>2027年"+(paid?"付費版":"會員版")+"："+score+"分</b></p>"+
+"<p>💰 <b>財運：</b>"+t.wealth[seed%4]+"</p><p>💼 <b>事業：</b>"+t.career[(seed+1)%4]+"</p><p>❤️ <b>感情人緣：</b>"+t.love[(seed+2)%4]+"</p>";
+if(paid)html+="<p>🏥 <b>健康：</b>"+t.health[(seed+3)%4]+"</p><p>🍀 <b>幸運數字：</b>"+((seed%49)+1)+"　<b>幸運顏色：</b>"+t.colors[seed%6]+"</p>";
 html+="<p>💚 <b>三合貴人：</b>"+ZODIAC[mySanhe[0]]+"、"+ZODIAC[mySanhe[1]]+"　<b>六合貴人：</b>"+ZODIAC[liuhe[me]]+"</p>";
-}
 return html+avoidHtml(seed,paid);
 }
-function yearly(){
-saveBirthday();
-let seed=+year.value*10000+ +month.value*100+ +day.value;
-yearResult.innerHTML="<h3>🏮 📈 2027會員版 🧧</h3>"+yearlySummary(seed,false)+"<p style='color:#7b2d8b'><b>👑 付費版另有每月詳細分析及詳細避開分析。</b></p>";
-yearResult.style.display="block";
-yearResult.scrollIntoView({behavior:"smooth",block:"center"});
-}
-function toggleMonth(m){
-for(let i=1;i<=12;i++){
-let b=document.getElementById("monthBody"+i);
-let h=document.getElementById("monthHead"+i);
-if(i==m&&b.style.display!="block"){
-b.style.display="block";
-h.className="monthHead open";
-}else{
-b.style.display="none";
-h.className="monthHead";
-}
-}
-}
+function yearly(){saveBirthday();let seed=+year.value*10000+ +month.value*100+ +day.value;
+yearResult.innerHTML="<h3>🏮 📈 2027會員版 🧧</h3>"+yearlySummary(seed,false);
+yearResult.style.display="block";yearResult.scrollIntoView({behavior:"smooth",block:"center"});}
+function toggleMonth(m){for(let i=1;i<=12;i++){let b=document.getElementById("monthBody"+i),h=document.getElementById("monthHead"+i);if(i==m&&b.style.display!="block"){b.style.display="block";h.className="monthHead open";}else{b.style.display="none";h.className="monthHead";}}}
 function fiveElementsHtml(seed){
-let ELE=["金","木","水","火","土"];
-let ICON=["🪙","🌳","💧","🔥","⛰️"];
-let COL=["白色、金色","綠色","黑色、藍色","紅色、紫色","黃色、啡色"];
-let TIP=["宜穿白色、金色，佩戴金屬飾物","宜穿綠色，多接觸植物","宜穿黑色、藍色，多飲水","宜穿紅色、紫色，多曬太陽","宜穿黃色、啡色，行事踏實"];
-let y=+year.value;
-let m=+month.value;
-let d=+day.value;
-let counts=[0,0,0,0,0];
-counts[Math.floor(((y-4)%10+10)%10/2)]++;
-counts[[4,2,0,0,2,1,1,2,3,3,2,4][zodiacOf(y)]]++;
-counts[[4,0,0,1,1,2,1,2,3,3,2,4][m-1]]++;
-let daySeed=Math.floor(Date.UTC(y,m-1,d)/86400000);
-counts[Math.floor(((daySeed%10)+10)%10/2)]++;
-counts[(seed+m+d)%5]++;
-let weak=0;
-let strong=0;
-for(let i=1;i<5;i++){
-if(counts[i]<counts[weak])weak=i;
-if(counts[i]>counts[strong])strong=i;
-}
-let html="<div class='yearRow'><h3>🏮 🀄 中文姓名及五行分析 🧧</h3>";
-html+="<p>☯️ <b>五行分佈：</b><br>";
-for(let i=0;i<5;i++)html+=ICON[i]+" "+ELE[i]+"："+counts[i]+"　";
-html+="</p>";
-html+="<p>💪 <b>較旺："+ELE[strong]+"</b>　⚠️ <b>較弱，宜補："+ELE[weak]+"</b></p>";
-html+="<p>🍀 <b>適宜顏色：</b>"+COL[weak]+"<br>💡 "+TIP[weak]+"</p>";
-let name=chineseName.value.trim();
-if(name){
-let detail=[];
-let match=0;
-name.split("").forEach(function(ch){
-let e=ch.charCodeAt(0)%5;
-detail.push(ch+"（"+ELE[e]+"）");
-if(e==weak)match++;
-});
-html+="<p>✍️ <b>姓名："+name+"</b><br>"+detail.join("　")+"</p>";
-html+="<p>⭐ <b>姓名五行評分："+Math.min(98,68+match*12+((seed+name.length*7)%12))+"分</b></p>";
-}
-let SUGGEST=[["嘉銘","屬金，有助財運"],["嘉林","屬木，有助人緣"],["浩然","屬水，具智慧"],["煒倫","屬火，有助名氣"],["嘉城","屬土，寓意穩定"]];
-html+="<p>🎁 <b>中文名建議（補"+ELE[weak]+"）："+SUGGEST[weak][0]+"</b>，"+SUGGEST[weak][1]+"</p></div>";
-return html;
+let ELE=["金","木","水","火","土"],COL=["白色、金色","綠色","黑色、藍色","紅色、紫色","黃色、啡色"];
+let y=+year.value,m=+month.value,d=+day.value,counts=[0,0,0,0,0];
+counts[Math.floor(((y-4)%10+10)%10/2)]++;counts[(seed+m+d)%5]++;counts[m%5]++;
+let weak=counts.indexOf(Math.min.apply(null,counts));
+let html="<div class='yearRow'><h3>🏮 🀄 中文姓名及五行分析 🧧</h3><p>☯️ <b>較弱，宜補："+ELE[weak]+"</b></p><p>🍀 <b>適宜顏色：</b>"+COL[weak]+"</p>";
+if(chineseName.value.trim())html+="<p>✍️ <b>姓名："+chineseName.value.trim()+"</b></p>";
+return html+"</div>";
 }
 function numberHtml(seed){
 let raw=luckyNumber.value.trim().toUpperCase();
 let html="<div class='yearRow'><h3>🏮 📱 電話／車牌號碼分析 🧧</h3>";
 if(!raw)return html+"<p>尚未輸入號碼，請於上方輸入後點擊確認。</p></div>";
-let sum=0;
-let good=0;
-let bad=0;
-for(let i=0;i<raw.length;i++){
-let c=raw[i];
-if(c>="0"&&c<="9"){
-sum+=+c;
-if([1,3,6,8,9].includes(+c))good++;
-if([0,4].includes(+c))bad++;
-}else if(c>="A"&&c<="Z"){
-sum+=(c.charCodeAt(0)-64)%10;
-}
-}
+let sum=0,goodList=[],badList=[];
+for(let i=0;i<raw.length;i++){let c=raw[i];
+if(c>="0"&&c<="9"){sum+=+c;if([1,3,6,8,9].includes(+c))goodList.push(c);if([0,4].includes(+c))badList.push(c);}
+else if(c>="A"&&c<="Z")sum+=(c.charCodeAt(0)-64)%10;}
+let good=goodList.length,bad=badList.length;
 let score=Math.max(55,Math.min(98,68+good*3-bad*4+((sum+seed)%15)));
 let breakIdx=Math.max(5,Math.min(85,100-score+((sum*7)%11)-5));
-return html+"<p>📱 <b>號碼："+raw+"</b></p><p>⭐ <b>號碼評分："+score+"分</b></p><p>🧨 <b>破財指數："+breakIdx+"</b></p><p>🍀 <b>吉利數字：</b>"+good+"個　<b>宜留意數字：</b>"+bad+"個</p></div>";
+return html+"<p>📱 <b>號碼："+raw+"</b></p><p>⭐ <b>號碼評分："+score+"分</b></p><p>🧨 <b>破財指數："+breakIdx+"</b></p>"+
+"<p>🍀 <b>吉利數字："+(goodList.length?goodList.join("、"):"無")+"（共"+good+"個）</b><br><span style='font-size:14px;color:#666'>吉利數字包括1、3、6、8、9</span></p>"+
+"<p>⚠️ <b>宜留意數字："+(badList.length?badList.join("、"):"無")+"（共"+bad+"個）</b><br><span style='font-size:14px;color:#666'>宜留意數字包括0、4</span></p></div>";
 }
 function premium(){
-saveBirthday();
-savePartner();
-let seed=+year.value*10000+ +month.value*100+ +day.value;
-let tips=["財運較旺，適合儲蓄及小額投資","事業有機會，宜主動表現","人緣較佳，適合商談合作","宜謹慎消費，避免衝動購物","貴人運較強，有需要可請人協助","感情升溫，宜多陪伴家人","工作較忙，宜注意休息","偏財或有驚喜，宜小注怡情","適合學習新知識及發展網上業務","言談宜謹慎，避免是非","宜注意健康，充足休息及運動","收成之月，過往努力可望有回報"];
-let wealthM=["正財穩定，適合儲蓄，不宜借貸予人","偏財運較旺，宜小注怡情，適可而止","消費較多，購物前宜三思","貴人帶財，合作發展較為有利","財運先慢後快，月底明顯改善","適合小額投資，不宜貪心大注"];
-let careerM=["工作順利，適合爭取新機會","工作忙碌，努力可望有回報","適合學習及嘗試新方向","或有變動，轉職宜審慎考慮","人緣有助事業，宜多商談合作","宜低調行事，避免是非"];
-let loveM=["桃花運較旺，單身者宜多參與社交","感情穩定，宜多陪伴家人","人緣較佳，貴人或在朋友之中","宜避免誤會，言談宜謹慎","感情升溫，適合旅行及慶祝","感情平穩，宜順其自然"];
-let healthM=["健康良好，宜充足休息","注意腸胃，少食生冷","多做運動，注意腰背","注意感冒及喉嚨，多飲水","注意眼睛，減少使用電話","注意血壓，避免過勞"];
-let months=[];
-let best=1;
-let worst=1;
-let bestScore=-1;
-let worstScore=999;
-for(let m=1;m<=12;m++){
-let s=62+((seed+m*137)%38);
-months.push(s);
-if(s>bestScore){bestScore=s;best=m;}
-if(s<worstScore){worstScore=s;worst=m;}
-}
+saveBirthday();savePartner();let seed=+year.value*10000+ +month.value*100+ +day.value;
+let tips=["財運較旺，適合儲蓄","事業有機會，宜主動表現","人緣較佳，適合商談合作","宜謹慎消費","貴人運較強","感情升溫","工作較忙，宜注意休息","偏財或有驚喜","適合學習新知識","言談宜謹慎","宜注意健康","收成之月"];
+let months=[],best=1,worst=1,bestScore=-1,worstScore=999;
+for(let m=1;m<=12;m++){let s=62+((seed+m*137)%38);months.push(s);if(s>bestScore){bestScore=s;best=m;}if(s<worstScore){worstScore=s;worst=m;}}
 let html="<h3>🏮 👑 2027付費版詳細分析 🧧</h3>"+yearlySummary(seed,true);
-html+="<div class='yearRow'><h3>📅 2027年每月運程</h3>";
-html+="<p>💰 <b>財運較旺月份："+best+"月</b>（"+bestScore+"分）</p>";
-html+="<p>⚠️ <b>宜謹慎月份："+worst+"月</b>（"+worstScore+"分），不宜大額投資，言談宜謹慎</p>";
-html+="<p style='font-size:14px;color:#888'>點擊月份查看詳細內容</p>";
+html+="<div class='yearRow'><h3>📅 2027年每月運程</h3><p>💰 <b>財運較旺月份："+best+"月</b></p><p>⚠️ <b>宜謹慎月份："+worst+"月</b>，不宜大額投資，言談宜謹慎</p>";
 for(let m=1;m<=12;m++){
 let breakIdx=Math.max(5,Math.min(85,100-months[m-1]+((seed+m*17)%11)-5));
-let level=breakIdx>=50?"高 🔴":breakIdx>=30?"中 🟠":"低 🟢";
 html+="<button class='monthHead' id='monthHead"+m+"' onclick='toggleMonth("+m+")'>📅 2027年"+m+"月："+months[m-1]+"分　▼<span class='btnHint'>點擊查看／再次點擊關閉</span></button>";
-html+="<div class='monthBody' id='monthBody"+m+"'>";
-html+="<p>⭐ <b>總運：</b>"+tips[(seed+m)%12]+"</p>";
-html+="<p>💰 <b>財運：</b>"+wealthM[(seed+m*2)%6]+"</p>";
-html+="<p>💼 <b>事業：</b>"+careerM[(seed+m*3)%6]+"</p>";
-html+="<p>❤️ <b>感情人緣：</b>"+loveM[(seed+m*5)%6]+"</p>";
-html+="<p>🏥 <b>健康：</b>"+healthM[(seed+m*7)%6]+"</p>";
-html+="<p>🍀 <b>幸運數字：</b>"+(((seed+m*11)%49)+1)+"　<b>幸運顏色：</b>"+T.zh.colors[(seed+m)%6]+"</p>";
-html+="<p>👑 <b>破財指數："+breakIdx+"（"+level+"）</b></p>";
-html+=avoidHtml(seed+m*31,true);
-html+="</div>";
+html+="<div class='monthBody' id='monthBody"+m+"'><p>⭐ <b>總運：</b>"+tips[(seed+m)%12]+"</p><p>👑 <b>破財指數："+breakIdx+"</b></p>"+avoidHtml(seed+m*31,true)+"</div>";
 }
-html+="</div>";
-let me=zodiacOf(+year.value);
-let other=zodiacOf(+partnerYear.value);
-let pairScore=me==other?78:Math.abs(me-other)==6?55:72+((seed+other*17)%18);
-html+="<div class='yearRow'><h3>🏮 ❤️ 雙方生肖配對分析 🧧</h3>";
-html+="<p>本人：<b>"+ZODIAC[me]+"</b>　對方：<b>"+ZODIAC[other]+"</b></p>";
-html+="<p>💘 <b>配對評分："+pairScore+"分</b></p><p>相處宜互相體諒，坦誠溝通。</p></div>";
-html+=numberHtml(seed);
-html+=fiveElementsHtml(seed);
-paidResult.innerHTML=html;
-paidResult.style.display="block";
-paidResult.scrollIntoView({behavior:"smooth",block:"center"});
-toggleMonth(1);
+html+="</div><div class='yearRow'><h3>🏮 ❤️ 雙方生肖配對分析 🧧</h3><p>本人：<b>"+ZODIAC[zodiacOf(+year.value)]+"</b>　對方：<b>"+ZODIAC[zodiacOf(+partnerYear.value)]+"</b></p></div>";
+html+=numberHtml(seed)+fiveElementsHtml(seed);
+paidResult.innerHTML=html;paidResult.style.display="block";paidResult.scrollIntoView({behavior:"smooth",block:"center"});toggleMonth(1);
 }
 function tomorrowHtml(seed){
-let t=T[lang];
-let html="";
+let t=T[lang],html="";
 for(let add=1;add<=2;add++){
-let d=new Date();
-d.setDate(d.getDate()+add);
+let d=new Date();d.setDate(d.getDate()+add);
 let tSeed=seed+d.getFullYear()*372+(d.getMonth()+1)*31+d.getDate();
-let tScore=70+(tSeed%30);
-html+="<div class='yearRow'><h3>🔮 "+(lang=="en"?(add==1?"Tomorrow":"Day After")+" Fortune":(add==1?"明日":"後日")+"運程預告")+"</h3>";
-html+="<p>📅 <b>"+(lang=="en"?"Date: ":"日期：")+"</b>"+d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()+"</p>";
-html+="<p>⭐ <b>"+tScore+(lang=="en"?" points":"分")+"</b></p>";
+html+="<div class='yearRow'><h3>🔮 "+(add==1?"明日":"後日")+"運程預告</h3><p>⭐ <b>"+(70+(tSeed%30))+"分</b></p>";
 let canSee=(window.isPaid&&add==1)||(window.tomorrowUnlock&&add==1)||(window.dayAfterUnlock&&add==2);
-if(canSee){
-html+="<p>💡 <b>"+(lang=="en"?"Tip: ":"提示：")+"</b>"+t.daily[tSeed%7]+"</p>";
-if(window.isPaid)html+=avoidHtml(tSeed,true);
-else if(window.fbUser)html+=avoidHtml(tSeed,false);
-}else{
-html+="<p>🔒 "+(lang=="en"?"Reset 24:00 nightly":"每晚24:00更新後可查看")+"</p>";
-}
+html+=canSee?"<p>💡 "+t.daily[tSeed%7]+"</p>"+avoidHtml(tSeed,window.isPaid):"<p>🔒 每晚24:00更新後可查看</p>";
 html+="</div>";
 }
 return html;
 }
 function showDaily(){
-let t=T[lang];
-let now=new Date();
-let seed=year.value*10000+month.value*100+ +day.value+now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
+let t=T[lang],now=new Date(),seed=year.value*10000+month.value*100+ +day.value+now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
 function pick(a,n){return a[(seed+n*37)%a.length];}
-let score=70+(seed%30);
-let head="<h3>🏮 "+t.dailyTitle+" 🧧</h3>";
-head+="<p>⭐ <b>"+t.r[10]+"："+score+t.r[1]+"</b></p>";
-head+="<p>💡 <b>"+t.r[13]+"：</b>"+pick(t.daily,7)+"</p>";
-if(window.isPaid){
-daily.innerHTML=head+"<p>🎲 <b>"+t.r[14]+"：</b>"+pick(t.gamble,8)+"</p>"+avoidHtml(seed,true)+tomorrowHtml(seed);
-}else if(window.fbUser){
-daily.innerHTML=head+"<p>🎲 <b>"+t.r[14]+"：</b>"+pick(t.gamble,8)+"</p>"+avoidHtml(seed,false)+tomorrowHtml(seed);
-}else{
-daily.innerHTML=head+"<p style='color:#7b2d8b'><b>🔒 會員可查看避開方法，付費版另有詳細避開分析。</b></p>"+tomorrowHtml(seed);
-}
+let head="<h3>🏮 "+t.dailyTitle+" 🧧</h3><p>⭐ <b>"+t.r[10]+"："+(70+(seed%30))+t.r[1]+"</b></p><p>💡 <b>"+t.r[13]+"：</b>"+pick(t.daily,7)+"</p>";
+daily.innerHTML=window.isPaid?head+avoidHtml(seed,true)+tomorrowHtml(seed):window.fbUser?head+avoidHtml(seed,false)+tomorrowHtml(seed):head+"<p style='color:#7b2d8b'><b>🔒 會員可查看避開方法。</b></p>"+tomorrowHtml(seed);
 daily.style.display="block";
 }
-function fortune(){
-if(openSection=="free"){closeAll();return;}
-if(!useOnce())return;
-closeAll();
-openSection="free";
-runTimeline(doFortune);
-}
+function fortune(){if(openSection=="free"){closeAll();return;}if(!useOnce())return;closeAll();openSection="free";runTimeline(doFortune);}
 function doFortune(){
-let t=T[lang];
-let seed=year.value*10000+month.value*100+ +day.value;
-saveBirthday();
+let t=T[lang],seed=year.value*10000+month.value*100+ +day.value;saveBirthday();
 function pick(a,n){return a[(seed+n*37)%a.length];}
-let score=75+(seed%25);
-let luckyNum=(seed%49)+1;
-let luckyColor=pick(t.colors,5);
-if(window.isPaid){
-result.innerHTML="<p>⭐ <b>"+t.r[0]+"（付費版）："+score+t.r[1]+"</b></p>"+
-"<p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p>"+
-"<p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p>"+
-"<p>❤️ <b>"+t.r[4]+"：</b>"+pick(t.love,3)+"</p>"+
-"<p>🏥 <b>"+t.r[5]+"：</b>"+pick(t.health,4)+"</p>"+
-"<p>🍀 <b>"+t.r[6]+"：</b>"+luckyNum+"　<b>"+t.r[7]+"：</b>"+luckyColor+"</p>"+avoidHtml(seed,true);
-}else if(window.fbUser){
-result.innerHTML="<p>⭐ <b>"+t.r[0]+"（會員版）："+score+t.r[1]+"</b></p>"+
-"<p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p>"+
-"<p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p>"+
-"<p>❤️ <b>"+t.r[4]+"：</b>"+pick(t.love,3)+"</p>"+avoidHtml(seed,false);
-}else{
-result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+t.r[1]+"</b></p>"+
-"<p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p>"+
-"<p style='color:#7b2d8b'><b>🔒 會員可查看避開方法，付費版另有詳細避開分析。</b></p>";
-}
-result.innerHTML+="<button class='shareCardBtn' onclick='share()'>📤 分享運程卡</button>";
-result.style.display="block";
-moreTeaser.style.display=window.fbUser?"none":"block";
-showDaily();
-shareText=(lang=="en"?"🧧 Free Fortune 2027\n⭐ ":"🧧 2027免費運程\n⭐ ")+score+(lang=="en"?" points\n":"分\n")+"🍀 "+luckyNum+"　🎨 "+luckyColor+"\nhttps://ryanauyanho.github.io/good-luck/?v=71";
+let score=75+(seed%25),luckyNum=(seed%49)+1,luckyColor=pick(t.colors,5);
+result.innerHTML="<p>⭐ <b>"+t.r[0]+"："+score+t.r[1]+"</b></p><p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p>"+
+(window.isPaid?"<p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p><p>🏥 <b>"+t.r[5]+"：</b>"+pick(t.health,4)+"</p>"+avoidHtml(seed,true):
+window.fbUser?"<p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p>"+avoidHtml(seed,false):
+"<p style='color:#7b2d8b'><b>🔒 會員可查看避開方法。</b></p>")+
+"<button class='shareCardBtn' onclick='share()'>📤 分享運程卡</button>";
+result.style.display="block";moreTeaser.style.display=window.fbUser?"none":"block";showDaily();
+shareText="🧧 2027免費運程\n⭐ "+score+"分\n🍀 "+luckyNum+"　🎨 "+luckyColor+"\nhttps://ryanauyanho.github.io/good-luck/?v=72";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
-function share(){
-if(navigator.share){
-navigator.share({title:lang=="en"?"Free Fortune 2027":"2027免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=71"});
-}else{
-navigator.clipboard.writeText(shareText);
-alert(T[lang].copied);
-}
-}
+function share(){if(navigator.share)navigator.share({title:"2027免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=72"});else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}}
 setLang("zh");
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, updateDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const app=initializeApp({
-apiKey:"AIzaSyBavXssqqq4P4mFZ6S25SNAea5YXg_gII0",
-authDomain:"good-luck-ff49e.firebaseapp.com",
-projectId:"good-luck-ff49e",
-storageBucket:"good-luck-ff49e.firebasestorage.app",
-messagingSenderId:"666767167290",
-appId:"1:666767167290:web:a40146822a498240424a03"
-});
-const auth=getAuth(app);
-const db=getFirestore(app);
-const $=id=>document.getElementById(id);
-const msg=t=>$("fbMsg").innerText=t;
-function busy(on){
-$("fbRegister").disabled=on;
-$("fbLogin").disabled=on;
-$("fbForgot").disabled=on;
-}
+const app=initializeApp({apiKey:"AIzaSyBavXssqqq4P4mFZ6S25SNAea5YXg_gII0",authDomain:"good-luck-ff49e.firebaseapp.com",projectId:"good-luck-ff49e",storageBucket:"good-luck-ff49e.firebasestorage.app",messagingSenderId:"666767167290",appId:"1:666767167290:web:a40146822a498240424a03"});
+const auth=getAuth(app),db=getFirestore(app),$=id=>document.getElementById(id),msg=t=>$("fbMsg").innerText=t;
+function busy(on){$("fbRegister").disabled=on;$("fbLogin").disabled=on;$("fbForgot").disabled=on;}
 window.fbLogout=()=>signOut(auth);
-function dateKey(d){
-return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-}
-function makeCode(){
-let chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-let code="";
-for(let i=0;i<8;i++)code+=chars[Math.floor(Math.random()*chars.length)];
-return code;
-}
+function dateKey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function makeCode(){let chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",code="";for(let i=0;i<8;i++)code+=chars[Math.floor(Math.random()*chars.length)];return code;}
 window.saveDrawPrize=async function(prize,wasPaid){
-let u=auth.currentUser;
-if(!u)return[];
-let today=dateKey(new Date());
-let tomorrow=new Date();
-tomorrow.setDate(tomorrow.getDate()+1);
-let data={streakCount:0,drawReady:false,streakLastDate:today,lastPrize:prize,lastPrizeDate:today,updatedAt:serverTimestamp()};
-let codes=[];
-if(wasPaid){
-let daysList=prize==1?[30]:prize==2?[7]:prize==3?[3]:prize==4?[1,1]:prize==5?[1]:[];
-for(let days of daysList){
-let code=makeCode();
-codes.push(code);
-try{
-await setDoc(doc(db,"giftCodes",code),{days:days,used:false,createdBy:u.email,createdAt:serverTimestamp()});
-}catch(e){}
-}
-if(prize==6){
-data.tomorrowUnlockDate=today;
-data.dayAfterUnlockDate=today;
-window.tomorrowUnlock=true;
-window.dayAfterUnlock=true;
-}
-}else{
+let u=auth.currentUser;if(!u)return[];
+let today=dateKey(new Date()),tomorrow=new Date();tomorrow.setDate(tomorrow.getDate()+1);
+let data={streakCount:0,drawReady:false,streakLastDate:today,lastPrize:prize,updatedAt:serverTimestamp()},codes=[];
+if(wasPaid){let daysList=prize==1?[30]:prize==2?[7]:prize==3?[3]:prize==4?[1,1]:prize==5?[1]:[];
+for(let days of daysList){let code=makeCode();codes.push(code);try{await setDoc(doc(db,"giftCodes",code),{days:days,used:false,createdBy:u.email,createdAt:serverTimestamp()});}catch(e){}}
+if(prize==6){data.tomorrowUnlockDate=today;data.dayAfterUnlockDate=today;window.tomorrowUnlock=true;window.dayAfterUnlock=true;}}
+else{
 if(prize==1){data.trialUntil=dateKey(tomorrow);window.trialUntil=data.trialUntil;window.isPaid=true;}
 if(prize==2){data.unlimitedDate=today;window.unlimitedToday=true;}
 if(prize==3){data.bonusDate=today;data.bonusPlays=(window.bonusPlays||0)+3;window.bonusPlays=data.bonusPlays;}
@@ -1302,135 +567,40 @@ if(prize==4){data.tomorrowUnlockDate=today;window.tomorrowUnlock=true;}
 if(prize==5){data.bonusDate=today;data.bonusPlays=(window.bonusPlays||0)+2;window.bonusPlays=data.bonusPlays;}
 if(prize==6){data.bonusDate=today;data.bonusPlays=(window.bonusPlays||0)+1;window.bonusPlays=data.bonusPlays;}
 }
-window.streakCount=0;
-window.drawReady=false;
-try{
-await setDoc(doc(db,"members",u.uid),data,{merge:true});
-}catch(e){}
+window.streakCount=0;window.drawReady=false;
+try{await setDoc(doc(db,"members",u.uid),data,{merge:true});}catch(e){}
 return codes;
 };
 window.redeemGiftCode=async function(code){
-let u=auth.currentUser;
-if(!u)return;
-try{
-let snap=await getDoc(doc(db,"giftCodes",code));
-if(!snap.exists()){
-alert(lang=="en"?"Winning code is wrong":"中獎編號不正確，請檢查");
-return;
-}
-let data=snap.data();
-if(data.used){
-alert(lang=="en"?"Code already redeemed":"此中獎編號已兌換");
-return;
-}
-let until=new Date();
-until.setDate(until.getDate()+(data.days||1));
-let untilKey=dateKey(until);
+let u=auth.currentUser;if(!u)return;
+try{let snap=await getDoc(doc(db,"giftCodes",code));
+if(!snap.exists()){alert("中獎編號不正確，請檢查");return;}
+let data=snap.data();if(data.used){alert("此中獎編號已兌換");return;}
+let until=new Date();until.setDate(until.getDate()+(data.days||1));let untilKey=dateKey(until);
 if(untilKey>"2027-12-31")untilKey="2027-12-31";
 await updateDoc(doc(db,"giftCodes",code),{used:true,usedBy:u.email,usedAt:serverTimestamp()});
 await setDoc(doc(db,"members",u.uid),{trialUntil:untilKey,updatedAt:serverTimestamp()},{merge:true});
-window.trialUntil=untilKey;
-window.isPaid=true;
-updateMemberUI();
-closeRedeem();
-alert(lang=="en"?"✅ Redeemed, Paid until "+untilKey:"✅ 兌換成功，付費會員有效期至"+untilKey);
-}catch(e){
-alert(lang=="en"?"Cannot redeem":"未能兌換，請檢查中獎編號");
-}
+window.trialUntil=untilKey;window.isPaid=true;updateMemberUI();closeRedeem();alert("✅ 兌換成功，有效期至"+untilKey);
+}catch(e){alert("未能兌換，請檢查中獎編號");}
 };
-$("fbRegister").onclick=async()=>{
-busy(true);
-msg(lang=="en"?"⏳ Registering…":"⏳ 正在登記，請稍候");
-try{
-await createUserWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);
-msg(lang=="en"?"✅ Registered":"✅ 登記成功");
-}catch(e){
-msg(lang=="en"?"Password 6+ characters":"未能登記，密碼最少6個字元");
-}
-busy(false);
-};
-$("fbLogin").onclick=async()=>{
-busy(true);
-msg(lang=="en"?"⏳ Logging in…":"⏳ 正在登入，請稍候");
-try{
-await signInWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);
-msg(lang=="en"?"✅ Logged in":"✅ 登入成功");
-}catch(e){
-msg(lang=="en"?"Check email and password":"未能登入，請檢查電郵及密碼");
-}
-busy(false);
-};
-$("fbForgot").onclick=async()=>{
-let email=$("fbEmail").value.trim();
-if(!email){
-msg(lang=="en"?"Enter email first":"請先輸入登記電郵");
-return;
-}
-busy(true);
-try{
-await sendPasswordResetEmail(auth,email);
-msg(lang=="en"?"✅ Sent, check email":"✅ 已寄送，請查看電郵");
-}catch(e){
-msg(lang=="en"?"Cannot send":"未能寄送，請檢查電郵");
-}
-busy(false);
-};
+$("fbRegister").onclick=async()=>{busy(true);try{await createUserWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);msg("✅ 登記成功");}catch(e){msg("未能登記，密碼最少6個字元");}busy(false);};
+$("fbLogin").onclick=async()=>{busy(true);try{await signInWithEmailAndPassword(auth,$("fbEmail").value.trim(),$("fbPass").value);msg("✅ 登入成功");}catch(e){msg("未能登入，請檢查電郵及密碼");}busy(false);};
+$("fbForgot").onclick=async()=>{let email=$("fbEmail").value.trim();if(!email){msg("請先輸入登記電郵");return;}busy(true);try{await sendPasswordResetEmail(auth,email);msg("✅ 已寄送，請查看電郵");}catch(e){msg("未能寄送");}busy(false);};
 onAuthStateChanged(auth,async u=>{
-window.fbUser=u;
-window.isPaid=false;
-window.paidUntil="";
-window.streakCount=0;
-window.drawReady=false;
-window.bonusPlays=0;
-window.unlimitedToday=false;
-window.tomorrowUnlock=false;
-window.dayAfterUnlock=false;
-window.trialUntil="";
+window.fbUser=u;window.isPaid=false;window.paidUntil="";window.streakCount=0;window.drawReady=false;window.bonusPlays=0;window.unlimitedToday=false;window.tomorrowUnlock=false;window.dayAfterUnlock=false;window.trialUntil="";
 if(u){
-try{
-let snap=await getDoc(doc(db,"members",u.uid));
-let data=snap.exists()?snap.data():{};
-let today=dateKey(new Date());
-let y=new Date();
-y.setDate(y.getDate()-1);
-let yesterday=dateKey(y);
-if(data.paid===true){
-window.paidUntil=data.paidUntil||"2027-12-31";
-if(String(window.paidUntil)>=today)window.isPaid=true;
-}
-if(data.trialUntil&&String(data.trialUntil)>=today){
-window.trialUntil=data.trialUntil;
-window.isPaid=true;
-}
-window.bonusPlays=data.bonusDate==today?(data.bonusPlays||0):0;
-window.unlimitedToday=data.unlimitedDate==today;
-window.tomorrowUnlock=data.tomorrowUnlockDate==today;
-window.dayAfterUnlock=data.dayAfterUnlockDate==today;
-window.drawReady=data.drawReady===true;
-window.streakCount=data.streakCount||0;
-if(!window.drawReady&&data.streakLastDate!=today){
-window.streakCount=data.streakLastDate==yesterday?window.streakCount+1:1;
-if(window.streakCount>=7){
-window.streakCount=7;
-window.drawReady=true;
-}
-}
-await setDoc(doc(db,"members",u.uid),{
-email:u.email,
-birthday:localStorage.getItem("birthday")||"",
-streakCount:window.streakCount,
-streakLastDate:today,
-drawReady:window.drawReady,
-updatedAt:serverTimestamp()
-},{merge:true});
+try{let snap=await getDoc(doc(db,"members",u.uid)),data=snap.exists()?snap.data():{},today=dateKey(new Date());
+let y=new Date();y.setDate(y.getDate()-1);let yesterday=dateKey(y);
+if(data.paid===true){window.paidUntil=data.paidUntil||"2027-12-31";if(String(window.paidUntil)>=today)window.isPaid=true;}
+if(data.trialUntil&&String(data.trialUntil)>=today){window.trialUntil=data.trialUntil;window.isPaid=true;}
+window.bonusPlays=data.bonusDate==today?(data.bonusPlays||0):0;window.unlimitedToday=data.unlimitedDate==today;
+window.tomorrowUnlock=data.tomorrowUnlockDate==today;window.dayAfterUnlock=data.dayAfterUnlockDate==today;
+window.drawReady=data.drawReady===true;window.streakCount=data.streakCount||0;
+if(!window.drawReady&&data.streakLastDate!=today){window.streakCount=data.streakLastDate==yesterday?window.streakCount+1:1;if(window.streakCount>=7){window.streakCount=7;window.drawReady=true;}}
+await setDoc(doc(db,"members",u.uid),{email:u.email,streakCount:window.streakCount,streakLastDate:today,drawReady:window.drawReady,updatedAt:serverTimestamp()},{merge:true});
 }catch(e){}
-$("fbBox").style.display="none";
-updateMemberUI();
-if(window.wantAction)memberFeature(window.wantAction);
-window.wantAction="";
-}else{
-updateMemberUI();
-}
+$("fbBox").style.display="none";updateMemberUI();if(window.wantAction)memberFeature(window.wantAction);window.wantAction="";
+}else updateMemberUI();
 });
 </script>
 </body>
