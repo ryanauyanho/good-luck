@@ -20,7 +20,9 @@ button:active{transform:scale(.94);filter:brightness(1.35)}
 button.pressed{transform:scale(.94);filter:brightness(1.35);opacity:.85;box-shadow:inset 0 0 0 4px rgba(255,255,255,.9)}
 button:disabled{opacity:.55}
 h1{color:#ffd700;font-size:32px;margin:14px 0 6px}
-.sub{color:#ffd700;font-weight:bold;margin-bottom:16px}
+.sub{color:#ffd700;font-weight:bold;margin-bottom:10px}
+.topPaid{max-width:480px;margin:0 auto 14px;background:linear-gradient(#ffd700,#d9a441);color:#8b0000;border:3px solid #fff;border-radius:14px;padding:12px 10px;font-size:19px;font-weight:bold;line-height:1.5;box-sizing:border-box}
+.topPaid small{display:block;color:#7b2d8b;font-size:14px}
 .lang button{font-size:17px;font-weight:bold;padding:10px 26px;border-radius:10px;border:2px solid #ffd700;margin:0 4px;background:#fff;color:#c00000}
 .lang button.on{background:#ffd700;color:#8b0000}
 .box{background:#fff6dd;border:3px solid #d9a441;border-radius:18px;padding:22px;max-width:480px;margin:16px auto;text-align:left;color:#222}
@@ -95,7 +97,8 @@ small{color:#ffd9d9}
 <button id="btnEn" onclick="setLang('en')">English</button>
 </div>
 <h1 id="title">🧧 2027全新免費運程 🧧</h1>
-<p class="sub" id="sub">完全免費・唔使登記・唔使俾錢</p>
+<p class="sub" id="sub">免費版一日3次・會員版一日5次</p>
+<div class="topPaid">👑 付費版 HK$18<br>去到2027年12月31日無限次<small>免費未登入都睇到・睇晒全部最詳細</small></div>
 <div id="memberBar">
 <span id="memberStatus">👤 未登入・會員功能未解鎖</span>
 <button id="memberBtn" class="login" onclick="memberBtnClick()">登入 / 免費登記</button>
@@ -123,7 +126,7 @@ small{color:#ffd9d9}
 <div id="intro">
 🆓 <b>免費版 一日3次：</b>總運程＋財運＋今日運程＋12生肖排行<br>
 📈 <b>會員版 一日5次：</b>免費登記，睇多事業感情＋英文名＋生肖<br>
-👑 <b>付費版 HK$18一年無限次：</b>包會員版全部＋每個月最詳細＋破財指數＋今日破財偏財＋電話車牌號碼＋兩人配對＋中文姓名五行
+👑 <b>付費版 HK$18去到2027年12月31日無限次：</b>包會員版全部＋每個月最詳細＋破財指數＋今日破財偏財＋電話車牌號碼＋兩人配對＋中文姓名五行
 </div>
 <div class="box">
 <h2 id="label">入你嘅出生年月日</h2>
@@ -145,7 +148,7 @@ small{color:#ffd9d9}
 <div id="daily"></div>
 <div id="moreTeaser">
 <b>🔒 登入之後，睇多啲！</b>
-<p>📈 2027會員版 一日5次<br>🐾 生肖相合相沖<br>🔤 會員英文名建議<br>👑 付費版 HK$18一年無限次，睇晒全部最詳細</p>
+<p>📈 2027會員版 一日5次<br>🐾 生肖相合相沖<br>🔤 會員英文名建議<br>👑 付費版 HK$18去到2027年12月31日無限次，睇晒全部最詳細</p>
 <button onclick="showLogin('yearly')">免費登記，即刻解鎖 👉</button>
 </div>
 <button class="rankBtn" id="rankBtn" onclick="toggleRank()">🐾 12生肖2027運程排行（免費）<span class="btnHint">撳下打開／再撳關閉</span></button>
@@ -154,7 +157,7 @@ small{color:#ffd9d9}
 <div id="nameResult"></div>
 <button class="yearBtn" id="yearBtn" onclick="memberFeature('yearly')">🔒 2027會員版（免費登記會員）<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="yearResult"></div>
-<button class="paidBtn" id="paidBtn" onclick="memberFeature('paid')">👑 2027付費版 HK$18一年無限次<span class="btnHint">撳下打開／再撳關閉</span></button>
+<button class="paidBtn" id="paidBtn" onclick="memberFeature('paid')">👑 2027付費版 HK$18去到2027年12月31日無限次<span class="btnHint">撳下打開／再撳關閉</span></button>
 <div id="partnerArea" style="display:none">
 <label>你嘅中文姓名（付費版計五行用）</label>
 <input id="chineseName" type="text" placeholder="例如：陳大文">
@@ -171,9 +174,9 @@ small{color:#ffd9d9}
 <p id="saved">已經記住你生日，下次唔使再入</p>
 </div>
 <div id="payBox">
-<b>👑 2027付費版 HK$18 一年無限次</b>
+<b>👑 2027付費版 HK$18 去到2027年12月31日無限次</b>
 <p>📈 包會員版全部<br>📅 2027每個月運程＋破財指數<br>🧨 今日破財指數＋偏財運<br>📱 電話／車牌號碼運程<br>❤️ 兩人生肖配對<br>🀄 中文姓名＋五行</p>
-<p>俾錢時喺PayMe訊息寫低你登記嘅電郵，8小時內開通，開通後一年無限次。</p>
+<p>俾錢時喺PayMe訊息寫低你登記嘅電郵，8小時內開通，開通後去到2027年12月31日無限次。</p>
 <a class="payLink" href="https://payme.hsbc/35e2e3cb281044639accea1d8ca0a294" target="_blank">PayMe俾 HK$18 👉<span class="btnHint">撳下打開PayMe俾錢</span></a>
 <a class="payWhatsapp" href="https://wa.me/85266252256?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E5%B7%B2%E7%B6%93%E4%BF%BE%E5%92%97HK%2418%EF%BC%8C%E6%88%91%E7%99%BB%E8%A8%98%E9%9B%BB%E9%83%B5%E4%BF%82" target="_blank">💬 俾咗錢，WhatsApp話你知<span class="btnHint">撳一下訊息對話，寫低登記電郵</span></a>
 </div>
@@ -236,12 +239,12 @@ deferredInstall=null;return;
 installHelp.style.display=installHelp.style.display=="block"?"none":"block";
 if(installHelp.style.display=="block")installHelp.scrollIntoView({behavior:"smooth",block:"center"});
 }
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=47";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=49";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
 function paidUntilText(){
-if(!window.paidUntil)return "";
+if(!window.paidUntil)return "・到期：2027年12月31日";
 let p=String(window.paidUntil).split("-");
 return p.length==3?("・到期："+p[0]+"年"+(+p[1])+"月"+(+p[2])+"日"):"・到期："+window.paidUntil;
 }
@@ -262,20 +265,20 @@ let used=getUsage(),limit=usageLimit(),locked=used>=limit;
 quotaMsg.style.display="block";
 if(locked){
 quotaMsg.style.background="#c00000";
-quotaMsg.innerHTML=window.fbUser?"🔒 今日5次用完喇，唔可以再入年月日<br>聽日再嚟，或者付費版 HK$18一年無限次 👑":"🔒 今日免費3次用完喇，唔可以再入年月日<br>免費登記會員一日5次，付費版 HK$18一年無限次 👑";
+quotaMsg.innerHTML=window.fbUser?"🔒 今日5次用完喇，唔可以再入年月日<br>聽日再嚟，或者付費版 HK$18去到2027年12月31日無限次 👑":"🔒 今日免費3次用完喇，唔可以再入年月日<br>免費登記會員一日5次，付費版 HK$18去到2027年12月31日無限次 👑";
 }else{
 quotaMsg.style.background="#7b2d8b";
-quotaMsg.innerHTML=window.isPaid?("👑 付費版：一年無限次"+paidUntilText()):("今日仲有 "+(limit-used)+" 次");
+quotaMsg.innerHTML=window.isPaid?("👑 付費版：去到2027年12月31日無限次"+paidUntilText()):("今日仲有 "+(limit-used)+" 次");
 }
 return locked;
 }
 function useOnce(){
 if(window.isPaid)return true;
-if(getUsage()>=usageLimit()){checkLock();alert(window.fbUser?"今日5次用完喇，聽日再嚟，或者付費版一年無限次":"今日免費3次用完喇，免費登記會員一日5次");return false;}
+if(getUsage()>=usageLimit()){checkLock();alert(window.fbUser?"今日5次用完喇，聽日再嚟，或者付費版去到2027年12月31日無限次":"今日免費3次用完喇，免費登記會員一日5次");return false;}
 setUsage(getUsage()+1);return true;
 }
 const T={
-zh:{title:"🧧 2027全新免費運程 🧧",sub:"免費版一日3次・付費版HK$18一年無限次",label:"入你嘅出生年月日",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameOpen:"🔤 會員英文名建議（已解鎖）",yearLock:"🔒 2027會員版（免費登記會員）",yearOpen:"📈 2027會員版（已解鎖）",clear:"清除記住嘅生日",cleared:"已經清除生日",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",notLogin:"👤 未登入・會員功能未解鎖",loginBtn:"登入 / 免費登記",logoutBtn:"登出",loggedIn:"✅ 已登入：",
+zh:{title:"🧧 2027全新免費運程 🧧",sub:"免費版一日3次・會員版一日5次",label:"入你嘅出生年月日",y:"出生年份",m:"出生月份",d:"出生日子",g:"英文名類型",boy:"男仔名",girl:"女仔名",neutral:"中性名",go:"免費睇運程",nameOpen:"🔤 會員英文名建議（已解鎖）",yearLock:"🔒 2027會員版（免費登記會員）",yearOpen:"📈 2027會員版（已解鎖）",clear:"清除記住嘅生日",cleared:"已經清除生日",saved:"已經記住你生日，下次唔使再入",share:"📤 分享給其他人",visitors:"參觀人數",members:"已登記會員參觀人數",note:"只供娛樂參考，祝你2027年身體健康，財源廣進！",copied:"已經複製好，去WhatsApp貼俾朋友啦",dailyTitle:"📅 今日每日運程",dailyDate:"今日日期",welcome:"你已經免費登記做會員",nameTitle:"🔤 你嘅英文名建議",meaning:"意思",based:"根據你出生年月日揀，呢個名同你運程最夾",notLogin:"👤 未登入・會員功能未解鎖",loginBtn:"登入 / 免費登記",logoutBtn:"登出",loggedIn:"✅ 已登入：",
 wealth:["偏財運好旺，有機會中獎同有意外之財","正財穩定，儲到錢，唔好亂投資","財運先慢後快，下半年明顯好轉","有貴人帶財，合作搵錢最有利"],
 career:["事業有新機會，夠膽試新嘢會成功","工作順利，上司賞識你","適合自己做生意同搞網上嘢","上半年辛苦啲，下半年收成"],
 love:["桃花運旺，單身有機會識到啱嘅人","感情穩定，多啲陪屋企人","人緣特別好，朋友幫到你","貴人運強，出門遇貴人"],
@@ -284,7 +287,7 @@ daily:["今日財運特別旺，買嘢有機會平啲","今日貴人運強，有
 gamble:["偏財運旺，可以小注怡情，贏咗就收手，唔好貪心","偏財運一般，玩下好喇，唔好大注，輸咗唔好追","偏財運弱，今日唔好賭，收工休息，聽日再嚟"],
 colors:["紅色","金色","綠色","紫色","黃色","藍色"],
 r:["2027總運程","分","財運","事業","感情人緣","健康","幸運數字","幸運顏色","最旺月份","月","今日運程","今日幸運數字","今日幸運顏色","今日提示","今日偏財運"]},
-en:{title:"🧧 Free Fortune 2027 🧧",sub:"Free 3/day・Paid HK$18/year unlimited",label:"Enter Your Birth Date",y:"Birth Year",m:"Birth Month",d:"Birth Day",g:"English Name Type",boy:"Boy Name",girl:"Girl Name",neutral:"Neutral Name",go:"Get My Free Fortune",nameOpen:"🔤 Member English Name (Unlocked)",yearLock:"🔒 2027 Member Version (Free Membership)",yearOpen:"📈 2027 Member Version (Unlocked)",clear:"Clear Saved Birthday",cleared:"Birthday cleared",saved:"Birthday saved",share:"📤 Share With Others",visitors:"Visitors",members:"Registered Member Visitors",note:"For entertainment only. Wishing you health and prosperity in 2027!",copied:"Copied!",dailyTitle:"📅 Today's Daily Fortune",dailyDate:"Today",welcome:"You are now a free member",nameTitle:"🔤 Your English Name Suggestion",meaning:"Meaning",based:"Chosen from your birth date",notLogin:"👤 Not logged in",loginBtn:"Log In / Free Sign Up",logoutBtn:"Log Out",loggedIn:"✅ Logged in: ",
+en:{title:"🧧 Free Fortune 2027 🧧",sub:"Free 3/day・Member 5/day",label:"Enter Your Birth Date",y:"Birth Year",m:"Birth Month",d:"Birth Day",g:"English Name Type",boy:"Boy Name",girl:"Girl Name",neutral:"Neutral Name",go:"Get My Free Fortune",nameOpen:"🔤 Member English Name (Unlocked)",yearLock:"🔒 2027 Member Version (Free Membership)",yearOpen:"📈 2027 Member Version (Unlocked)",clear:"Clear Saved Birthday",cleared:"Birthday cleared",saved:"Birthday saved",share:"📤 Share With Others",visitors:"Visitors",members:"Registered Member Visitors",note:"For entertainment only. Wishing you health and prosperity in 2027!",copied:"Copied!",dailyTitle:"📅 Today's Daily Fortune",dailyDate:"Today",welcome:"You are now a free member",nameTitle:"🔤 Your English Name Suggestion",meaning:"Meaning",based:"Chosen from your birth date",notLogin:"👤 Not logged in",loginBtn:"Log In / Free Sign Up",logoutBtn:"Log Out",loggedIn:"✅ Logged in: ",
 wealth:["Great luck with windfalls","Stable income, good for saving","Money luck improves later in the year","Partnerships bring money"],
 career:["New career opportunities","Work goes smoothly","Good for online projects","Hard work early, rewards later"],
 love:["Strong romance luck","Stable relationships","Great popularity","Strong benefactor luck"],
@@ -329,7 +332,7 @@ if(p>=100){clearInterval(iv);timelineText.textContent="✅ 計好喇！向下睇
 }
 function updateMemberUI(){
 let t=T[lang];
-paidBtn.innerHTML=(window.isPaid?("👑 2027付費版（已開通・一年無限次"+paidUntilText()+"）"):"👑 2027付費版 HK$18一年無限次")+HINT;
+paidBtn.innerHTML=(window.isPaid?("👑 2027付費版（已開通・去到2027年12月31日無限次"+paidUntilText()+"）"):"👑 2027付費版 HK$18去到2027年12月31日無限次")+HINT;
 partnerArea.style.display=window.isPaid?"block":"none";
 payBox.style.display=(window.fbUser&&!window.isPaid)?"block":"none";
 if(window.fbUser){
@@ -377,7 +380,7 @@ list.forEach(function(x,idx){
 let medal=idx==0?"🥇":idx==1?"🥈":idx==2?"🥉":(idx+1)+".";
 html+="<p>"+medal+" <b>"+ZODIAC[x.i]+"："+x.score+"分</b>"+(x.i==me?" 👈你":"")+"<br><span style='font-size:14px;color:#666'>"+x.tag+"</span></p>";
 });
-html+="<p style='color:#7b2d8b'><b>想知你自己每個月點？免費登記會員一日5次，付費版一年無限次睇晒全部。</b></p>";
+html+="<p style='color:#7b2d8b'><b>想知你自己每個月點？免費登記會員一日5次，付費版去到2027年12月31日無限次睇晒全部。</b></p>";
 rankResult.innerHTML=html;rankResult.style.display="block";rankResult.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function setLang(l){
@@ -429,7 +432,7 @@ function yearly(){
 saveBirthday();
 let seed=+year.value*10000+ +month.value*100+ +day.value;
 yearResult.innerHTML="<h3>📈 2027會員版</h3>"+yearlySummary(seed,false)+
-"<p style='color:#7b2d8b'><b>👑 付費版 HK$18一年無限次，包上面全部，再加：</b>健康、幸運數字顏色、相沖相害、每個月最詳細＋破財指數、今日破財偏財、電話車牌號碼、兩人配對、中文姓名五行。</p>";
+"<p style='color:#7b2d8b'><b>👑 付費版 HK$18去到2027年12月31日無限次，包上面全部，再加：</b>健康、幸運數字顏色、相沖相害、每個月最詳細＋破財指數、今日破財偏財、電話車牌號碼、兩人配對、中文姓名五行。</p>";
 yearResult.style.display="block";yearResult.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function toggleMonth(m){
@@ -513,7 +516,7 @@ const loveM=["桃花運旺，單身多出街識人，有機會遇到啱嘅","感
 const healthM=["健康唔錯，瞓多啲，精神自然好","注意腸胃，少食生冷同太辣","多做運動，腰骨唔好坐太耐","小心感冒同喉嚨，多飲水","眼攰頭痛，少睇電話，早啲瞓","注意血壓同心跳，唔好太勞累"];
 let months=[],best=1,worst=1,bestScore=-1,worstScore=999;
 for(let m=1;m<=12;m++){let s=62+((seed+m*137)%38);months.push(s);if(s>bestScore){bestScore=s;best=m;}if(s<worstScore){worstScore=s;worst=m;}}
-let html="<h3>👑 2027付費版（一年無限次・全部最詳細）</h3>";
+let html="<h3>👑 2027付費版（去到2027年12月31日無限次・全部最詳細）</h3>";
 html+=yearlySummary(seed,true);
 html+="<div class='yearRow'><h3>📅 2027每個月運程</h3>";
 html+="<p>💰 <b>最旺財月份："+best+"月</b>（"+bestScore+"分）</p>";
@@ -582,12 +585,12 @@ daily.innerHTML="<h3>"+t.dailyTitle+"（會員版）</h3>"+
 "<p>🎲 <b>"+t.r[14]+"：</b>"+pick(t.gamble,8)+"</p>"+
 "<p>🍀 <b>"+t.r[11]+"：</b>"+((seed%49)+1)+"　<b>"+t.r[12]+"：</b>"+pick(t.colors,6)+"</p>"+
 "<p>💡 <b>"+t.r[13]+"：</b>"+pick(t.daily,7)+"</p>"+
-"<p style='color:#7b2d8b'><b>👑 付費版仲有今日破財指數、財位、宜忌。</b></p>";
+"<p style='color:#7b2d8b'><b>👑 付費版去到2027年12月31日無限次，仲有今日破財指數、財位、宜忌。</b></p>";
 }else{
 daily.innerHTML="<h3>"+t.dailyTitle+"（免費版）</h3>"+
 "<p>⭐ <b>"+t.r[10]+"："+score+" "+t.r[1]+"</b></p>"+
 "<p>💡 <b>"+t.r[13]+"：</b>"+pick(t.daily,7)+"</p>"+
-"<p style='color:#7b2d8b'><b>🔒 登記會員一日5次睇多啲，付費版一年無限次睇晒全部。</b></p>";
+"<p style='color:#7b2d8b'><b>🔒 登記會員一日5次睇多啲，付費版去到2027年12月31日無限次睇晒全部。</b></p>";
 }
 daily.style.display="block";
 }
@@ -611,20 +614,20 @@ result.innerHTML="<p>⭐ <b>"+t.r[0]+"（付費版）："+score+" "+t.r[1]+"</b>
 result.innerHTML="<p>⭐ <b>"+t.r[0]+"（會員版）："+score+" "+t.r[1]+"</b></p>"+
 "<p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p><p>💼 <b>"+t.r[3]+"：</b>"+pick(t.career,2)+"</p>"+
 "<p>❤️ <b>"+t.r[4]+"：</b>"+pick(t.love,3)+"</p>"+
-"<p style='color:#7b2d8b'><b>👑 付費版一年無限次，仲有健康、幸運數字顏色、最旺月份同每個月最詳細。</b></p>";
+"<p style='color:#7b2d8b'><b>👑 付費版去到2027年12月31日無限次，仲有健康、幸運數字顏色、最旺月份同每個月最詳細。</b></p>";
 }else{
 result.innerHTML="<p>⭐ <b>"+t.r[0]+"（免費版）："+score+" "+t.r[1]+"</b></p>"+
 "<p>💰 <b>"+t.r[2]+"：</b>"+pick(t.wealth,1)+"</p>"+
-"<p style='color:#7b2d8b'><b>🔒 免費登記會員一日5次睇多啲，付費版一年無限次睇晒全部最詳細。</b></p>";
+"<p style='color:#7b2d8b'><b>🔒 免費登記會員一日5次睇多啲，付費版去到2027年12月31日無限次睇晒全部最詳細。</b></p>";
 }
 result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
-shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=47";
+shareText="🧧2027全新免費運程，我運程"+score+"分！https://ryanauyanho.github.io/good-luck/?v=49";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=47"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=49"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
@@ -672,8 +675,8 @@ if(u){
 try{
 let snap=await getDoc(doc(db,"members",u.uid));
 if(snap.exists()&&snap.data().paid===true){
-window.paidUntil=snap.data().paidUntil||"";
-window.isPaid=!window.paidUntil||String(window.paidUntil)>=new Date().toISOString().slice(0,10);
+window.paidUntil=snap.data().paidUntil||"2027-12-31";
+window.isPaid=String(window.paidUntil)>=new Date().toISOString().slice(0,10);
 }
 await setDoc(doc(db,"members",u.uid),{email:u.email,birthday:localStorage.getItem("birthday")||"",updatedAt:serverTimestamp()},{merge:true});
 }catch(e){}
