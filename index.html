@@ -2111,5 +2111,23 @@ function toggleMusic(){
   box.onclick=function(){ box.style.display='none'; };
 })();
 </script>
+  <style>
+#luckyBag{font-size:115px !important;filter:drop-shadow(0 0 18px gold) drop-shadow(0 0 35px red);animation:bagPulse .5s infinite alternate;}
+@keyframes bagPulse{from{transform:scale(1) rotate(-5deg);}to{transform:scale(1.15) rotate(5deg);}}
+#faiInner{
+width:290px !important;font-size:110px !important;min-height:680px !important;letter-spacing:22px !important;line-height:1.15 !important;
+background:
+radial-gradient(circle at 20% 12%,rgba(255,215,0,.7) 0 10px,transparent 11px),
+radial-gradient(circle at 82% 28%,rgba(255,182,193,.8) 0 12px,transparent 13px),
+radial-gradient(circle at 22% 48%,rgba(255,215,0,.6) 0 11px,transparent 12px),
+radial-gradient(circle at 80% 68%,rgba(255,182,193,.7) 0 10px,transparent 11px),
+radial-gradient(circle at 35% 88%,rgba(255,215,0,.7) 0 12px,transparent 13px),
+repeating-linear-gradient(45deg,rgba(255,215,0,.15) 0 6px,transparent 6px 20px),
+linear-gradient(180deg,#e60000,#7a0000) !important;
+}
+</style>
+<script>
+if(location.search.indexOf('testbag')>-1) localStorage.removeItem('bagTime');
+</script>
 </body>
 </html>
