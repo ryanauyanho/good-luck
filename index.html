@@ -215,11 +215,17 @@ const QUOTES=["🍀 今日金句：心想事成，財源廣進","🧧 今日金�
 function showToday(){
 let now=new Date();
 let week=["日","一","二","三","四","五","六"][now.getDay()];
-todayBar.textContent="📅 今日："+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日 星期"+week;
+let hour24=now.getHours();
+let ampm=hour24<12?"上午":"下午";
+let hour12=hour24%12;
+if(hour12==0)hour12=12;
+let minute=String(now.getMinutes()).padStart(2,"0");
+todayBar.textContent="📅 今日："+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日 星期"+week+" "+ampm+hour12+":"+minute;
 let seed=now.getFullYear()*372+(now.getMonth()+1)*31+now.getDate();
 todayQuote.textContent=QUOTES[seed%QUOTES.length];
 }
 showToday();
+setInterval(showToday,30000);
 let topTimer=null;
 function topPress(kind){
 let label="💬 開緊WhatsApp… ";
@@ -263,7 +269,7 @@ installBtn.textContent="📲 收起教學 ▲";
 installHelp.scrollIntoView({behavior:"smooth",block:"center"});
 }
 }
-let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=50";
+let lang="zh", shareText="🧧2027全新免費運程，免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=51";
 let openSection="";
 const HINT="<span class='btnHint'>撳下打開／再撳關閉</span>";
 window.fbUser=null; window.wantAction=""; window.isPaid=false; window.paidUntil="";
@@ -670,11 +676,11 @@ result.style.display="block";
 moreTeaser.style.display=window.fbUser?"none":"block";
 showDaily();
 let now=new Date();
-shareText="🧧2027全新免費運程\n📅 "+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日\n⭐ 我運程"+score+"分\n🍀 幸運數字："+luckyNum+"\n🎨 幸運顏色："+luckyColor+"\n"+todayQuote.textContent+"\n免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=50";
+shareText="🧧2027全新免費運程\n📅 "+now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日\n⭐ 我運程"+score+"分\n🍀 幸運數字："+luckyNum+"\n🎨 幸運顏色："+luckyColor+"\n"+todayQuote.textContent+"\n免費睇下你運程：https://ryanauyanho.github.io/good-luck/?v=51";
 result.scrollIntoView({behavior:"smooth",block:"center"});
 }
 function share(){
-if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=50"});}
+if(navigator.share){navigator.share({title:"2027全新免費運程",text:shareText,url:"https://ryanauyanho.github.io/good-luck/?v=51"});}
 else{navigator.clipboard.writeText(shareText);alert(T[lang].copied);}
 }
 updateMemberUI();
