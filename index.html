@@ -2032,176 +2032,37 @@ updateMemberUI();
 }
 });
 </script>
-  <audio id="bgm" src="music.mp3" loop></audio>
-<button id="musicBtn" onclick="toggleMusic()" style="position:fixed;top:12px;right:12px;z-index:9999;padding:10px 14px;border-radius:999px;border:none;background:#c0392b;color:#fff;font-size:16px;">🎵 音樂</button>
-<script>
-function toggleMusic(){
-  var a=document.getElementById('bgm');
-  var b=document.getElementById('musicBtn');
-  if(a.paused){a.play();b.textContent='🔇 停音樂';}
-  else{a.pause();b.textContent='🎵 音樂';}
-}
-</script>
-  <style>
-#musicBtn{background:#000 !important;color:#ffd700 !important;border:2px solid #ffd700 !important;box-shadow:0 0 12px #ffd700;}
-</style>
-<script>
-(function(){
-  var b=document.getElementById('musicBtn');
-  var x=window.innerWidth-130,y=80,dx=0.4,dy=0.3;
-  b.style.right='auto';
-  setInterval(function(){
-    x+=dx; y+=dy;
-    if(x<5||x>window.innerWidth-125) dx=-dx;
-    if(y<5||y>window.innerHeight-60) dy=-dy;
-    b.style.left=x+'px'; b.style.top=y+'px';
-  },30);
-})();
-</script>
-  <style>
-#musicBtn{animation:wiggle 0.6s infinite alternate;border-radius:18px !important;padding:6px 12px !important;font-size:14px !important;line-height:1.2;text-align:center;font-weight:bold;}
-@keyframes wiggle{from{transform:rotate(-4deg);}to{transform:rotate(4deg);}}
-</style>
-<script>
-(function(){
-  var b=document.getElementById('musicBtn');
-  var msgs=['🎵 我係音樂<br>撳我啦！','👆 撳我啦<br>撳我啦','😎 有歌聽㗎<br>試下啦','🎤 唔撳<br>走㗎啦'];
-  var i=0, playing=false;
-  b.innerHTML=msgs[0];
-  setInterval(function(){
-    if(!playing){ i=(i+1)%msgs.length; b.innerHTML=msgs[i]; }
-  },2000);
-  b.addEventListener('click',function(){
-    playing=!playing;
-    b.innerHTML=playing?'⏸️ 播緊啦<br>正！':'🎵 我係音樂<br>撳我啦！';
-  });
-})();
-</script>
-  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
-<div id="luckyBag" style="position:fixed;z-index:9998;font-size:54px;cursor:pointer;filter:drop-shadow(0 0 8px gold);">🧧</div>
-<div id="faiChun" style="display:none;position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.65);">
-  <div id="faiInner" style="position:absolute;top:0;left:50%;transform:translateX(-50%);width:160px;min-height:460px;background:linear-gradient(180deg,#e60000,#8b0000);color:#ffd700;border:6px double #ffd700;border-top:none;outline:3px solid #b8860b;box-shadow:0 0 40px gold,inset 0 0 30px rgba(255,215,0,.5);writing-mode:vertical-rl;font-family:'Ma Shan Zheng',serif;font-size:58px;letter-spacing:14px;display:flex;align-items:center;justify-content:center;padding:35px 10px;text-shadow:2px 2px 4px #000;"></div>
-</div>
 <style>
-@keyframes dropDown{from{margin-top:-550px;}to{margin-top:0;}}
-#faiInner{animation:dropDown .7s ease-out;}
+#musicBtn{position:fixed;left:12px;bottom:16px;z-index:90;font-size:19px;font-weight:900;padding:14px 16px;border-radius:16px;border:3px solid #ffd700;background:linear-gradient(#e00000,#8b0000);color:#ffd700}
+#luckyBag{position:fixed;right:14px;bottom:90px;z-index:91;width:130px;text-align:center;cursor:pointer;animation:bagSwing .6s infinite alternate}
+@keyframes bagSwing{from{transform:translateX(-10px) rotate(-6deg)}to{transform:translateX(10px) rotate(6deg)}}
+#luckyBag .bag{font-size:92px;line-height:1;filter:drop-shadow(0 0 14px gold)}
+#luckyBag .bagText{font-size:20px;font-weight:900;color:#ffe680;text-shadow:0 0 7px red}
+#faiModal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:100;align-items:center;justify-content:center}
+#faiInner{position:relative;overflow:hidden;width:275px;min-height:610px;box-sizing:border-box;padding:30px 48px;writing-mode:vertical-rl;font-family:"DFKai-SB","KaiTi","STKaiti","BiauKai",serif;font-size:108px;font-weight:900;letter-spacing:18px;line-height:1.15;color:#ffd700;text-shadow:0 0 10px #7a0000,2px 2px 0 #7a0000;border:6px solid #ffd700;border-radius:14px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,182,193,.85) 0 5px,transparent 6px) 0 0/42px 42px,radial-gradient(circle,rgba(255,215,0,.85) 0 4px,transparent 5px) 21px 21px/42px 42px,linear-gradient(180deg,#d90000,#7a0000)}
+#faiInner::before,#faiInner::after{content:"🌸\A🏮\A🌸\A🧧\A🌸\A🏮\A🌸\A🧧\A🌸\A🏮";white-space:pre;position:absolute;top:10px;font-size:30px;line-height:1.45;letter-spacing:0;writing-mode:horizontal-tb}
+#faiInner::before{left:6px}
+#faiInner::after{right:6px}
+#faiClose{position:absolute;top:14px;right:16px;z-index:2;font-size:26px;font-weight:900;border:none;border-radius:50%;width:48px;height:48px;background:#ffd700;color:#8b0000}
 </style>
+<audio id="bgMusic" src="music.mp3" loop></audio>
+<button id="musicBtn">🎵 播放音樂</button>
+<div id="luckyBag" style="display:none"><div class="bag">🧧</div><div class="bagText">✨福袋大獎✨</div></div>
+<div id="faiModal"><button id="faiClose" onclick="document.getElementById('faiModal').style.display='none'">✕</button><div id="faiInner">龍馬精神</div></div>
 <script>
 (function(){
-  var bag=document.getElementById('luckyBag');
-  var box=document.getElementById('faiChun');
-  var inner=document.getElementById('faiInner');
-  var words=['心想事成','身體健康','好運常來','財源廣進','笑口常開','萬事如意','福星高照','平安喜樂'];
-  var last=+localStorage.getItem('bagTime')||0;
-  if(Date.now()-last<3*60*60*1000){ bag.style.display='none'; return; }
-  var x=50,y=200,dx=1.6,dy=1.2;
-  setInterval(function(){
-    x+=dx; y+=dy;
-    if(x<5||x>window.innerWidth-70) dx=-dx;
-    if(y<5||y>window.innerHeight-80) dy=-dy;
-    bag.style.left=x+'px'; bag.style.top=y+'px';
-  },30);
-  bag.onclick=function(){
-    localStorage.setItem('bagTime',Date.now());
-    bag.style.display='none';
-    inner.textContent=words[Math.floor(Math.random()*words.length)];
-    box.style.display='block';
-    setTimeout(function(){ box.style.display='none'; },9000);
-  };
-  box.onclick=function(){ box.style.display='none'; };
-})();
-</script>
-  <style>
-#luckyBag{font-size:115px !important;filter:drop-shadow(0 0 18px gold) drop-shadow(0 0 35px red);animation:bagPulse .5s infinite alternate;}
-@keyframes bagPulse{from{transform:scale(1) rotate(-5deg);}to{transform:scale(1.15) rotate(5deg);}}
-#faiInner{
-width:290px !important;font-size:110px !important;min-height:680px !important;letter-spacing:22px !important;line-height:1.15 !important;
-background:
-radial-gradient(circle at 20% 12%,rgba(255,215,0,.7) 0 10px,transparent 11px),
-radial-gradient(circle at 82% 28%,rgba(255,182,193,.8) 0 12px,transparent 13px),
-radial-gradient(circle at 22% 48%,rgba(255,215,0,.6) 0 11px,transparent 12px),
-radial-gradient(circle at 80% 68%,rgba(255,182,193,.7) 0 10px,transparent 11px),
-radial-gradient(circle at 35% 88%,rgba(255,215,0,.7) 0 12px,transparent 13px),
-repeating-linear-gradient(45deg,rgba(255,215,0,.15) 0 6px,transparent 6px 20px),
-linear-gradient(180deg,#e60000,#7a0000) !important;
-}
-</style>
-<script>
-if(location.search.indexOf('testbag')>-1) localStorage.removeItem('bagTime');
-</script>
-  <style>
-#faiInner{position:relative;overflow:hidden;}
-#faiInner::before{content:"🌸🏮🌸";position:absolute;top:8px;left:0;right:0;font-size:38px;letter-spacing:25px;}
-#faiInner::after{content:"🧧🌸🧧";position:absolute;bottom:8px;left:0;right:0;font-size:38px;letter-spacing:25px;}
-#luckyBag{
-width:230px !important;height:230px !important;border-radius:50% !important;
-background:radial-gradient(circle,#fff3a0,#ffd700 45%,#ff8c00 75%,#c40000) !important;
-border:6px solid #ffe680 !important;
-box-shadow:0 0 35px gold,0 0 70px red,inset 0 0 30px #fff !important;
-display:flex !important;flex-direction:column;align-items:center;justify-content:center;
-}
-</style>
-<script>
-(function(){
-var b=document.getElementById('luckyBag');
-if(b) b.innerHTML='<div style="font-size:105px;line-height:1">🧧</div><div style="font-size:26px;font-weight:900;color:#7a0000;text-shadow:0 0 6px #fff">✨福袋大獎✨</div>';
-})();
-</script>
-  <style>
-#faiInner{width:94vw !important;max-width:380px !important;font-size:150px !important;min-height:92vh !important;letter-spacing:16px !important;line-height:1.12 !important;padding:25px 45px !important;box-sizing:border-box;}
-#faiInner::before,#faiInner::after{
-content:"🌸\A🏮\A🌸\A🧧\A🌸\A🏮\A🌸\A🧧\A🌸\A🏮" !important;
-white-space:pre !important;position:absolute;top:10px;bottom:10px;
-font-size:36px !important;line-height:1.55 !important;letter-spacing:0 !important;
-writing-mode:horizontal-tb !important;
-}
-#faiInner::before{left:6px !important;right:auto !important;}
-#faiInner::after{right:6px !important;left:auto !important;}
-#luckyBag{width:190px !important;height:190px !important;right:12px !important;left:auto !important;}
-</style>
-<script>
-(function(){
-var b=document.getElementById('luckyBag');
-if(b){b.addEventListener('click',function(){
-localStorage.setItem('bagTime',Date.now());
-setTimeout(function(){b.style.display='none';},100);
-});}
-})();
-</script>
-  <style>
-#luckyBag{
-width:135px !important;height:auto !important;background:transparent !important;
-border:none !important;box-shadow:none !important;border-radius:0 !important;
-right:15px !important;animation:bagSwing .6s infinite alternate !important;
-}
-@keyframes bagSwing{from{transform:translateX(-12px) rotate(-6deg);}to{transform:translateX(12px) rotate(6deg);}}
-#faiInner{
-width:275px !important;font-size:108px !important;min-height:610px !important;
-letter-spacing:18px !important;line-height:1.15 !important;padding:30px 48px !important;
-font-family:"DFKai-SB","KaiTi","STKaiti","BiauKai",serif !important;font-weight:900 !important;
-background:
-radial-gradient(circle,rgba(255,182,193,.9) 0 5px,transparent 6px) 0 0/42px 42px,
-radial-gradient(circle,rgba(255,215,0,.9) 0 4px,transparent 5px) 21px 21px/42px 42px,
-repeating-linear-gradient(45deg,rgba(255,215,0,.18) 0 5px,transparent 5px 18px),
-linear-gradient(180deg,#d90000,#7a0000) !important;
-}
-#faiInner::before,#faiInner::after{font-size:30px !important;line-height:1.45 !important;}
-</style>
-<script>
-(function(){
-var b=document.getElementById('luckyBag');
-if(!b)return;
-b.innerHTML='<div style="font-size:92px;line-height:1;filter:drop-shadow(0 0 12px gold)">🧧</div><div style="font-size:20px;font-weight:900;color:#ffe680;text-shadow:0 0 6px red">✨福袋大獎✨</div>';
-document.addEventListener('click',function(e){
-if(e.target.closest('#luckyBag')){
-localStorage.setItem('bagTime',Date.now());
-b.dataset.gone='1';
-b.style.setProperty('display','none','important');
-}
-},true);
-setInterval(function(){
-if(b.dataset.gone) b.style.setProperty('display','none','important');
-},300);
+var m=document.getElementById('bgMusic'),mb=document.getElementById('musicBtn');
+mb.onclick=function(){if(m.paused){m.play();mb.textContent='⏹ 停止音樂';}else{m.pause();mb.textContent='🎵 播放音樂';}};
+var bag=document.getElementById('luckyBag'),last=+localStorage.getItem('bagTime')||0;
+if(location.search.indexOf('testbag')>-1){localStorage.removeItem('bagTime');last=0;}
+function checkBag(){if(Date.now()-last>10800000)bag.style.display='block';}
+checkBag();setInterval(checkBag,60000);
+bag.onclick=function(){
+bag.style.display='none';last=Date.now();localStorage.setItem('bagTime',last);
+var w=['龍馬精神','心想事成','財源廣進','身體健康','大吉大利','笑口常開','福星高照','萬事如意'];
+document.getElementById('faiInner').textContent=w[Math.floor(Math.random()*w.length)];
+document.getElementById('faiModal').style.display='flex';
+};
 })();
 </script>
 </body>
