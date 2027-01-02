@@ -915,8 +915,29 @@ margin-top:6px;
 </div>
 </div>
 <small id="note">內容只供娛樂參考，祝2027年身體健康，財源廣進。</small>
-<p class="visitors"><span id="visitors">參觀人數</span><br><img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck&label=Visitors&labelColor=%23555555&countColor=%23FFD700&style=flat"></p>
-<p class="visitors"><span id="membersLabel">已登記會員參觀人數</span><br><img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></p>
+<div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:17px">
+<div><span id="membersLabel">會員人數</span><br><img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck-members&label=Members&labelColor=%23555555&countColor=%237b2d8b&style=flat"></div>
+<div><span id="visitors">參觀人數</span><br><img src="https://api.visitorbadge.io/api/visitors?path=ryanauyanho.github.io/good-luck&label=Visitors&labelColor=%23555555&countColor=%23FFD700&style=flat"></div>
+</div>
+<div id="topBox" style="display:none;max-width:480px;margin:16px auto 0;background:#fff;color:#c00000;border:3px solid #ffd700;border-radius:14px;padding:10px 14px;box-sizing:border-box">
+<div id="topText">⬆ 正在回頂頁… 0%</div>
+<div style="height:16px;background:#f3d9a4;border-radius:20px;overflow:hidden"><div id="topBar" style="height:100%;width:0%;background:linear-gradient(90deg,#25D366,#ffd700,#c00000)"></div></div>
+</div>
+<button onclick="goTop()" style="width:100%;max-width:480px;font-size:20px;font-weight:bold;padding:15px;margin:14px auto 30px;display:block;border-radius:14px;border:3px solid #ffd700;background:linear-gradient(#e00000,#8b0000);color:#ffd700">⬆ 回頂頁</button>
+<script>
+function goTop(){
+var box=document.getElementById('topBox'),bar=document.getElementById('topBar'),txt=document.getElementById('topText');
+box.style.display='block';
+var start=window.pageYOffset,p=0;
+var iv=setInterval(function(){
+p+=5;if(p>100)p=100;
+bar.style.width=p+'%';
+txt.textContent='⬆ 正在回頂頁… '+p+'%';
+window.scrollTo(0,start*(1-p/100));
+if(p>=100){clearInterval(iv);txt.textContent='✅ 已到頂頁';setTimeout(function(){box.style.display='none';bar.style.width='0%';},700);}
+},40);
+}
+</script>
 <script>
 document.addEventListener("click",function(e){
 let b=e.target.closest("button,a.whatsappBtn");
@@ -1230,7 +1251,7 @@ cleared:"已清除出生年月日",
 saved:"已記錄出生日期，下次無須再次輸入",
 share:"📤 分享給朋友",
 visitors:"參觀人數",
-members:"已登記會員參觀人數",
+members:"會員人數",
 note:"內容只供娛樂參考，祝2027年身體健康，財源廣進。",
 copied:"已複製，可貼上WhatsApp分享",
 dailyTitle:"📅 每日運程",
@@ -1265,7 +1286,7 @@ cleared:"Birth date cleared",
 saved:"Birthday saved",
 share:"📤 Share",
 visitors:"Visitors",
-members:"Member Visitors",
+members:"Members",
 note:"For entertainment only.",
 copied:"Copied!",
 dailyTitle:"📅 Daily Fortune",
